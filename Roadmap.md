@@ -1,8 +1,6 @@
 Spack Roadmap
 ===================
 
-Short-term
---------------
 The dates here are approximate, but they should give you a rough idea of what we intend to be available in upcoming versions of Spack.
 
   Version  | Date          | Features     
