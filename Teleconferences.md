@@ -1,0 +1,8 @@
+Spack Weekly Telcons
+=========================
+
+Spack telcons are held on Thursdays at 9am Pacific time, approximately weekly.  You'll need to join the [Google Group](https://groups.google.com/forum/#!forum/spack) to be updated on the dial-in information.
+
+Here you can find notes and agenda items from the telcons.
+
+  * [2015-04-30](2015-04-30)
