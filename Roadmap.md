@@ -1,7 +1,7 @@
 Spack Roadmap
 ===================
 
-The dates here are approximate, but they should give you a rough idea of what we intend to be available in upcoming versions of Spack.
+The dates here are approximate, but they should give you a rough idea of what we intend to be available in upcoming versions of Spack.  For released versions and their features, see the [release notes](https://github.com/scalability-llnl/spack/releases).
 
 Obviously this can be accelerated through external contributions!
 
