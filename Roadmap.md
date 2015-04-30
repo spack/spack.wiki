@@ -7,7 +7,7 @@ The dates here are approximate, but they should give you a rough idea of what we
 
   Version  | Date          | Features     
  ----------|---------------|------------------------------------------------
-  `0.9`    | Summer 2015   | Better variant support, optional dependencies.  [See here].(https://groups.google.com/forum/#!topic/spack/M0Buhm5Ul2c)
+  `0.9`    | Summer 2015   | Better variant support, optional dependencies.  [See here](https://groups.google.com/forum/#!topic/spack/M0Buhm5Ul2c).
   `1.0`    | Fall 2015     | Cray and Blue Gene/Q support
   `1.1`    | 2015/2016     | Better GPU cluster Support
 
