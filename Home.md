@@ -17,7 +17,7 @@ Teleconferences
 ------------------
 There are weekly Spack teleconferences at 9am Pacific Time.  Join the [Google Group](https://groups.google.com/d/forum/spack) to be notified of how to dial in, or just browse the notes:
 
- * [Teleconference Notes](Teleconferences)
+ * [Teleconference Notes](Telcons)
 
 Status
 ---------
