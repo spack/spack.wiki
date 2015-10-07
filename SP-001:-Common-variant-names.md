@@ -35,5 +35,9 @@ Note that C/CXX interface variant switches may be less relevant as typically whe
 
 In a context where the only parallelism comes from MPI, this works. In a context where there are multiple forms of parallelism (threads, mpi, etc.) it gets more complicated and `parallel` may not be the appropriate moniker. Nonetheless, there are a lot of libraries out there that are designed to work in serial and (MPI) parallel. More thought is required here.
 
+## Other switches since starting this page
+* handling of -DNDEBUG in production/optimized builds
+* handling of -PIC, -fPIC, -qpic and variants (already have a post in google groups about this). Its essential of the package you are building will ever be intended to be used in the creation of shared object (.so).
+
 Please comment/revise and add to this list
 ```
