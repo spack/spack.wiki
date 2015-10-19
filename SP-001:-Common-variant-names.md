@@ -38,5 +38,20 @@ In a context where the only parallelism comes from MPI, this works. In a context
 ## Other switches since starting this page
 * handling of -PIC, -fPIC, -qpic and variants (already have a post in google groups about this). Its essential if the package you are building will ever be intended to be used in the creation of shared object (.so).
 
-Please comment/revise and add to this list
+## Variants for dependencies
+In my experience, there are basically two kinds of dependencies for a package; _required_ and _optional_. Required dependencies are already addressed by Spack and do not involve the use of variants. But, what about variants for optional dependencies? One possibility is to have a package support each such dependency as a variant? But, that seems like it could potentially get unwieldly. This is especially true if the dependency has the potential to ripple down through the dependency graph. Furthermore, with different packages possibly having different optional dependencies, a single spack command-line to build a given package could wind up getting quite long due to package-specific optional dependency variants. Is there any Spack shorthand we can develop to simplify this a bit and perhaps come up with a set of global variants that nonetheless help to specify how optional dependencies in any given package be handled?
+
+What are the downsides of simply treating all optional dependencies as required? In other words, what if we opted to _maximize_ optional dependencies? Well, in a nutshell, its less robust; since more things are being built, there is more chance of a failure either to build or to access a given package on the network; an application linking to the desired package must link more packages into the same executable and maybe not all the packages play well together; some packages are optional because they represent experimental capability that is not fully tested and/or works in limited contexts (e.g. compilers, MPI implementations, etc.). So, there are good reasons for Spack to, by default, _minimize_ optional dependencies.
+
+What are the downsides to minimizing optional dependencies? The key downside is that needed functionality isn't available in a given package requiring that package and possibly some portion of its dependencies to be re-built. As different users in a HPC stack install Spack is managing encounter the need for different combinations of optional dependent libraries, eventually that installation could wind up getting populated with the combinatoric expansion of all possible combinations of dependencies. Though Spack is designed to handle this situation, is it really an outcome we want to design towards?
+
+Lets propose the following global variants for handling the optional dependencies
+* variant('reqdep', default=False, 'Minimize dependencies. Build only with required dependent libraries')
+* variant('stddep', defualt=True, 'Standard dependencies. Build with standard/common optional dependent libraries.')
+* variant('alldep', default=False, 'Maximal dependencies. Build with all possible dependent libraries')
+
+These are sort of mutually exclusive options in that setting one has implications for the others. It would be nicer to have a 3-value variant such as
+* variant('deps', values=['required':'Minimize dependencies. Build only with required dependent libraries',
+                          'standard':'Standard dependencies. Build with standard/common optional dependent libraries.',
+                          'all':'Maximal dependencies. Build with all possible dependent libraries']
 ```
