@@ -45,9 +45,9 @@ In my experience, there are basically two kinds of dependent libraries for a pac
 
 What are the downsides of simply treating all optional dependencies as required? In other words, what if we opted to _maximize_ optional dependencies? Well, in a nutshell, its less robust; since more things are being built, there is more chance of a failure either to build or to access a given package on the network; an application linking to the desired package must link more packages into the same executable and maybe not all the packages play well together; some packages are optional because they represent experimental capability that is not fully tested and/or works in limited contexts (e.g. compilers, MPI implementations, etc.). So, there are good reasons for Spack to, by default, _minimize_ optional dependencies.
 
-What are the downsides to minimizing optional dependencies? The key downside is that needed functionality isn't available in a given package requiring that package and possibly some portion of its dependencies to be re-built. As different users in a HPC stack install Spack is managing encounter the need for different combinations of optional dependent libraries, eventually that installation could wind up getting populated with the combinatoric expansion of all possible combinations of dependencies. Though Spack is designed to handle this situation, is it really an outcome we want to design towards?
+What are the downsides to minimizing optional dependencies? The key downside is that needed functionality isn't available in a given package requiring that package and possibly some portion of its dependencies to be re-built. As different users in a HPC stack install Spack is managing encounter the need for different combinations of optional dependent libraries, eventually that installation could wind up getting populated with the combinatoric expansion of all possible combinations of optional dependencies. Though Spack is designed to handle this situation, is it really an outcome we want to design towards?
 
-Lets propose the following global variants for handling the optional dependencies
+Lets propose the following global variants for handling optional dependent packages
 * variant('reqdep', default=False, 'Minimize dependencies. Build only with required dependent libraries')
 * variant('stddep', defualt=True, 'Standard dependencies. Build with standard/common optional dependent libraries.')
 * variant('alldep', default=False, 'Maximal dependencies. Build with all possible dependent libraries')
@@ -56,4 +56,6 @@ These are sort of mutually exclusive options in that setting one has implication
 * variant('deps', values=['required':'Minimize dependencies. Build only with required dependent libraries',
                           'standard':'Standard dependencies. Build with standard/common optional dependent libraries.',
                           'all':'Maximal dependencies. Build with all possible dependent libraries']
+
+The meaning of _reqdep_ should be obvious. It means to turn off *all* optional dependent libraries and build *only* with required dependent libraries. The meaning of _stddep_ means to build the package in its _standard_ or _common_ configuration with those optional libraries the packages that the package is commonly used with. Furthermore, I am proposing this as the default. What constitutes the set of standard or common optional dependent packages can be determined on a package-specific basis. For example, the Silo library is commonly used with the HDF5 library so activation of the HDF5 dependency in Silo will occur by default but can be turned off by setting the variant '+reqdep'.
 ```
