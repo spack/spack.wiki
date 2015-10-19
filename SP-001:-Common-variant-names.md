@@ -11,7 +11,7 @@ I'd like to start a list of these here and keep track of this. Here's a start. A
 * `-opt` means to build a package with (maximal) debugging features enabled (e.g. -g, -DNDEBUG, etc., maybe special profiling features enabled, etc.)
 
 ## static/dynamic libraries
-* `+dyn` means to build both shared and static libraries in the install point
+* `+dyn` means to build both dynamic and static libraries in the install point
 * `-dyn` means to build only static (default)
 
 ## 32bit/64bit
