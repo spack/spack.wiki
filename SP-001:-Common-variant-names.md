@@ -53,8 +53,8 @@ Lets propose the following global variants for handling optional dependent packa
 * variant('alldep', default=False, 'Maximal dependencies. Build with all possible dependent libraries')
 
 These are sort of mutually exclusive options in that setting one has implications for the others. It would be nicer to have a 3-value variant such as
-* variant('deps', values=['required':'Minimize dependencies. Build only with required dependent libraries',
-                          'standard':'Standard dependencies. Build with standard/common optional dependent libraries.',
+* variant('optdeps', values=['off':'Minimize dependencies. Build only with required dependent libraries',
+                          'std':'Standard dependencies. Build with standard/common optional dependent libraries.',
                           'all':'Maximal dependencies. Build with all possible dependent libraries']
 
 The meaning of _reqdep_ should be obvious. It means to turn off *all* optional dependent libraries and build *only* with required dependent libraries. The meaning of _stddep_ means to build the package in its _standard_ or _common_ configuration with those optional libraries the packages that the package is commonly used with. Furthermore, I am proposing this as the default. What constitutes the set of standard or common optional dependent packages can be determined on a package-specific basis. For example, the Silo library is commonly used with the HDF5 library so activation of the HDF5 dependency in Silo will occur by default but can be turned off by setting the variant '+reqdep'.
