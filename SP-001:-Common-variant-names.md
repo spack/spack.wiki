@@ -15,13 +15,14 @@ I'd like to start a list of these here and keep track of this. Here's a start. A
 * `-dyn` means to build only static (default)
 
 ## 32bit/64bit
-* `+b64` means to build both 32 and 64 bit libraries
+* `+b64` means to build both 32 and 64 bit libraries (default)
 * `-b64` means to build only 32 bit
 
-## fortran/cxx/c
-* `+fort` means to build (all) fortran interfaces (where available) when fc compiler is specified
+## Interface Languages (fortran/cxx/c…)
+* `+fort` means to build (all) fortran interfaces (where available) when fc compiler is specified (default)
 * `+cxx` means to build C++ interfaces (where available) when cxx compiler is specified
-* `+c` means to build C interfaces
+* `+c` means to build C interfaces (default)
+* `+pyth' means build python interfaces (where available) if python is also available
 
 Note that C/CXX interface variant switches may be less relevant as typically whenever you have a C compiler, you also have a C++ compiler. The same hasn't always tended to be true for Fortran though (OS X for example) and so having that variant switch is important. OTOH, maybe specifying a fortran compiler is sufficient cause to enable fortran wherever its possible and all three of these variant switches can be argued away.
 
@@ -31,7 +32,7 @@ Note that C/CXX interface variant switches may be less relevant as typically whe
 
 In a context where the only parallelism comes from MPI, this works. In a context where there are multiple forms of parallelism (threads, mpi, etc.) it gets more complicated and `parallel` may not be the appropriate moniker. Nonetheless, there are a lot of libraries out there that are designed to work in serial and (MPI) parallel. More thought is required here.
 
-## Libraries, Tools, Tests and Examples
+## Libraries, Tools, Tests/Checks and Examples
 * `+test` means to both build and run tests as part of installation (failing the installation if tests don't pass), default=False
 * `-tools` means to NOT build/install support tools (for example, for HDF5, I don't wanna build/install support tools like h5ls on compute nodes, only for login nodes)
 * `+examples` means to build/install examples
