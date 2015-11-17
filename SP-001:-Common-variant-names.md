@@ -8,7 +8,7 @@ I'd like to start a list of these here and keep track of this. Here's a start. A
 
 ## debug/optimized
 * `+opt` means to build optimized (production) -O3, etc. (default)
-* `-opt` means to build a package with (maximal) debugging features enabled (e.g. -g, -DNDEBUG, etc., maybe special profiling features enabled, etc.)
+* `-opt` means to build a package with (maximal) debugging features enabled (e.g. -g, -DNDEBUG, etc., maybe special profiling features enabled, etc.). Note that currently Spack automatically sents standard CMake switches to include CMAKE_BUILD_TYPE=RelWithDebInfo. That practice would be replaced with this new way of handling this as a variant (though the proposed variant in fact does not deal with the subtle RelWithDebInfo flavor)
 
 ## static/dynamic libraries
 * `+dyn` means to build both dynamic and static libraries in the install point
