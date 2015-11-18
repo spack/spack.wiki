@@ -38,7 +38,7 @@ In a context where the only parallelism comes from MPI, this works. In a context
 * `+examples` means to build/install examples
 
 ## Other switches since starting this page
-* handling of -PIC, -fPIC, -qpic and variants (already have a post in google groups about this). Its essential if the package you are building will ever be intended to be used in the creation of shared object (.so).
+* handling of -PIC, -fPIC, -qpic and variants ([already have a post in google groups about this](https://groups.google.com/forum/#!topic/spack/7brRuR0v6O4)). Its essential if the package you are building will ever be intended to be used in the creation of shared object (.so).
 
 ## Variants for dependent libraries
 In my experience, there are basically two kinds of dependent libraries for a package; _required_ and _optional_. Required dependencies are already addressed by Spack and do not involve the use of variants. But, what about variants for optional dependencies? One possibility is to have a package support each such dependency as a variant. But, that seems like it could potentially get unwieldly. This is especially true if the dependency has the potential to ripple down through the dependency graph. Furthermore, with different packages possibly having different optional dependencies, a single spack command-line to build a given package could wind up getting quite long due to package-specific optional dependency variants. Is there any Spack shorthand we can develop to simplify this a bit and perhaps come up with a set of global variants that nonetheless help to specify how optional dependencies in any given package be handled?
