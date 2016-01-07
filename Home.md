@@ -15,7 +15,7 @@ See the Spack [Roadmap](Roadmap) for a very approximate schedule of what's on th
 
 Teleconferences
 ------------------
-There are weekly Spack teleconferences at 9am Pacific Time.  Join the [Google Group](https://groups.google.com/d/forum/spack) to be notified of how to dial in, or just browse the notes:
+There are weekly Spack teleconferences on Thursdays at 1pm Pacific Time.  Join the [Google Group](https://groups.google.com/d/forum/spack) to be notified of how to dial in, or just browse the notes:
 
  * [Teleconference Notes](Telcons)
 
