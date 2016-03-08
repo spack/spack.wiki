@@ -1,8 +1,24 @@
 Spack Weekly Telcons
 =========================
 
-Spack telcons are held on Thursdays at 1pm Pacific time, approximately weekly.  You'll need to join the [Google Group](https://groups.google.com/forum/#!forum/spack) to be updated on the dial-in information.
+Spack telcons are held on Thursdays at 1pm Pacific time, approximately weekly.  Dial-in information is sent out each week to the [Google Group](https://groups.google.com/forum/#!forum/spack) and reposted here for convenience:
 
+
+> Spack Telcon
+> * Every Thursday, from Thursday, December 17, 2015, to no end date
+> * 1:00 pm  |  Pacific Standard Time (San Francisco, GMT-08:00)  |  1 hr
+ 
+> [Click to Join WebEx meeting](https://llnl.webex.com/llnl/j.php?MTID=medef529c6675dd54ed8664dd66cb2360)
+> * Meeting number:805 211 908
+> * Meeting password:spackspack
+  
+> Join by phone
+> * +1-415-655-0001 US TOLL
+> * Access code: 805 211 908
+> * [Global call-in numbers](https://llnl.webex.com/llnl/globalcallin.php?serviceType=MC&ED=400901767&tollFree=0)
+
+
+## Telcon notes
 Here you can find notes and agenda items from the telcons.
 ### 2016
   * [[Telcon: 2016-03-03]]
