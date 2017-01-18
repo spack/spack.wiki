@@ -3,10 +3,10 @@
 
 ## Use cases
 
-* [[Use case 1]]
-* [[Use case 1]]
-* [[Use case 1]]
-* [[Use case 1]]
-* ...
+1. [[Use case]]
+1. [[Use case]]
+1. [[Use case]]
+1. [[Use case]]
+1. ...
 
 ## Discussion
