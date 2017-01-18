@@ -21,7 +21,7 @@ There are weekly Spack teleconferences on Thursdays at 1pm Pacific Time.  Join t
 
 Working Groups
 ------------------
-  * [Spack Environments WG]
+  * [[Spack Environments WG]]
 
 Status
 ---------
