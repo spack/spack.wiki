@@ -19,6 +19,10 @@ There are weekly Spack teleconferences on Thursdays at 1pm Pacific Time.  Join t
 
  * [Teleconference Notes](Telcons)
 
+Working Groups
+------------------
+  * [Spack Environments WG]
+
 Status
 ---------
 Spack is currently alpha software.  It will remain so until it hits v1.0.
