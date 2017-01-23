@@ -200,3 +200,6 @@ The following operations are possible in a Spack environment:
 1. *Install*: Do a `spack install` on each spec.
 2. *Generate* (once install is complete): Generate a set of `module load` commands to load the environment.  Alternately, *generate* should also be able to produce a Spack view of the packages.  (Although the two are not equivalent... Spack views may require additional env vars to be set manually to be useful).
 
+## Additional issues
+
+1. I've got the feeling that the current spec language is too limited. It's fine for a kind of abbreviated spec, but once build packages are correctly handled, there will be no way to specify the build environments of each necessary package in a spec. I propose an expansion of spec grammar to include things like () or special dependencies indicating run time or build only dependencies. Something like this `A^B^(C^*D^E)`. Here `A` depends on `B`, and `C` which was built with a build dependency `D` and run dependency `E`.
