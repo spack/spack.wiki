@@ -125,6 +125,8 @@ A use case I would love to develop would be the creation of a kind of portable s
 
 To facilitate this, I envision a command, `spack export <spec list>` or something like that which would copy itself, download and copy all necessary tarballs, and create and copy all necessary scripts and config files into a directory which is then tarred. This could then be untarred on another machine and all the mechanisms discussed above would be available to the user without any work at all.
 
+-MK
+
 ### Software Developers
 
 Use cases for people that develop software in an environment that may include Spack in some way.
