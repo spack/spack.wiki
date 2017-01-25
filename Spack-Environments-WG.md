@@ -1,5 +1,6 @@
 Charter
 ---------
+Email from Todd:
 
 As we discussed on the telcon this week, there has been a lot of discussion lately around better support for environments and project development in Spack. As there have been a number of proposals for this, I’d like to get some consensus on the needed features and functionality before we throw three overlapping solutions into Spack.  So far, I know of the following environment-related things:
  
