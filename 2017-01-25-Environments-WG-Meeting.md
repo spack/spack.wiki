@@ -19,7 +19,7 @@
 1. [[Elizabeth's Conceptual Framework for Environments]]
 1. [[Massimiliano Culpo's developer requirements]]
 1. [[Brett Viren's ideas]]
-1. [[Matthew Krafczyk]]
+1. [[Matthew Krafczyk's WG ideas]]
 
 
 
