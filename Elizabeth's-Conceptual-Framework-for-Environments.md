@@ -5,6 +5,7 @@ Some feedback from Todd:
      * I am not so sure about what the right way to manage conflicts within environments.
        * Should environments even allow conflicting packages?
 
+[@citibeth] Yes, environments should allow conflicting packages.  If they didn't, they would be semantically equivalent to a single spec --- because you can always create a "bundle package" that include a bunch of other packages.  Conflicting packages are common, and no problem at all, as long as thing aren't linked together.  If I create an environment that involves emacs, git and py-numpy, I don't really care if those three have conflicting dependencies.
 
 ## Conceptual Framework
 
