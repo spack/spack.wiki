@@ -1,3 +1,11 @@
+Some feedback from Todd:
+  * I actually like this overview a lot, with some caveats:
+    * Thinking about specs as functional expressions is exactly the language that Nix and Guix use, though they take a much finer-grained approach to hashing things and I generally find that they don't really offer the same level of templating that Spack offers. They build a fixed stack based on the current state of package files and IMHO you can’t swap things as easily or consistently – there’s no concretization step where you can let custom policies handle decisions.  I think this is an advantage of Spack.
+     * I think the terminology could use some work and might throw people off (maybe this is Spack’s fault).
+     * I am not so sure about what the right way to manage conflicts within environments.
+       * Should environments even allow conflicting packages?
+
+
 ## Conceptual Framework
 
 Let's think of a fully concretized Spack spec like an expression in a functional language.  Formal parameters to the function are its dependencies (which will be bound to other function expressions), and variants (which will be bound to single values).  There's an additional constraint that each function can only appear once in an expression, after common subexpression elimination has been applied.  Let's not get too carried away with this analogy, but only to the extent it yields useful insight.
