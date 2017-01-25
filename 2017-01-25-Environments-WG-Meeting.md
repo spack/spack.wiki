@@ -10,7 +10,7 @@
 1. Matthew Krafczyk (NCSA)
 1. Greg Lee (LLNL)
 1. Greg Becker (LLNL)
-1. Robert French (ORNL)
+1. Matt Belhorn (ORNL)
 1. Ivo Jimenez (UCSC)
 
 ## Preliminary brainstorming
