@@ -7,7 +7,6 @@
 1. Patrick Gartung (Fermilab)
 1. Peter Scheibel (LLNL)
 1. Mario Melara (NERSC)
-1. Cyrus Harrison (LLNL)
 1. Matthew Krafczyk (NCSA)
 1. Greg Lee (LLNL)
 1. Greg Becker (LLNL)
