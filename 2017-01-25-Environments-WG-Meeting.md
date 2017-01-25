@@ -15,6 +15,7 @@
 1. Ivo Gimenez (UCSC)
 
 ## Preliminary brainstorming
+1. [Charter](Spack Environments WG)
 1. [[Elizabeth Fischer's Conceptual Framework]]
 1. [[Massimiliano Culpo's developer requirements]]
 1. 
