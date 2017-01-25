@@ -15,7 +15,7 @@
 1. Ivo Gimenez (UCSC)
 
 ## Preliminary brainstorming
-1. [Charter and background](Spack Environments WG)
+1. [Charter and background from Todd](Spack Environments WG)
 1. [[Elizabeth's Conceptual Framework for Environments]]
 1. [[Massimiliano Culpo's developer requirements]]
 1. [[Brett Viren's ideas]]
