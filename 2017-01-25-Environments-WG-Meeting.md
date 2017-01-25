@@ -11,7 +11,7 @@
 1. Greg Lee (LLNL)
 1. Greg Becker (LLNL)
 1. Robert French (ORNL)
-1. Ivo Gimenez (UCSC)
+1. Ivo Jimenez (UCSC)
 
 ## Preliminary brainstorming
 Wow, there was a lot of feedback.
