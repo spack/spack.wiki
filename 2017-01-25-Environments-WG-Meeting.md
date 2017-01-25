@@ -1,5 +1,24 @@
 ## Participants
-1. TBD
+1. Todd Gamblin (LLNL)
+1. Brett Viren (BNL)
+1. Massimiliano Culpo (EPFL)
+1. Elizabeth Fischer (NASA-GISS)
+1. Jim Amundsen (Fermilab)
+1. Patrick Gartung (Fermilab)
+1. Peter Scheibel (LLNL)
+1. Mario Melara (NERSC)
+1. Cyrus Harrison (LLNL)
+1. Matthew Krafczyk (NCSA)
+1. Greg Lee (LLNL)
+1. Greg Becker (LLNL)
+1. Robert French (ORNL)
+1. Ivo Gimenez (UCSC)
+
+## Preliminary brainstorming
+1. [[Elizabeth Fischer's Conceptual Framework]]
+1. [[Massimiliano Culpo's developer requirements]]
+1. 
+
 
 ## Conceptual Framework
 
