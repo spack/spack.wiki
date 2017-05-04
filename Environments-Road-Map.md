@@ -94,4 +94,4 @@ When specifying dependencies a user can reference a package name and a previous 
     * W->X, V->X: when you change anything in X you can rebuild W and V
   * cmssw project: use spack to manage externals 
     * You build your version, refer back to the master for what you cant find
-    * Rhere's an interest in doing a cmake configure on a server, and then pulling the configured makefiles
+    * There's an interest in doing a cmake configure on a server, and then pulling the configured makefiles
