@@ -1,3 +1,12 @@
+### Environments road map
+
+This lays out a set of modifications to Spack that will help users manage an environment. Generally speaking there seems to be two major "types" of environments:
+
+* A user builds a bunch of dependencies with Spack and then wants to use or develop against those packages outside of Spack
+* A user manages all of their packages with Spack, and outside of Spack all they do is run binaries Spack has built
+
+Each of these use cases places different requirements on Spack
+
 ### spec list tracks a group of installations
   * A spec list is a list of tuples containing:
     * a user spec (the user spec is everything that a user would explicitly specify on the command line before Spack takes that and fills in the details).  This is exactly what the user entered on the command line for "spack install"
