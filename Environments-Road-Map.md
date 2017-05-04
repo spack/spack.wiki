@@ -49,6 +49,9 @@ Other use cases are mentioned here; they are prefixed with "(use case)".
 
 When specifying dependencies a user can reference a package name and a previous spec-list record
   * (use case A) User installs a specific instance of python and wants to build future python modules for that python
+  * If the package has only been installed once in the spec list, the user shouldn't have to specify the record
+    * "spack install --spec-list=foo X ^[-1]python"
+    * "spack install --spec-list=foo X ^[]python"
 
 ### Concretize new installs based on packages which were previously installed in a spec list
 
