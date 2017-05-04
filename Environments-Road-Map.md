@@ -53,4 +53,4 @@
   * Use the external directory as the staging directory
   * Allow for skipping configure stage (so a user can just execute the make if they tweaked a package)
   * (use case) Combined with performing commands relative to a spec list, this should allow the user to incrementally develop packages while rebuilding them as fast as possible: "spack reinstall --spec-list=foo --make X"
-This is an alternative to "spack setup" (1) avoids transitioning between spack and non-spack usage (which may be confusing to developers) and (2) automatically supports all build environments
+    * This is an alternative to "spack setup" (1) avoids transitioning between spack and non-spack usage (which may be confusing to developers) and (2) automatically supports all build environments
