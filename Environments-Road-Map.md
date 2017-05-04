@@ -89,9 +89,9 @@ When specifying dependencies a user can reference a package name and a previous 
 * Although I suggest an alternative to "spack setup" I think (https://github.com/LLNL/spack/pull/2664) will be important to merge
 
 * Patrick: user is developing packages
-  * spack-dev
+  * spack-dev project
     * X->Y and you are developing X
     * W->X, V->X: when you change anything in X you can rebuild W and V
-    * there's an interest in doing a configure on a server, and then pulling the configured source
-  * separate case - cmssw project: use spack to manage externals 
-  * You build your version, refer back to the master for what you cant find
+  * cmssw project: use spack to manage externals 
+    * You build your version, refer back to the master for what you cant find
+    * Rhere's an interest in doing a cmake configure on a server, and then pulling the configured makefiles
