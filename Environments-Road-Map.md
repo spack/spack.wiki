@@ -77,3 +77,8 @@ When specifying dependencies a user can reference a package name and a previous 
   * Allow for skipping configure stage (so a user can just execute the make if they tweaked a package)
   * (use case) Combined with performing commands relative to a spec list, this should allow the user to incrementally develop packages while rebuilding them as fast as possible: "spack reinstall --spec-list=foo --make X"
     * This is an alternative to "spack setup" (1) avoids transitioning between spack and non-spack usage (which may be confusing to developers) and (2) automatically supports all build environments
+
+### Notes
+
+* Bundle packages (https://github.com/LLNL/spack/pull/3133) seem like they will be useful in addition to this
+* Although I suggest an alternative to "spack setup" I think (https://github.com/LLNL/spack/pull/2664) will be important to merge
