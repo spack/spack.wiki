@@ -1,0 +1,56 @@
+* Add spec list
+  * A spec list is
+    * a list of user specs (the user spec is everything that a user would explicitly specify on the command line before Spack takes that and fills in the details)
+      * An entry is exactly what the user entered on the command line for "spack install"
+    * A list of concretized specs
+      * An entry is the set of concretized specs
+      * It is only updated once the installation of the concretized specs is confirmed to succeed
+  * Users can add to a spec list with "spack install"
+    * "spack install --spec-list=foo <specs>"
+    * This adds the explicit spec that the user asked for, and also lists out the concretized spec along with dependencies
+    * If a previous install failed a user can just say "spack install --spec-list=foo" and it will check for the first un-concretized record
+  * Allow users to take a spec list and install it. They can either install the explicit specs (and let spack re-concretize) or install the concretized specs that Spack chose
+    * "spack install-list <spec-list> <new-list>"
+    * If new-list is specified, the explicit specs are copied over and then as the old list items are handled the concretized entries are updated (they are only added once the install is confirmed to succeed)
+    * If new-list is not specified then the specs from the list are installed in order
+      * This approach differs from Elizabeth's at https://github.com/citibeth/spack/blob/SpackEnvironments/lib/spack/docs/spackenv.rst in the sense that it avoids overwriting entries in spec lists
+    * When placing the concretized specs in the spec-list, they should be added in pre-order so that you can install them in order when going through the list again
+* Add option so that when a user installs a package they can specify an environment, which includes a spec list and a view prefix; installed packages can be automatically added to the view associated with that environment
+  * (use case) If the automatic-view-update option is enabled, this will also effectively activate every python extension that is installed into the environment (so a user doesn't have to separately install and activate extensions)
+  * Initially this will just project everything that is installed, including the explicit/top-level packages along with the transitive dependencies
+    * Over a long period of time, dependencies may get new versions, and so will start to conflict with old installed dependencies
+    * If two conflicting instances of a package are built, then this will fail to add to the environment
+  * "spack environment create <name>"
+    * Creates a directory with a spec-list.yaml and an initial-spec-list.yaml (if the user specified to create an environment from an existing spec list)
+    * "spack environment instantiate": installs each entry in the spec list (that has not been installed yet)
+      * --concrete installs all the concretized specs from the initial-spec-list.yaml vs. doing a new concretization
+    * Configuration file contains: location of view directory, whether to automatically add installed packages to views
+    * "spack install --environment=X" uses the spec-list in the environment when performing an installation
+      * Installing a new package to an environment before instantiating it will fail
+* Add a command to load all of the modulefiles associated with a spec list
+  * (use case) This is anticipated to be most useful for a sysadmin that maintains all their packages with Spack and wants to make binaries available to users to run; these users will also be doing their development - if they are doing any - with Spack
+  * (use case) A user can create different environments for example where a package is built with different mpi implementations and load the set of associated packages for a given mpi by loading the spec list
+  * This could also specifically load only the explicit packages (i.e. those explicitly mentioned when the user does a spack install)
+* Allow spack to more easily reference previous installs. When specifying dependencies a user can reference a package name and a previous spec-list record
+  * (use case A) User installs a specific instance of python and wants to build future python modules for that python
+* When adding a new entry to a spec list, allow concretization to automatically use concretized specs from previous entries, i.e. when doing a series of installs incrementally, later installs use dependencies concretized in previous installs
+  * (use case B) This is intended to support the use case that a user wants to set up all their dependencies with spack and then develop their software independently (or a sysadmin creates a software stack for someone else to use)
+  * There could be a set of rules for when the concretizer is forced to use an installation of a previously-installed package. Simplest rule is force the concretizer to use all transitive deps of all previous packages
+    * Use case (B) encourages "freezing" most packages in this manner, because for example if a link dependency is concretized in two different ways then it would be difficult to ensure which version is used. This includes whether or not both instances are added to the view, since they can both be used if their dependents are added to the view (e.g. a user adds X->Z, Y->Z', and W->[X, Y]).
+    * You don't need to include previously concretized build deps. And if you are creating build deps, they shouldn’t need to be constrained by previously concretized specs (e.g. if you build python3 before and now you are building libx11 which needs python2 as a build dep, that should be OK)
+    * It may be worthwhile to allow the user to specify that a particular package is not frozen for a particular install, and then just allow it to conflict with other packages; Spack can record the conflict so that in the future if another package attempts to link two conflicting packages (as recorded in the environment) then it can raise an error
+    * Some of these solutions would also resolve use case (A) but use case (B) requires more of the concretizer so I don't necessarily want to hold up (A) on this
+* Allow packages to control how they are added to views
+  * (use case) python can set itself up so sys.prefix refers to the view prefix (and installing packages with pip modifies the view)
+    * Otherwise as it is the user must still set PYTHONPATH
+  * https://docs.python.org/3/library/site.html mentions if there is pyvenv.cfg in the dir above the python executable location (need to *copy* the python exe) then sys.prefix is set to that dir
+    * For python 2.X, this may be set at install time: https://docs.python.org/2/library/sys.html
+  * Future step: allow spack to make use of this view somehow when performing installations (so that you can install something with npm and then Spack can make use of that)
+* Associate a packages.yaml with an environment
+  * (use case) A user can then re-build a spec-list from the explicit (not concretized) specs while at the same time applying environment-specific preferences. For example if they want to develop a set of packages in one environment and use the latest non-development version in another
+  * It would probably also make sense to have per-environment compilers.yaml (i.e. want to focus on providing a set of packages built with gcc-4.8.5 etc.)
+* Give more control to user when reinstalling @develop packages
+  * Use the external directory as the staging directory
+  * Allow for skipping configure stage (so a user can just execute the make if they tweaked a package)
+  * (use case) Combined with performing commands relative to a spec list, this should allow the user to incrementally develop packages while rebuilding them as fast as possible: "spack reinstall --spec-list=foo --make X"
+This is an alternative to "spack setup" (1) avoids transitioning between spack and non-spack usage (which may be confusing to developers) and (2) automatically supports all build environments
