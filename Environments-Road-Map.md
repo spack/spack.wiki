@@ -1,10 +1,7 @@
 ### spec list tracks a group of installations
-  * A spec list is
-    * a list of user specs (the user spec is everything that a user would explicitly specify on the command line before Spack takes that and fills in the details)
-      * An entry is exactly what the user entered on the command line for "spack install"
-    * A list of concretized specs
-      * An entry is the set of concretized specs
-      * It is only updated once the installation of the concretized specs is confirmed to succeed
+  * A spec list is a list of tuples containing:
+    * a user spec (the user spec is everything that a user would explicitly specify on the command line before Spack takes that and fills in the details).  This is exactly what the user entered on the command line for "spack install"
+    * A concretized spec. It is only updated once the installation of the concretized specs is confirmed to succeed
   * Users can add to a spec list with "spack install"
     * "spack install --spec-list=foo <specs>"
     * This adds the explicit spec that the user asked for, and also lists out the concretized spec along with dependencies
