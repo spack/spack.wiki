@@ -7,6 +7,8 @@ This lays out a set of modifications to Spack that will help users manage an env
 
 Each of these use cases places different requirements on Spack.
 
+Other use cases are mentioned here; they are prefixed with "(use case)".
+
 ### spec list tracks a group of installations
   * A spec list is a list of tuples containing:
     * a user spec (the user spec is everything that a user would explicitly specify on the command line before Spack takes that and fills in the details).  This is exactly what the user entered on the command line for "spack install"
