@@ -1,5 +1,4 @@
-### Environments road map
-
+### Intro
 This lays out a set of modifications to Spack that will help users manage an environment. Generally speaking there seems to be two major "types" of environments:
 
 * A user builds a bunch of dependencies with Spack and then wants to use or develop against those packages outside of Spack
