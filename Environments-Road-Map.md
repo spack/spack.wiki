@@ -18,7 +18,7 @@ Other use cases are mentioned here; they are prefixed with "(use case)".
     * This adds the explicit spec that the user asked for, and also lists out the concretized spec along with dependencies
     * If a previous install failed a user can just say "spack install --spec-list=foo" and it will check for the first un-concretized record
   * Allow users to take a spec list and install it. They can either install the explicit specs (and let spack re-concretize) or install the concretized specs that Spack chose
-    * "spack install-list <spec-list> <new-list>"
+    * "spack install-list spec-list [new-list]"
     * If new-list is specified, the explicit specs are copied over and then as the old list items are handled the concretized entries are updated (they are only added once the install is confirmed to succeed)
     * If new-list is not specified then the specs from the list are installed in order
       * This approach differs from Elizabeth's at https://github.com/citibeth/spack/blob/SpackEnvironments/lib/spack/docs/spackenv.rst in the sense that it avoids overwriting entries in spec lists
