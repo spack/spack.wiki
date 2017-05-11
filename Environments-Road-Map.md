@@ -18,7 +18,7 @@ spack install --spec-list=L1 mpi%gcc@5.1
 spack install --spec-list=L2 mpi%gcc@6.3
 ```
 
-### Use case 1
+### Use case 1:
 
 Exactly the same as use case 0 except that the user creates a view for L1 and L2. They place these in /usr/views/L1/ and /usr/views/L2/
 
