@@ -14,7 +14,55 @@ Generally speaking there seems to be two major "types" of environments:
 
 Each of these use cases places different requirements on Spack.
 
-Other use cases are mentioned here; they are prefixed with "(use case)".
+## Use cases
+
+### Use case 0:
+
+User starts with a Spack that has environments support added. They want to create two environments with a complete mpi, blas, and whatever else; the environments each have one instance of mpi etc. and they only differ in terms of what compiler each package is built with. They instantiate a spec list L1 and install mpi, blas, etc. with gcc@5.1, then they instantiate a second spec list L2 and install mpi, blas, etc. with gcc@6.3. The user can then module load everything in L1 together
+	
+spack install --spec-list=L1 mpi%gcc@5.1
+...
+spack install --spec-list=L2 mpi%gcc@6.3
+
+### Use case 1
+
+Exactly the same as use case 0 except that the user creates a view for L1 and L2. They place these in /usr/views/L1/ and /usr/views/L2/
+
+### Use case 2:
+
+User installs X->Z1 and adds it to a spec-list. Z then gets an updated version. The user now installs Y->Z2 and adds it to the spec-list. (This is a problem if you want to make X and Y available for users to build against).
+
+### Use case 2.1:
+	
+A sysadmin wants to build a set of packages and make them available to users for building their software. The set of provided packages must be consistent in the sense that there is only one instance of any given dependency library (can't have X->Z and Y->Z', even if both Z and Z' are not explicitly made available in the environment).
+	
+### Use case 2.2:
+	
+A sysadmin wants to provide a set of command-line tools and make them available for users to run. In this case the consistency of link dependencies does not matter.
+
+### Use case 2.3:
+
+A combination of 2.1 and 2.2: some packages only need to be available as command-line tools (e.g. emacs) and it doesn’t matter what they link against.
+
+### Use case 2.4:
+
+User wants to build a package which requires python2 to build with, but they also want python3 in their environment. (this is problematic since a simple way to handle 2 is to treat built packages as externals with buildable=False, but that wouldn’t work in this case)
+
+### Use case 3:
+
+User installs python@3.3+shared%intel@15.0.4
+
+Then they want to install several python modules for that specific python. As of now, without editing packages.yaml, the user cannot ensure that these modules build with that specific python (the concretizer will concretize everything "from scratch", not accounting for what is currently installed).
+
+### Use case 4:
+
+For a set of packages A->B->C the user is developing A and C. The user is incrementally rebuilding A and C. They may only want to run "make" for A or C and then be able to run and test A with these updates. These may be built with shared or static linking.
+	
+### Use case 5:
+
+Exactly the same as use case 4 except the user wants to be able to build A or C with an IDE.
+
+## Road map
 
 ### spec list tracks a group of installations
   * A spec list is a list of tuples containing:
