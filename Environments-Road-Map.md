@@ -62,6 +62,46 @@ For a set of packages A->B->C the user is developing A and C. The user is increm
 
 Exactly the same as use case 4 except the user wants to be able to build A or C with an IDE.
 
+## Command syntax
+
+It has been proposed that there should be a set of commands specifically for maintaining spec lists
+
+1. Creating a spec list and adding to it:
+
+```
+spack spec-list add L1 mpi
+spack spec-list add L1 boost
+spack spec-list concretize L1
+spack spec-list install L1
+spack spec-list module-load L1
+```
+
+I think
+
+```
+spack install --spec-list=L1…
+```
+	
+would be a shorthand for adding a package to a spec list and installing it immediately. If the spec-list is in fact a list and previous entries haven't been concretized or installed.
+
+1. Creating a spec-list+view as an environment
+
+```
+spack environment create E1
+spack environment add-view /home/me/view/basedir/
+spack environment enable-auto-update
+spack environment add E1 mpi
+spack environment add E1 boost
+```
+
+3. Installing a new package X->Z' to a spec list when you have Y->Z already, but X is just a command-line utility
+
+```
+spack install --environment=E1 X
+>> Cannot install X, it requires Z' and Z is already installed in E1
+spack install --environment=E1 --run-only X
+```
+
 ## Road map
 
 ### spec list tracks a group of installations
