@@ -19,10 +19,11 @@ Each of these use cases places different requirements on Spack.
 ### Use case 0:
 
 User starts with a Spack that has environments support added. They want to create two environments with a complete mpi, blas, and whatever else; the environments each have one instance of mpi etc. and they only differ in terms of what compiler each package is built with. They instantiate a spec list L1 and install mpi, blas, etc. with gcc@5.1, then they instantiate a second spec list L2 and install mpi, blas, etc. with gcc@6.3. The user can then module load everything in L1 together
-	
+
+```
 spack install --spec-list=L1 mpi%gcc@5.1
-...
 spack install --spec-list=L2 mpi%gcc@6.3
+```
 
 [Or better yet... include a set of configuration YAML files in each spec list.]
 
