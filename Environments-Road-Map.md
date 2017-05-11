@@ -1,6 +1,13 @@
 ### Intro
 
-This lays out a set of modifications to Spack that will help users manage an environment. Generally speaking there seems to be two major "types" of environments:
+Spack makes it easy to install anything you want, and you can install many different versions of a package simultaneously. However, it offers limited functionality to make it easy to use these packages, either to run the binaries that are built or to build using the libraries that are created. The proposal here describes modifications to Spack to support the following:
+
+* Identify a subset of installed packages and make them available in your environment together (i.e. added to $PATH)
+* Maintain a set of installed packages that is consistent, such that for example for all dependents on a library there is only one version of that library; users could then build against this set of packages outside of Spack
+* Create a context where you are working with a specified set of dependencies (e.g. a specific version of mpi and blas) and new Spack packages you install in that context use those dependencies
+* For a given dependency DAG, allow a user to iteratively develop one or more packages in that DAG
+
+Generally speaking there seems to be two major "types" of environments:
 
 * A user builds a bunch of dependencies with Spack and then wants to use or develop against those packages outside of Spack
 * A user manages all of their packages with Spack, and outside of Spack all they do is run binaries Spack has built
