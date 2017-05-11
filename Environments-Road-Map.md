@@ -51,7 +51,9 @@ Then they want to install several python modules for that specific python. As of
 ### Use case 4:
 
 For a set of packages A->B->C the user is developing A and C. The user is incrementally rebuilding A and C. They may only want to run "make" for A or C and then be able to run and test A with these updates. These may be built with shared or static linking.
-	
+
+* (UPDATE 5/11) This differs from use case 2.1 in that the user is developing the top-level package along with an indirect dependency. In 2.1 the sysadmin would build B and C, and the user would develop A without using Spack.
+
 ### Use case 5:
 
 Exactly the same as use case 4 except the user wants to be able to build A or C with an IDE.
