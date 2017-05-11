@@ -7,13 +7,6 @@ Spack makes it easy to install anything you want, and you can install many diffe
 * Create a context where you are working with a specified set of dependencies (e.g. a specific version of mpi and blas) and new Spack packages you install in that context use those dependencies
 * For a given dependency DAG, allow a user to iteratively develop one or more packages in that DAG
 
-Generally speaking there seems to be two major "types" of environments:
-
-* A user builds a bunch of dependencies with Spack and then wants to use or develop against those packages outside of Spack
-* A user manages all of their packages with Spack, and outside of Spack all they do is run binaries Spack has built
-
-Each of these use cases places different requirements on Spack.
-
 ## Use cases
 
 ### Use case 0:
