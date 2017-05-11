@@ -58,6 +58,10 @@ For a set of packages A->B->C the user is developing A and C. The user is increm
 
 Exactly the same as use case 4 except the user wants to be able to build A or C with an IDE.
 
+### Use case 6:
+
+User builds a set of packages and wants to provide all the specs to another user so they can install exactly the same set of concretized specs
+
 ## Command syntax
 
 It has been proposed that there should be a set of commands specifically for maintaining spec lists
