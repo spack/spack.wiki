@@ -84,7 +84,7 @@ spack install --spec-list=L1…
 	
 would be a shorthand for adding a package to a spec list and installing it immediately. If the spec-list is in fact a list and previous entries haven't been concretized or installed.
 
-1. Creating a spec-list+view as an environment
+2. Creating a spec-list+view as an environment
 
 ```
 spack environment create E1
