@@ -53,6 +53,7 @@ Then they want to install several python modules for that specific python. As of
 For a set of packages A->B->C the user is developing A and C. The user is incrementally rebuilding A and C. They may only want to run "make" for A or C and then be able to run and test A with these updates. These may be built with shared or static linking.
 
 * (UPDATE 5/11) This differs from use case 2.1 in that the user is developing the top-level package along with an indirect dependency. In 2.1 the sysadmin would build B and C, and the user would develop A without using Spack.
+* (UPDATE 5/11) If the user is willing to make package.py files for A, B, and C, then "spack setup" and Spackdev can both configure a workspace for the user: each creates one or more build directories, one for each in-development package, and configures the build systems to use the appropriate dependencies. This does not modify the user's environment as would happen with modules, and it doesn’t merge the packages together like a view. Once the workspace is created, other users can iteratively develop A and C without using Spack commands.
 
 ### Use case 5:
 
