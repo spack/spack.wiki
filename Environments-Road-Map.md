@@ -7,6 +7,13 @@ Spack makes it easy to install anything you want, and you can install many diffe
 * Create a context where you are working with a specified set of dependencies (e.g. a specific version of mpi and blas) and new Spack packages you install in that context use those dependencies
 * For a given dependency DAG, allow a user to iteratively develop one or more packages in that DAG
 
+(UPDATE 5/11) An environment may refer to:
+
+* a context where the user is building packages with the expectation that they are working with a particular set of common dependencies
+* the exposure of a set of packages to a user in a familiar form: for example LD_LIBRARY_PATH, or the availability of a prefix analogous to /usr/ (with /usr/lib/, /usr/bin/, etc.)
+
+Generally, environment support in spack is intended to allow users to easily create environments, add to them, and swap between them.
+
 ## Use cases
 
 ### Use case 0:
