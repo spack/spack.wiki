@@ -77,6 +77,12 @@ It has been proposed that there should be a set of commands specifically for mai
 1. Creating a spec list and adding to it:
 
 ```
+spack spec-list create L1
+```
+
+This creates a directory ```spack/var/speclists/L1```
+
+```
 spack spec-list add L1 mpi
 spack spec-list add L1 boost
 spack spec-list concretize L1
