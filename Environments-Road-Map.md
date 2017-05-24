@@ -159,8 +159,8 @@ spack install --environment=E1 --run-only X
 When specifying dependencies a user can reference a package name and a previous spec-list record
   * (use case A) User installs a specific instance of python and wants to build future python modules for that python
   * If the package has only been installed once in the spec list, the user shouldn't have to specify the record
-    * "spack install --spec-list=foo X ^[0]python": install X and use the python installed with the first record in the list
-    * "spack install --spec-list=foo X ^[]python"
+    * ```spack install --spec-list=foo X ^[0]python```: install X and use the python installed with the first record in the list
+    * ```spack install --spec-list=foo X ^[]python```
 
 ### Concretize new installs based on packages which were previously installed in a spec list
 
