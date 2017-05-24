@@ -96,7 +96,7 @@ I think
 spack install --spec-list=L1…
 ```
 	
-would be a shorthand for adding a package to a spec list and installing it immediately. If the spec-list is in fact a list and previous entries haven't been concretized or installed.
+would be a shorthand for adding a package to a spec list and installing it immediately. If the spec-list is in fact a list and previous entries haven't been concretized or installed, (UPDATE 5/23) then all prior entries should be concretized first.
 
 2. Creating a spec-list+view as an environment
 
