@@ -132,7 +132,7 @@ spack install --environment=E1 X
 spack install --environment=E1 --run-only X
 ```
 
-An intermediate solution may simply allow users to be explicit about this:
+An interim solution (while concretizer updates are pending) may simply allow users to be explicit about this:
 
 ```
 spack install --env=E1 X ^[0]python # install X and use the python installed with the first record in the list
