@@ -41,50 +41,37 @@ spack install --spec-list=L1 mpi%gcc@5.1
 spack install --spec-list=L2 mpi%gcc@6.3
 ```
 
-### Use case 1:
+### 2. Upgrade a package in an environment
 
-Exactly the same as use case 0 except that the user creates a view for L1 and L2. They place these in /usr/views/L1/ and /usr/views/L2/
+A sysadmin uses Spack to provide an environment with MPI, BLAS, and LAPACK. The environment uses Open MPI 1.10.1 and they want to upgrade it to the latest version. They are OK with rebuilding the environment to support this but they want all other packages to use the same versions (and variants) as before.
 
-### Use case 2:
+### 3. Develop multiple packages in a DAG
 
-User installs X->Z1 and adds it to a spec-list. Z then gets an updated version. The user now installs Y->Z2 and adds it to the spec-list. (This is a problem if you want to make X and Y available for users to build against).
+A user has created Spack package descriptions for multiple packages they are developing. They want to use Spack to create an environment where they can develop one or more of these packages. If the packages are dynamically linked, they may want the option to rebuild a package and have the dependents make use of it without rebuilding them. This environment is self-contained in the sense that they are not going to build additional packages outside of the original set. The user may want to export spack settings to the format of another build system that is supported by an IDE.
 
-### Use case 2.1:
-	
-A sysadmin wants to build a set of packages and make them available to users for building their software. The set of provided packages must be consistent in the sense that there is only one instance of any given dependency library (can't have X->Z and Y->Z', even if both Z and Z' are not explicitly made available in the environment).
-	
-### Use case 2.2:
-	
-A sysadmin wants to provide a set of command-line tools and make them available for users to run. In this case the consistency of link dependencies does not matter.
+Both this and (1) describe cases where users are building with packages created by Spack. This describes a case where Spack can help out more if the user is willing to describe all the packages they are developing with spack.
 
-### Use case 2.3:
+(currently spack setup and spackdev are anticipated to fulfill this requirement)
 
-A combination of 2.1 and 2.2: some packages only need to be available as command-line tools (e.g. emacs) and it doesn’t matter what they link against.
+### 4. Python2 and python3 in the same environment
 
-### Use case 2.4:
+Do people want this? Note this is different than an environment with python3 where some packages are built with python2.
 
-User wants to build a package which requires python2 to build with, but they also want python3 in their environment. (this is problematic since a simple way to handle 2 is to treat built packages as externals with buildable=False, but that wouldn’t work in this case)
+## Consistency requirements
 
-### Use case 3:
+### Run environment
 
-User installs python@3.3+shared%intel@15.0.4
+The sysadmin provides a set of binaries for a user to run. For any two binaries provided, they must use the same run dependencies: if you have binaries X, Y, and Z, and X and Y run Z, then they must run the same version of Z. This may seem trivial from a user perspective but it places requirements on the concretizer. 
 
-Then they want to install several python modules for that specific python. As of now, without editing packages.yaml, the user cannot ensure that these modules build with that specific python (the concretizer will concretize everything "from scratch", not accounting for what is currently installed).
+### Build environment
 
-### Use case 4:
+A sysadmin provides a set of libraries for the user to build against. They do not have to use Spack. In this case, for any two libraries in view/lib, they must use the same dependency libraries: if you have libraries X, Y, and Z, and X->Z and Y->Z, then both X and Y must use the same Z.
 
-For a set of packages A->B->C the user is developing A and C. The user is incrementally rebuilding A and C. They may only want to run "make" for A or C and then be able to run and test A with these updates. These may be built with shared or static linking.
+The self-contained environment described in (3) is not bound by this constraint, but (1) is
 
-* (UPDATE 5/11) This differs from use case 2.1 in that the user is developing the top-level package along with an indirect dependency. In 2.1 the sysadmin would build B and C, and the user would develop A without using Spack.
-* (UPDATE 5/11) If the user is willing to make package.py files for A, B, and C, then "spack setup" and Spackdev can both configure a workspace for the user: each creates one or more build directories, one for each in-development package, and configures the build systems to use the appropriate dependencies. This does not modify the user's environment as would happen with modules, and it doesn’t merge the packages together like a view. Once the workspace is created, other users can iteratively develop A and C without using Spack commands.
+### Mixed
 
-### Use case 5:
-
-Exactly the same as use case 4 except the user wants to be able to build A or C with an IDE.
-
-### Use case 6:
-
-User builds a set of packages and wants to provide all the specs to another user so they can install exactly the same set of concretized specs
+A sysadmin may want to provide some packages that only need to be run (e.g. emacs) along with a set of libraries. The set of run-only and build packages have the constraints described above.
 
 ## Command syntax
 
