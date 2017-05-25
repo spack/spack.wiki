@@ -37,8 +37,8 @@ A system administrator supports two teams that build their programs against diff
 Given two stack descriptions, L1 and L2:
 
 ```
-spack install --spec-list=L1 mpi%gcc@5.1
-spack install --spec-list=L2 mpi%gcc@6.3
+spack install --environment=E1 mpi%gcc@5.1
+spack install --environment=E2 mpi%gcc@6.3
 ```
 
 ### 2. Upgrade a package in an environment
@@ -83,13 +83,6 @@ A sysadmin can use spec lists to maintain separate sets of (potentially conflict
 * For each package that was installed, what exactly was installed: this includes details like the exact compiler used, and all details that Spack "fills in"
 * As an implementation detail, it may also need to maintain an intermediate representation between these two
 
-### Creating environments from spec-lists
-
-Add functionality to allow:
-
-* Loading the modules for all packages in a spec-list
-* Creating a view (a merged prefix with bin/ and lib/)
-
 The command syntax for this may look like:
 
 ```
@@ -102,7 +95,17 @@ This creates a directory ```spack/var/environments/E1```
 spack environment add E1 mpi
 spack environment add E1 boost
 spack environment concretize E1
-spack environment install E1
+spack environment install E1 #install all the concretized specs
+```
+
+### Creating environments from spec-lists
+
+Add functionality to allow:
+
+* Loading the modules for all packages in a spec-list
+* Creating a view (a merged prefix with bin/ and lib/)
+
+```
 spack environment module-load E1
 ```
 
