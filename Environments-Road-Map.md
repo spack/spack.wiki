@@ -4,7 +4,7 @@ Spack makes it easy to install anything you want, and you can install many diffe
 
 * Identify a subset of installed packages and make them available in your environment together (i.e. added to $PATH)
 * Maintain a set of installed packages that is consistent, such that for example for all dependents on a library there is only one version of that library; users could then build against this set of packages outside of Spack
-* Create a context where you are working with a specified set of dependencies (e.g. a specific version of mpi and blas) and new Spack packages you install in that context use those dependencies
+* Create a context where you are working with a specified set of dependencies (e.g. a specific version of `mpi` and `blas`) and new Spack packages you install in that context use those dependencies
 * For a given dependency DAG, allow a user to iteratively develop one or more packages in that DAG
 
 (UPDATE 5/11) An environment may refer to:
