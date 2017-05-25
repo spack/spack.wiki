@@ -65,7 +65,7 @@ The sysadmin provides a set of binaries for a user to run. For any two binaries 
 
 ### Build environment
 
-A sysadmin provides a set of libraries for the user to build against. They do not have to use Spack. In this case, for any two libraries in view/lib, they must use the same dependency libraries: if you have libraries X, Y, and Z, and X->Z and Y->Z, then both X and Y must use the same Z.
+A sysadmin provides a set of libraries for the user to build against. They do not have to use Spack. In this case, for any two libraries in view/lib, they must use the same dependency libraries: if you have libraries X, Y, and Z, and X->Z and Y->Z, then both X and Y must link to the same Z.
 
 The self-contained environment described in (3) is not bound by this constraint, but (1) is
 
