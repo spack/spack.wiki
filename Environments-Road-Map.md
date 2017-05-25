@@ -23,7 +23,7 @@ A user creates an environment and installs some packages. The user can:
     1. export a description of the packages
     1. give it to another user, who can then rebuild it.
 
-The user may be working at a different site. Their system may not have the same compiler and may not be the same OS (this might be trickier so I'm curious who agrees with it).
+The user may be working at a different site. Their system may not have the same compiler and may not be the same OS (this might be trickier so I'm curious who agrees with it). They may want to build with the same instance of Spack (the same core code and the same package repository).
 
 ### 1. Multiple MPI Stacks (4)
 
