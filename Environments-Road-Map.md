@@ -100,6 +100,20 @@ spack environment concretize E1
 spack environment install E1 #install all the concretized specs
 ```
 
+(U1) suggests a shorthand for adding a spec to an environment and installing it:
+
+```
+spack install --environment=E1 mpi
+```
+
+When a user wants to upgrade a specific package they produce a new environment:
+
+```
+spack environment replace E1 E2 foo@...
+```
+
+This would create a new environment E2 which has all the same specs, except that foo differs between them.
+
 ### Creating environments from spec-lists (U1) 
 
 Add functionality to allow:
