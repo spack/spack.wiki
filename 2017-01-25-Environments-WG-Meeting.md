@@ -16,7 +16,7 @@
 ## Preliminary brainstorming
 Wow, there was a lot of feedback.
 
-1. [Charter and background from Todd](Spack Environments WG)
+1. [[Spack Environments WG]]
 1. [[Elizabeth's Conceptual Framework for Environments]]
 1. [[Elizabeth's WG use case]]
 1. [[Massimiliano Culpo's developer requirements]]
