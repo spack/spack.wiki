@@ -1,7 +1,7 @@
 ### Updates
 
-* 5/25 12:00pm PST: extensive rewrite which is more focused on use cases
-* 5/25 1:30pm PST: "environment" in command syntax is replaced with "context". A context can be used to modify a user's environment (e.g. PATH) but also can be used to group a set of packages together
+* 5/25 12pm PST: extensive rewrite which is more focused on use cases
+* 5/25 2pm PST: "environment" in command syntax is replaced with "context". A context can be used to modify a user's environment (e.g. PATH) but also can be used to group a set of packages together
 
 ### Intro
 
