@@ -149,7 +149,7 @@ Installing a new package X->Z' to a spec list when you have Y->Z already, but X 
 
 ```
 spack install --context=C1 X
->> Cannot install X, it requires Z' and Z is already installed in E1
+>> Cannot install X, it requires Z' and Z is already installed in C1
 spack install --context=C1 --run-only X
 ```
 
