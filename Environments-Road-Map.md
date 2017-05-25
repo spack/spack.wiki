@@ -51,7 +51,7 @@ A sysadmin uses Spack to provide an environment with MPI, BLAS, and LAPACK. The 
 
 A user has created Spack package descriptions for multiple packages they are developing. They want to use Spack to create an environment where they can develop one or more of these packages. If the packages are dynamically linked, they may want the option to rebuild a package and have the dependents make use of it without rebuilding them. This environment is self-contained in the sense that they are not going to build additional packages outside of the original set. The user may want to export spack settings to the format of another build system that is supported by an IDE.
 
-Both this and (1) describe cases where users are building with packages created by Spack. This describes a case where Spack can help out more if the user is willing to describe all the packages they are developing with spack.
+Both this and (U1) describe cases where users are building with packages created by Spack. This describes a case where Spack can help out more if the user is willing to describe all the packages they are developing with spack.
 
 (currently spack setup and spackdev are anticipated to fulfill this requirement)
 
@@ -69,7 +69,7 @@ The sysadmin provides a set of binaries for a user to run. For any two binaries 
 
 A sysadmin provides a set of libraries for the user to build against. They do not have to use Spack. In this case, for any two libraries in view/lib, they must use the same dependency libraries: if you have libraries X, Y, and Z, and X->Z and Y->Z, then both X and Y must link to the same Z.
 
-The self-contained environment described in (3) is not bound by this constraint, but (1) is
+The self-contained environment described in (U3) is not bound by this constraint, but (U1) is
 
 ### Mixed
 
