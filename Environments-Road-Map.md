@@ -34,7 +34,7 @@ A system administrator supports two teams that build their programs against diff
     * by loading modules, or
     * by pointing their build system at per-stack directories
 
-Given two stack descriptions, L1 and L2:
+Given two stack descriptions, E1 and E2:
 
 ```
 spack install --environment=E1 mpi%gcc@5.1
