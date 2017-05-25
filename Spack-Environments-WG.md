@@ -1,3 +1,13 @@
+Documents
+---------
+* [[Environments Road Map]] (WIP)
+
+Meetings
+---------
+* [[2017-01-25 Environments WG Meeting]]
+* [[Telcon: 2017-05-11]]
+* [[Telcon: 2017-05-03]]
+
 Charter
 ---------
 Email from Todd:
@@ -27,12 +37,3 @@ So, I would like to get a group together to talk about possibilities. I am conte
 In the short term, I think it would be good to do a few telcons and have people present what they’re working on.  Please fill out the doodle poll above and I’ll host the meetings over LLNL Webex once we’ve worked out when folks can participate.  I tried to choose times that will work for people in all the US time zones.
  
 If you don’t want/need to be involved, email me or just don’t fill out the poll.  Also, feel free to forward this along to others.  I may also advertise this on the Spack list in case there are interested folks who don’t come to the telcons, but this group is more than enough to start.
-
-Documents
----------
-
-Meetings
----------
-* [[2017-01-25 Environments WG Meeting]]
-* [[Telcon: 2017-05-11]]
-* [[Telcon: 2017-05-03]]
