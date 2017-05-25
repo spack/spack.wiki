@@ -1,24 +1,38 @@
 ### Intro
 
-Spack makes it easy to install anything you want, and you can install many different versions of a package simultaneously. However, it offers limited functionality to make it easy to use these packages, either to run the binaries that are built or to build using the libraries that are created. The proposal here describes modifications to Spack to support the following:
+Spack makes it easy to install anything you want, and you can install many different versions and configurations of a package simultaneously. We want to make it easier to use these packages.  That includes running them and developing with them (linking to them).
 
-* Identify a subset of installed packages and make them available in your environment together (i.e. added to $PATH)
-* Maintain a set of installed packages that is consistent, such that for example for all dependents on a library there is only one version of that library; users could then build against this set of packages outside of Spack
-* Create a context where you are working with a specified set of dependencies (e.g. a specific version of `mpi` and `blas`) and new Spack packages you install in that context use those dependencies
-* For a given dependency DAG, allow a user to iteratively develop one or more packages in that DAG
+An **environment** is a context describing a consistent working set of packages.
 
-(UPDATE 5/11) An environment may refer to:
+1. A context is a set of packages.
+1. A context can be used for:
+    * Running packages from the command line, as a user.
+    * Developing packages, potentially outside of Spack.
+1. Contexts can be shared and rebuilt (reproduced) by different Spack instances.
+1. Spack guarantees that packages in a context will be consistent.
+    * Consistency depends on how the environment is to be used (run or develop)
 
-* a context where the user is building packages with the expectation that they are working with a particular set of common dependencies
-* the exposure of a set of packages to a user in a familiar form: for example LD_LIBRARY_PATH, or the availability of a prefix analogous to /usr/ (with /usr/lib/, /usr/bin/, etc.)
-
-Generally, environment support in spack is intended to allow users to easily create environments, add to them, and swap between them.
+Spack will provide commands to create, share, modify, swap, and rebuild environments.
 
 ## Use cases
 
-### Use case 0:
+### 0. Reproducing a stack
 
-User starts with a Spack that has environments support added. They want to create two environments with a complete mpi, blas, and whatever else; the environments each have one instance of mpi etc. and they only differ in terms of what compiler each package is built with. They instantiate a spec list L1 and install mpi, blas, etc. with gcc@5.1, then they instantiate a second spec list L2 and install mpi, blas, etc. with gcc@6.3. The user can then module load everything in L1 together
+A user creates an environment and installs some packages. The user can:
+
+    1. export a description of the packages
+    1. give it to another user, who can then rebuild it.
+
+### 1. Multiple MPI Stacks
+
+A system administrator supports two teams that build their programs against different MPI/BLAS/LAPACK stacks with different compilers.
+
+* The system administrator should be able to name the stacks and specify which versions/configurations of MPI/BLAS/etc. are in the stacks.
+* The users should be able to build their software against the stacks either:
+    * by loading modules, or
+    * by pointing their build system at per-stack directories
+
+Given two stack descriptions, L1 and L2:
 
 ```
 spack install --spec-list=L1 mpi%gcc@5.1
