@@ -77,7 +77,7 @@ A sysadmin may want to provide some packages that only need to be run (e.g. emac
 
 ## Road map
 
-### Create a spec-list object to maintain separate contexts
+### Create a spec-list object to maintain separate contexts (U0, U1, U2)
 
 A sysadmin can use spec lists to maintain separate sets of (potentially conflicting) packages for different users. A spec list tracks the following information:
 
@@ -100,7 +100,7 @@ spack environment concretize E1
 spack environment install E1 #install all the concretized specs
 ```
 
-### Creating environments from spec-lists
+### Creating environments from spec-lists (U1) 
 
 Add functionality to allow:
 
@@ -111,15 +111,15 @@ Add functionality to allow:
 spack environment module-load E1
 ```
 
-### Improve reproducibility
+### Improve reproducibility (U0)
 
 Track the version (git commit id) of spack used to install each package
 
-### Combine a spec-list with a view
+### Combine a spec-list with a view (U1)
 
 Create an environment object which refers to the spec-list and the view. If the user enables it, modifying the spec-list can automatically update the view (so for example as the user installs packages to the environment, they automatically become available in the environment).
 
-### Build new packages using existing dependencies
+### Build new packages using existing dependencies (U1)
 
 ```
 spack install --environment=E1 python@3.5.1+foo
