@@ -114,7 +114,7 @@ spack environment replace E1 E2 foo@...
 
 This would create a new environment E2 which has all the same specs, except that foo differs between them.
 
-### Creating environments from spec-lists (U1) 
+### Modifying the user environment with spec-lists (U1) 
 
 Add functionality to allow:
 
