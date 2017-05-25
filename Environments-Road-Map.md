@@ -1,3 +1,8 @@
+### Updates
+
+* 5/25 12:00pm PST: extensive rewrite which is more focused on use cases
+* 5/25 1:30pm PST: "environment" in command syntax is replaced with "context". A context can be used to modify a user's environment (e.g. PATH) but also can be used to group a set of packages together
+
 ### Intro
 
 Spack makes it easy to install anything you want, and you can install many different versions and configurations of a package simultaneously. We want to make it easier to use these packages.  That includes running them and developing with them (linking to them).
@@ -34,13 +39,13 @@ A system administrator supports two teams that build their programs against diff
     * by loading modules, or
     * by pointing their build system at per-stack directories
 
-Given two stack descriptions, E1 and E2:
+Given two stack descriptions, C1 and C2:
 
 ```
-spack install --environment=E1 mpi%gcc@5.1
-spack install --environment=E1 netlib-lapack%gcc@5.1
-spack install --environment=E2 mpi%gcc@6.3
-spack install --environment=E2 atlas%gcc@6.3
+spack install --context=C1 mpi%gcc@5.1
+spack install --context=C1 netlib-lapack%gcc@5.1
+spack install --context=C2 mpi%gcc@6.3
+spack install --context=C2 atlas%gcc@6.3
 ```
 
 ### 2. Upgrade a package in an environment
@@ -77,7 +82,7 @@ A sysadmin may want to provide some packages that only need to be run (e.g. emac
 
 ## Road map
 
-### Create a spec-list object to maintain separate contexts (U0, U1, U2)
+### Create a spec-list object to represent a context (U0, U1, U2)
 
 A sysadmin can use spec lists to maintain separate sets of (potentially conflicting) packages for different users. A spec list tracks the following information:
 
@@ -88,41 +93,41 @@ A sysadmin can use spec lists to maintain separate sets of (potentially conflict
 The command syntax for this may look like:
 
 ```
-spack environment create E1
+spack context create C1
 ```
 
-This creates a directory ```spack/var/environments/E1```
+This creates a directory ```spack/var/contexts/C1```
 
 ```
-spack environment add E1 mpi
-spack environment add E1 boost
-spack environment concretize E1
-spack environment install E1 #install all the concretized specs
+spack context add C1 mpi
+spack context add C1 boost
+spack context concretize C1
+spack context install C1 #install all the concretized specs
 ```
 
 (U1) suggests a shorthand for adding a spec to an environment and installing it:
 
 ```
-spack install --environment=E1 mpi
+spack install --context=C1 mpi
 ```
 
 When a user wants to upgrade a specific package they produce a new environment:
 
 ```
-spack environment replace E1 E2 foo@...
+spack context replace C1 C2 foo@...
 ```
 
-This would create a new environment E2 which has all the same specs, except that foo differs between them.
+This would create a new context C2 which has all the same specs, except that foo differs between them.
 
-### Modifying the user environment with spec-lists (U1) 
+### Modifying the user environment with a context (U1) 
 
 Add functionality to allow:
 
-* Loading the modules for all packages in a spec-list
+* Loading the modules for all packages in a context
 * Creating a view (a merged prefix with bin/ and lib/)
 
 ```
-spack environment module-load E1
+spack context module-load C1
 ```
 
 ### Improve reproducibility (U0)
@@ -131,25 +136,25 @@ Track the version (git commit id) of spack used to install each package
 
 ### Combine a spec-list with a view (U1)
 
-Create an environment object which refers to the spec-list and the view. If the user enables it, modifying the spec-list can automatically update the view (so for example as the user installs packages to the environment, they automatically become available in the environment).
+Add an option to associate a context with a view. If the user enables it, modifying the context can automatically update the view (so for example as the user installs packages to the context, they automatically become available in the view).
 
 ### Build new packages using existing dependencies (U1)
 
 ```
-spack install --environment=E1 python@3.5.1+foo
-spack install --environment=E1 py-flake # this uses the python install from before
+spack install --context=C1 python@3.5.1+foo
+spack install --context=C1 py-flake # this uses the python install from before
 ```
 
 Installing a new package X->Z' to a spec list when you have Y->Z already, but X is just a command-line utility:
 
 ```
-spack install --environment=E1 X
+spack install --context=C1 X
 >> Cannot install X, it requires Z' and Z is already installed in E1
-spack install --environment=E1 --run-only X
+spack install --context=C1 --run-only X
 ```
 
 An interim solution (while concretizer updates are pending) may simply allow users to be explicit about this:
 
 ```
-spack install --env=E1 X ^[0]python # install X and use the python installed with the first record in the list
+spack install --context=C1 X ^[0]python # install X and use the python installed with the first record in the list
 ```
