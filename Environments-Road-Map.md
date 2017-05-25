@@ -93,17 +93,17 @@ Add functionality to allow:
 The command syntax for this may look like:
 
 ```
-spack spec-list create L1
+spack environment create E1
 ```
 
-This creates a directory ```spack/var/speclists/L1```
+This creates a directory ```spack/var/environments/E1```
 
 ```
-spack spec-list add L1 mpi
-spack spec-list add L1 boost
-spack spec-list concretize L1
-spack spec-list install L1
-spack spec-list module-load L1
+spack environment add E1 mpi
+spack environment add E1 boost
+spack environment concretize E1
+spack environment install E1
+spack environment module-load E1
 ```
 
 ### Improve reproducibility
@@ -117,8 +117,8 @@ Create an environment object which refers to the spec-list and the view. If the 
 ### Build new packages using existing dependencies
 
 ```
-spack install python@3.5.1+foo
-spack install py-flake # this uses the python install from before
+spack install --environment=E1 python@3.5.1+foo
+spack install --environment=E1 py-flake # this uses the python install from before
 ```
 
 Installing a new package X->Z' to a spec list when you have Y->Z already, but X is just a command-line utility:
@@ -132,5 +132,5 @@ spack install --environment=E1 --run-only X
 An intermediate solution may simply allow users to be explicit about this:
 
 ```
-spack install --spec-list=foo X ^[0]python # install X and use the python installed with the first record in the list
+spack install --env=E1 X ^[0]python # install X and use the python installed with the first record in the list
 ```
