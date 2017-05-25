@@ -16,14 +16,16 @@ Spack will provide commands to create, share, modify, swap, and rebuild environm
 
 ## Use cases
 
-### 0. Reproducing a stack
+### 0. Reproducing a stack (3)
 
 A user creates an environment and installs some packages. The user can:
 
     1. export a description of the packages
     1. give it to another user, who can then rebuild it.
 
-### 1. Multiple MPI Stacks
+The user may be working at a different site. Their system may not have the same compiler and may not be the same OS (this might be trickier so I'm curious who agrees with it).
+
+### 1. Multiple MPI Stacks (4)
 
 A system administrator supports two teams that build their programs against different MPI/BLAS/LAPACK stacks with different compilers.
 
