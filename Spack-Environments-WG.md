@@ -1,6 +1,6 @@
 Documents
 ---------
-* [[Environments Road Map]] (WIP)
+* [[Environments Road Map]] 
 
 Meetings
 ---------
