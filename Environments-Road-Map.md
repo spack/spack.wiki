@@ -82,11 +82,11 @@ A sysadmin may want to provide some packages that only need to be run (e.g. emac
 
 ## Road map
 
-### Create a spec-list object to represent a context (U0, U1, U2)
+### Create an object to represent a context (U0, U1, U2)
 
-A sysadmin can use spec lists to maintain separate sets of (potentially conflicting) packages for different users. A spec list tracks the following information:
+A user can create a context and associate a set of specs with it; these contexts can be used to maintain different sets of (potentially conflicting) packages for different users. A context tracks the following information:
 
-* For each package the user installed, what did they explicitly ask for: this is the user spec, which omits all of the details that are not specified by the user
+* For each package the user installed (and associated with the context), what did they explicitly ask for: this is the user spec, which omits all of the details that are not specified by the user
 * For each package that was installed, what exactly was installed: this includes details like the exact compiler used, and all details that Spack "fills in"
 * As an implementation detail, it may also need to maintain an intermediate representation between these two
 
@@ -134,9 +134,9 @@ spack context module-load C1
 
 Track the version (git commit id) of spack used to install each package
 
-### Combine a spec-list with a view (U1)
+### Associate a view with a context (U1)
 
-Add an option to associate a context with a view. If the user enables it, modifying the context can automatically update the view (so for example as the user installs packages to the context, they automatically become available in the view).
+If the user enables it, modifying the context can automatically update a view - as the user installs packages to the context, they automatically become available in the view.
 
 ### Build new packages using existing dependencies (U1)
 
@@ -145,7 +145,7 @@ spack install --context=C1 python@3.5.1+foo
 spack install --context=C1 py-flake # this uses the python install from before
 ```
 
-Installing a new package X->Z' to a spec list when you have Y->Z already, but X is just a command-line utility:
+Installing a new package X->Z' to a context when you have Y->Z already, but X is just a command-line utility:
 
 ```
 spack install --context=C1 X
