@@ -105,13 +105,13 @@ spack context concretize C1
 spack context install C1 #install all the concretized specs
 ```
 
-(U1) suggests a shorthand for adding a spec to an environment and installing it:
+(U1) suggests a shorthand for adding a spec to a context and installing it:
 
 ```
 spack install --context=C1 mpi
 ```
 
-When a user wants to upgrade a specific package they produce a new environment:
+When a user wants to upgrade a specific package they produce a new context:
 
 ```
 spack context replace C1 C2 foo@...
