@@ -156,5 +156,5 @@ spack install --context=C1 --run-only X
 An interim solution (while concretizer updates are pending) may simply allow users to be explicit about this:
 
 ```
-spack install --context=C1 X ^[0]python # install X and use the python installed with the first record in the list
+spack install --context=C1 X ^[0]python # install X and use the python installed with the first spec added to the context
 ```
