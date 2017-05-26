@@ -119,7 +119,7 @@ spack context replace C1 C2 foo@...
 
 This would create a new context C2 which has all the same specs, except that foo differs between them.
 
-### Modifying the user environment with a context (U1) 
+### Modifying the user environment with a context object (U1) 
 
 Add functionality to allow:
 
