@@ -21,6 +21,7 @@ Spack telcons are held on Thursdays at 1pm Pacific time, approximately weekly.  
 ## Telcon notes
 Here you can find notes and agenda items from the telcons.
 ### 2017
+  * [[Telcon: 2017-09-14]]
   * [[Telcon: 2017-08-31]]
   * [[Telcon: 2017-08-24]]
   * [[Telcon: 2017-08-03]]
