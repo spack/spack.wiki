@@ -5,3 +5,4 @@ This page was created with the intention of tracking common issues. There are a 
 * packageX requires packageY variant +foo, but spec asked for ~foo: https://github.com/LLNL/spack/issues/5465
   * See also: https://github.com/LLNL/spack/issues/2632
 * `spack spec X ^Y` reports `==> Error: X does not depend on Y` even though `spack spec X` includes `Y` as a dependency: (TODO: find the core issue)
+* `spack spec` is not using settings in packages.yaml: (TODO: there are several issues related to this)
