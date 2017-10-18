@@ -1,0 +1,5 @@
+Note: this is primarily intended for consumption by Spack developers.
+
+This page is intended to track special-case logic in package.py files. If multiple packages end up requiring the same special case logic that would indicate that we should provide it as part of the Spack library.
+
+* `filter_file` can fail on files that are read-only: see #5746
