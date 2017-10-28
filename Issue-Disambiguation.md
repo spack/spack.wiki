@@ -7,6 +7,7 @@ This page was created with the intention of tracking common issues. There are a 
   * See also: https://github.com/LLNL/spack/issues/2632
 * `spack spec X ^Y` reports `==> Error: X does not depend on Y` even though `spack spec X` includes `Y` as a dependency:
   * (TODO: find the core issue)
+  * A newer report of this issue: https://github.com/LLNL/spack/issues/5707
 * `spack spec` is not using settings in packages.yaml:
   * https://github.com/LLNL/spack/issues/4913
   * https://github.com/LLNL/spack/issues/5110
