@@ -16,4 +16,5 @@ This page was created with the intention of tracking common issues. There are a 
   * See also: https://github.com/LLNL/spack/issues/646
   * See also: https://github.com/LLNL/spack/issues/5241
   * See also: https://github.com/LLNL/spack/issues/5167
+  * See also: https://github.com/LLNL/spack/issues/4610
   * Recent report of this issue: https://github.com/LLNL/spack/issues/5839
