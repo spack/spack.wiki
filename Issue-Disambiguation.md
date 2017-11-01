@@ -12,4 +12,7 @@ This page was created with the intention of tracking common issues. There are a 
   * https://github.com/LLNL/spack/issues/4913
   * https://github.com/LLNL/spack/issues/5110
   * (TODO: there are additional issues related to this)
-
+* Spack rebuilds dependencies too much
+  * See also: https://github.com/LLNL/spack/issues/646
+  * See also: https://github.com/LLNL/spack/issues/5241
+  * Recent report of this issue: https://github.com/LLNL/spack/issues/5839
