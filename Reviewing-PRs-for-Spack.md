@@ -27,3 +27,7 @@ You may also want to check whether a package with a similar name exists - the pa
 > The next most important thing when reviewing a PR is to know who to ping. For example, if someone touches a package where I know the developers or someone who frequently contributes to that package (according to git history) then I try to ping them. 
 
 If you select "view" on any file in the github diff interface, you can then select "history" or "blame" for the file, which gives all the information about who wrote what (and the commit messages hopefully provide the "why").
+
+### In general
+
+* Package PRs do not need to meet coverage thresholds in CI
