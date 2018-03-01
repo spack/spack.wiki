@@ -6,20 +6,22 @@
 
 ## Reviewing Package PRs
 
-Based on suggestions from Adam J. Stewart:
+Based on suggestions from Adam J. Stewart (and mostly copied from an email):
 
 ### 1. New package
 
-You don't have to test the package install. The flake8/doc tests should pass (if not wait for the submitter to fix that before proceeding). Other failures e.g. the unit/build tests are more likely to be transient issues with the CI.
+You don't have to test the package install. The flake8/doc tests should pass (if not, wait for the submitter to fix that before proceeding). Other failures e.g. the unit/build tests are more likely to be transient issues with the CI.
 
-I try to be lenient with these. I don't bother testing it myself, I assume the person packaging it knows what they're doing. These are the PRs where you're most likely to "look for places where Spack data structures would simplify things". If you have the time, searching other package managers like Homebrew, or installation tutorials like Linux from Scratch can be very beneficial when reviewing a new package.
+> These are the PRs where you're most likely to "look for places where Spack data structures would simplify things". If you have the time, searching other package managers like Homebrew, or installation tutorials like Linux from Scratch can be very beneficial when reviewing a new package.
 
 ### 2. New version
 
-If the only thing the user did was add a new version, I generally merge right away. Just make sure versions are sorted from newest to oldest, and make sure they confirm that any existing patches still apply properly for this new version.
+> If the only thing the user did was add a new version, I generally merge right away. Just make sure versions are sorted from newest to oldest, and make sure they confirm that any existing patches still apply properly for this new version.
 
 ### 3. New variant, or other installation method modifications
 
-These ones require a bit more thought. Is the variant really necessary? Could we just change the default to this new flag? Could the variant work better as a multi-valued variant? If someone makes modifications to an existing package, especially one that I know is popular or that I personally use, I'm going to be more strict about waiting for 1-3 people to test the PR before I merge it.
+> These ones require a bit more thought. Is the variant really necessary? Could we just change the default to this new flag? Could the variant work better as a multi-valued variant? If someone makes modifications to an existing package, especially one that I know is popular or that I personally use, I'm going to be more strict about waiting for 1-3 people to test the PR before I merge it.
 
-The next most important thing when reviewing a PR is to know who to ping. For example, if someone touches a package where I know the developers or someone who frequently contributes to that package (according to git history) then I try to ping them. 
+> The next most important thing when reviewing a PR is to know who to ping. For example, if someone touches a package where I know the developers or someone who frequently contributes to that package (according to git history) then I try to ping them. 
+
+If you select "view" on any file in the github diff interface, you can then select "history" or "blame" for the file, which gives all the information about who wrote what (and the commit messages hopefully provide the "why").
