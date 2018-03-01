@@ -14,6 +14,8 @@ You don't have to test the package install. The flake8/doc tests should pass (if
 
 > These are the PRs where you're most likely to "look for places where Spack data structures would simplify things". If you have the time, searching other package managers like Homebrew, or installation tutorials like Linux from Scratch can be very beneficial when reviewing a new package.
 
+You may also want to check whether a package with a similar name exists - the package may have been added already! Some types of packages follow certain naming conventions, e.g. adding a prefix of `py-` for python packages like `py-setuptools`.
+
 ### 2. New version
 
 > If the only thing the user did was add a new version, I generally merge right away. Just make sure versions are sorted from newest to oldest, and make sure they confirm that any existing patches still apply properly for this new version.
