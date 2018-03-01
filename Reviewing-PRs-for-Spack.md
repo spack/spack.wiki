@@ -1,0 +1,25 @@
+## Using Github interface
+
+* If you start at a PR page `https://github.com/spack/spack/pull/<number>`, navigate to the "Files changed" tab. This will display a diff
+* If you hover your mouse to the left of any line in the diff you have the option to add a comment. When you enter that comment you can either add it as a single comment or choose to "start a review" which will group your comments together
+* When you are finished commenting you can select the "Review changes" button which gives you the option to summarize the feedback and then approve/reject
+
+## Reviewing Package PRs
+
+Based on suggestions from Adam J. Stewart:
+
+### 1. New package
+
+You don't have to test the package install. The flake8/doc tests should pass (if not wait for the submitter to fix that before proceeding). Other failures e.g. the unit/build tests are more likely to be transient issues with the CI.
+
+I try to be lenient with these. I don't bother testing it myself, I assume the person packaging it knows what they're doing. These are the PRs where you're most likely to "look for places where Spack data structures would simplify things". If you have the time, searching other package managers like Homebrew, or installation tutorials like Linux from Scratch can be very beneficial when reviewing a new package.
+
+### 2. New version
+
+If the only thing the user did was add a new version, I generally merge right away. Just make sure versions are sorted from newest to oldest, and make sure they confirm that any existing patches still apply properly for this new version.
+
+### 3. New variant, or other installation method modifications
+
+These ones require a bit more thought. Is the variant really necessary? Could we just change the default to this new flag? Could the variant work better as a multi-valued variant? If someone makes modifications to an existing package, especially one that I know is popular or that I personally use, I'm going to be more strict about waiting for 1-3 people to test the PR before I merge it.
+
+The next most important thing when reviewing a PR is to know who to ping. For example, if someone touches a package where I know the developers or someone who frequently contributes to that package (according to git history) then I try to ping them. 
