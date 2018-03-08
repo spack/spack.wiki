@@ -26,7 +26,7 @@ You may also want to check whether a package with a similar name exists - the pa
 
 > The next most important thing when reviewing a PR is to know who to ping. For example, if someone touches a package where I know the developers or someone who frequently contributes to that package (according to git history) then I try to ping them. 
 
-4. New patch
+### 4. New patch
 
 Generally it's good for every patch to include the following:
 
