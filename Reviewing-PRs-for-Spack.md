@@ -39,3 +39,9 @@ Generally the patch should be of interest to all users of the package. Sometimes
 
 * Package PRs do not need to meet coverage thresholds in CI
 * If you select "view" on any file in the github diff interface, you can then select "history" or "blame" for the file, which gives all the information about who wrote what (and the commit messages hopefully provide the "why").
+
+## Suggestions for specific package types
+
+### Python
+
+* For packages available from pypi, the preferred URL format is `https://pypi.io/packages/source/<first letter of package name>/<package name>/<package name>-<version>.tar.gz`, for example `https://pypi.io/packages/source/C/Cheetah/Cheetah-2.3.0.tar.gz` is preferred to `https://files.pythonhosted.org/packages/b4/18/a9b2f0f09e99024f4a9ea1ab80b6807aaecb7d1552529ea3590ad3d7bc93/Cheetah-2.3.0.tar.gz` since Spack is able to substitute other versions into the first URL
