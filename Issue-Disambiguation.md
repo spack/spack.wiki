@@ -2,24 +2,28 @@ Note: this is primarily intended for consumption by Spack developers.
 
 This page was created with the intention of tracking common issues. There are a number of issues in Spack that are commonly the culprit when a user reports "I tried to build package X and encountered an error Y". We can keep track of the core issue for each problem here and use it to close issues that are redundant (or keep track of when they ought to be fixed).
 
-* (1) packageX requires packageY variant +foo, but spec asked for ~foo:
+### (1) packageX requires packageY variant +foo, but spec asked for ~foo:
   * https://github.com/LLNL/spack/issues/5465
   * See also: https://github.com/LLNL/spack/issues/2632
-* (2) `spack spec X ^Y` reports `==> Error: X does not depend on Y` even though `spack spec X` includes `Y` as a dependency:
+
+### (2) `spack spec X ^Y` reports `==> Error: X does not depend on Y` even though `spack spec X` includes `Y` as a dependency:
   * (UPDATE 6/6/18): this should be addressed by https://github.com/spack/spack/pull/8162
   * (TODO: find the core issue)
   * A newer report of this issue: https://github.com/LLNL/spack/issues/5707
-* (3) `spack spec` is not using settings in packages.yaml:
+
+### (3) `spack spec` is not using settings in packages.yaml:
   * https://github.com/LLNL/spack/issues/4913
   * https://github.com/LLNL/spack/issues/5110
   * (TODO: there are additional issues related to this)
-* (4) Spack rebuilds dependencies too much
+
+### (4) Spack rebuilds dependencies too much
   * See also: https://github.com/LLNL/spack/issues/646
   * See also: https://github.com/LLNL/spack/issues/5241
   * See also: https://github.com/LLNL/spack/issues/5167
   * See also: https://github.com/LLNL/spack/issues/4610
   * Recent report of this issue: https://github.com/LLNL/spack/issues/5839
-* (5) Error: Multiple providers found for 'foo'
+
+### (5) Error: Multiple providers found for 'foo'
   * https://github.com/spack/spack/issues/7986
   * https://github.com/spack/spack/issues/7339
   * https://github.com/spack/spack/issues/8133
