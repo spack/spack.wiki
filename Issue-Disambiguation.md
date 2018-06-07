@@ -30,3 +30,5 @@ This page was created with the intention of tracking common issues. There are a 
   * Note that the following issues appear similar but *actually* occur because Spack does not allow multiple packages which provide the same virtual:
     * https://github.com/spack/spack/issues/7901
     * https://github.com/spack/spack/issues/8059
+
+These are actually in the same class of problems as (1). Now that https://github.com/spack/spack/pull/8162 has been merged, specifying a provider explicitly on the command line will generally circumvent this problem.
