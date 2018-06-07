@@ -5,6 +5,12 @@ This page was created with the intention of tracking common issues. There are a 
 * packageX requires packageY variant +foo, but spec asked for ~foo:
   * https://github.com/LLNL/spack/issues/5465
   * See also: https://github.com/LLNL/spack/issues/2632
+* Error: Multiple providers found for 'foo'
+  * https://github.com/spack/spack/issues/7986
+  * https://github.com/spack/spack/issues/7339
+  * Note that the following issues appear similar but *actually* occur because Spack does not allow multiple packages which provide the same virtual:
+    * https://github.com/spack/spack/issues/7901
+    * https://github.com/spack/spack/issues/8059
 * `spack spec X ^Y` reports `==> Error: X does not depend on Y` even though `spack spec X` includes `Y` as a dependency:
   * (UPDATE 6/6/18): this should be addressed by https://github.com/spack/spack/pull/8162
   * (TODO: find the core issue)
