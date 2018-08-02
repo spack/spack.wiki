@@ -35,9 +35,7 @@ These are actually in the same class of problems as (1). Now that https://github
 
 ### (6) gcc+binutils and gcc~binutils
 
-Most systems fail when you try `spack install gcc+binutils`. A few systems need it though. The exact reason why merits some investigation (but 
-
-See:
+Most systems fail when you try `spack install gcc+binutils`. A few systems need it though. The exact reason why merits some investigation. See:
 
 * https://github.com/spack/spack/issues/8852
 * (This may be the most useful, suggests static c libs may not be available everywhere) https://github.com/spack/spack/issues/6080
