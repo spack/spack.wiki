@@ -32,3 +32,14 @@ This page was created with the intention of tracking common issues. There are a 
     * https://github.com/spack/spack/issues/8059
 
 These are actually in the same class of problems as (1). Now that https://github.com/spack/spack/pull/8162 has been merged, specifying a provider explicitly on the command line will generally circumvent this problem.
+
+### (6) gcc+binutils and gcc~binutils
+
+Most systems fail when you try `spack install gcc+binutils`. A few systems need it though. The exact reason why merits some investigation (but 
+
+See:
+
+* https://github.com/spack/spack/issues/8852
+* (This may be the most useful, suggests static c libs may not be available everywhere) https://github.com/spack/spack/issues/6080
+* https://github.com/spack/spack/issues/5397
+* (Merged PR which turns of `binutils` variant by default) https://github.com/spack/spack/pull/4973
