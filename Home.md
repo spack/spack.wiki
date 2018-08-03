@@ -18,7 +18,3 @@ There are weekly Spack teleconferences on Thursdays at 1pm Pacific Time.  Join t
 Working Groups
 ------------------
   * [[Spack Environments WG]]
-
-Status
----------
-The level of support varies by platform, but we intend to support the largest supercomputer platforms: Linux, Blue Gene/Q, and Cray machines, as well as the CORAL machines to be deployed at Lawrence Livermore, Argonne, and Oak Ridge National Laboratories.  These are [Summit & Sierra](http://www.cnet.com/news/ibm-nvidia-land-325-million-supercomputer-deal/) at LLNL and ORNL, and [Aurora](https://www.alcf.anl.gov/articles/introducing-aurora) at ANL.
