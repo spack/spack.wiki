@@ -5,6 +5,7 @@ This page was created with the intention of tracking common issues. There are a 
 ### (1) packageX requires packageY variant +foo, but spec asked for ~foo:
   * https://github.com/LLNL/spack/issues/5465
   * See also: https://github.com/LLNL/spack/issues/2632
+  * See also: https://github.com/spack/spack/issues/9753
 
 ### (2) `spack spec X ^Y` reports `==> Error: X does not depend on Y` even though `spack spec X` includes `Y` as a dependency:
   * (UPDATE 6/6/18): this should be addressed by https://github.com/spack/spack/pull/8162
