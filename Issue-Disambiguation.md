@@ -44,3 +44,7 @@ Most systems fail when you try `spack install gcc+binutils`. A few systems need 
 * (This may be the most useful, suggests static c libs may not be available everywhere) https://github.com/spack/spack/issues/6080
 * https://github.com/spack/spack/issues/5397
 * (Merged PR which turns off `binutils` variant by default) https://github.com/spack/spack/pull/4973
+
+### (7) My package requires python > 3, and a dependency needs python < 3 to build
+
+Currently Spack requires exactly one version of each package (even if the other version would only be needed for build). There have been a few attempts at adding this behavior to Spack, most recently https://github.com/spack/spack/pull/4595. It is a priority but the exact timeline when this will be addressed is unknown.
