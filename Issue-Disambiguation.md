@@ -43,4 +43,4 @@ Most systems fail when you try `spack install gcc+binutils`. A few systems need 
 * https://github.com/spack/spack/issues/8852
 * (This may be the most useful, suggests static c libs may not be available everywhere) https://github.com/spack/spack/issues/6080
 * https://github.com/spack/spack/issues/5397
-* (Merged PR which turns of `binutils` variant by default) https://github.com/spack/spack/pull/4973
+* (Merged PR which turns off `binutils` variant by default) https://github.com/spack/spack/pull/4973
