@@ -11,6 +11,7 @@
 ### 3. Assign/change any tags
 
 * E.g. sometimes people say that something is a bug when actually it's a feature request
+* They may also add the `help wanted` and `good first issue` labels (see https://help.github.com/en/articles/helping-new-contributors-find-your-project-with-labels)
 
 ### 4. Request any additional pertinent information
 
