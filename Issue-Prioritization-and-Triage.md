@@ -4,7 +4,7 @@
 
 * Generally all issues in the same category will be triaged by the same core developer, so this will hopefully make it easier to identify duplicate issues
 * The issue may be closed and linked to a duplicate
-* Use the issue disambiguation page: https://github.com/spack/spack/wiki/Issue-Disambiguation
+* There is an issue disambiguation page at: https://github.com/spack/spack/wiki/Issue-Disambiguation
 
 ### 2. Choose the best possible name for the issue based on their assessment
 
