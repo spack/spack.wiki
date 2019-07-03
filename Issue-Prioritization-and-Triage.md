@@ -2,7 +2,9 @@
 
 ### 1. Look for similar issues (closed or open)
 
-Use the issue disambiguation page
+* Generally all issues in the same category will be triaged by the same core developer, so this will hopefully make it easier to identify duplicate issues
+* The issue may be closed and linked to a duplicate
+* Use the issue disambiguation page: https://github.com/spack/spack/wiki/Issue-Disambiguation
 
 ### 2. Choose the best possible name for the issue based on their assessment
 
@@ -12,6 +14,7 @@ Use the issue disambiguation page
 
 ### 4. Request any additional pertinent information
 
+* If the person doing the triaging feels there isn't sufficient information, then they may request more information before assigning the bug
 
 ### 5. Determine priority
 
