@@ -4,16 +4,16 @@
 
 Use the issue disambiguation page
 
-## 2. Choose the best possible name for the issue based on their assessment
+### 2. Choose the best possible name for the issue based on their assessment
 
-## 3. Assign/change any tags
+### 3. Assign/change any tags
 
 * E.g. sometimes people say that something is a bug when actually it's a feature request
 
-## 4. Request any additional pertinent information
+### 4. Request any additional pertinent information
 
 
-## 5. Determine priority
+### 5. Determine priority
 
 * The priorities are: immediate, high, and low
   * "immediate" refers to issues that affect all Spack packages, or a large percentage of them (e.g. a bug that breaks all Autotools-based packages)
@@ -28,6 +28,6 @@ Use the issue disambiguation page
 * If there is a workaround (e.g. a config.yaml change) then that lowers priority
 * If the reporter of the issue suggests a fix then that raises priority
 
-## 6. Assign issue
+### 6. Assign issue
 
 * The assignee might not be immediately available to work on the issue.
