@@ -22,6 +22,10 @@
 * The priorities are: immediate, high, and low
   * "immediate" refers to issues that affect all Spack packages, or a large percentage of them (e.g. a bug that breaks all Autotools-based packages)
   * "high" and "low" are up to the discretion of whoever does the triage but generally reflects an estimation of (a) severity and (b) reproducibility
+* Is it an issue with Spack core?
+  * If a bug in Spack is preventing the build from proceeding, that significantly increases the priority
+* Does it affect the package build, or does it affect modules?
+  * If the package can build, that lowers the priority
 * Does it affect one build or multiple?
 * Is it a feature request or a true bug?
   * If we claim to do something and it doesn't work, that's a bug
