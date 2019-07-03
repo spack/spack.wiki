@@ -6,7 +6,7 @@
 * The issue may be closed and linked to a duplicate
 * There is an issue disambiguation page at: https://github.com/spack/spack/wiki/Issue-Disambiguation
 
-### 2. Choose the best possible name for the issue based on their assessment
+### 2. Choose the best possible name for the issue
 
 ### 3. Assign/change any tags
 
