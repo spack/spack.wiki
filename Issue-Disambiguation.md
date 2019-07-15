@@ -29,6 +29,7 @@ This page was created with the intention of tracking common issues. There are a 
   * https://github.com/spack/spack/issues/7986
   * https://github.com/spack/spack/issues/7339
   * https://github.com/spack/spack/issues/8133
+  * https://github.com/spack/spack/issues/11987
 
 Note that the following issues appear similar but *actually* occur because Spack does not allow multiple packages which provide the same virtual:
   * https://github.com/spack/spack/issues/7901
