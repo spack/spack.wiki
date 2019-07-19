@@ -17,11 +17,16 @@
 
 * If the person doing the triaging feels there isn't sufficient information, then they may request more information before assigning the bug
 
-### 5. Determine priority
+### 5. Determine ~priority~ impact/severity
 
-* The priorities are: immediate, high, and low
-  * "immediate" refers to issues that affect all Spack packages, or a large percentage of them (e.g. a bug that breaks all Autotools-based packages)
-  * "high" and "low" are up to the discretion of whoever does the triage but generally reflects an estimation of (a) severity and (b) reproducibility
+Assign a tag which indicates the impact/severity of the issue. The impact tags are:
+
+* impact-high
+* impact-medium
+* impact-low
+
+Which tag to assign is up to the discretion of whoever does the triage but generally reflects an estimation of (a) severity and (b) reproducibility.
+
 * Is it an issue with Spack core?
   * If a bug in Spack is preventing the build from proceeding, that significantly increases the priority
 * Does it affect the package build, or does it affect modules?
