@@ -10,8 +10,10 @@
 
 ### 3. Assign/change any tags
 
-* E.g. sometimes people say that something is a bug when actually it's a feature request
+* Examine each tag that the user assigned to the issue and decide whether you think it applies.
+  * E.g. sometimes people say that something is a bug when actually it's a feature request
 * They may also add the `help wanted` and `good first issue` labels (see https://help.github.com/en/articles/helping-new-contributors-find-your-project-with-labels)
+* You can decide to add other labels that summarize the nature of the issue (e.g. if it appears to be an issue with fetching source)
 
 ### 4. Request any additional pertinent information
 
