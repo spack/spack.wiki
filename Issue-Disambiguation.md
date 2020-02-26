@@ -47,6 +47,8 @@ Most systems fail when you try `spack install gcc+binutils`. A few systems need 
 * (This may be the most useful, suggests static c libs may not be available everywhere) https://github.com/spack/spack/issues/6080
 * https://github.com/spack/spack/issues/5397
 * (Merged PR which turns off `binutils` variant by default) https://github.com/spack/spack/pull/4973
+* https://github.com/spack/spack/pull/15075 as relates to macOS platform
+* https://github.com/spack/spack/pull/14706 regarding `+binutils` as necessary for gcc7+, rhel6, and OpenBLAS
 
 ### (7) My package requires python > 3, and a dependency needs python < 3 to build
 
