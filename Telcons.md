@@ -21,6 +21,7 @@ Spack telcons are held on Thursdays at 1pm Pacific time, approximately weekly.  
 ## Telcon notes
 Here you can find notes and agenda items from the telcons.
 ### 2020
+  * [[Telcon: 2020-06-04]]
   * [[Telcon: 2020-05-21]]
   * [[Telcon: 2020-05-07]]
   * [[Telcon: 2020-04-23]]
