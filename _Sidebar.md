@@ -5,3 +5,4 @@
 * [[Packaging Special Cases]]
 * [[Reviewing PRs for Spack]]
 * [[Issue Prioritization and Triage]]
+* [[Most wanted packages for external detection]]
