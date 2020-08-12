@@ -6,3 +6,4 @@
 * tar
 * python (#16684)
 * pkgconfig (#16690)
+* perl (#17756)
