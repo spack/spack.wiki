@@ -2,8 +2,12 @@
 * m4 (#16693)
 * autoconf (#16692)
 * libtool (#16691)
-* git
+* git (#18010)
 * tar (#18002)
 * python (#16684)
 * pkgconfig (#16690)
 * perl (#17756)
+* cuda
+* cudnn
+* some of the lapacks
+* all of the MPIs
