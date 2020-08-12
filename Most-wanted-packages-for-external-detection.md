@@ -7,7 +7,7 @@
 * python (#16684)
 * pkgconfig (#16690)
 * perl (#17756)
-* cuda
+* cuda (#18011)
 * cudnn
 * some of the lapacks
 * all of the MPIs
