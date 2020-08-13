@@ -11,3 +11,7 @@
 * cudnn
 * some of the lapacks
 * all of the MPIs
+ * spectrum-mpi (#18055)
+ * openmpi
+ * mpich
+ * mvapich
