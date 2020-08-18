@@ -10,8 +10,8 @@
 * cuda (#18011)
 * cudnn
 * some of the lapacks
-* all of the MPIs
- * spectrum-mpi (#18055)
- * openmpi
- * mpich
- * mvapich
+* all of the MPIs 
+  * spectrum-mpi (#18055)
+  * openmpi
+  * mpich
+  * mvapich
