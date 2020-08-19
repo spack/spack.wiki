@@ -14,4 +14,4 @@
   * spectrum-mpi (#18055)
   * openmpi
   * mpich
-  * mvapich
+  * mvapich2 (#18177)
