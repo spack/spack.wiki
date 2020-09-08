@@ -18,3 +18,5 @@
   * openmpi
   * mpich (#18330)
   * mvapich2 (#18177)
+  * intel-mpi
+  * mpt
