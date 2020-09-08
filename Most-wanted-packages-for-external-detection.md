@@ -9,6 +9,8 @@
 * perl (#17756)
 * cuda (#18011)
 * ncurses
+* gawk
+* sed
 * cudnn
 * some of the lapacks
 * all of the MPIs 
