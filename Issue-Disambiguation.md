@@ -10,6 +10,7 @@ This page was created with the intention of tracking common issues. There are a 
   * See also: https://github.com/spack/spack/issues/9839
   * See also: https://github.com/spack/spack/issues/12240
   * See also: https://github.com/spack/spack/issues/14793
+  * See also: https://github.com/spack/spack/issues/18940
 ### (2) `spack spec X ^Y` reports `==> Error: X does not depend on Y` even though `spack spec X` includes `Y` as a dependency:
   * (UPDATE 6/6/18): this should be addressed by https://github.com/spack/spack/pull/8162
   * A newer report of this issue: https://github.com/LLNL/spack/issues/5707
