@@ -35,7 +35,7 @@ optional arguments:
   -h, --help  show this help message and exit
 ```
 
-## Which built-in packages illustrate smoke testing features?
+## Which built-in packages illustrate smoke testing capabilities?
 
 The table below reflects early smoke tests for a subset of packages.  These tests were used to establish a preliminary test framework within Spack based on actual packages. 
 
