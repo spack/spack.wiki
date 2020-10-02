@@ -1,5 +1,7 @@
 ## What is smoke testing in Spack?
 
+Smoke tests 
+
 ## How does Spack support smoke testing?
 
 ## Which built-in packages illustrate smoke testing features?
@@ -26,7 +28,7 @@
 | py-vermin   | N | N | N | N | Runs `make test`; _review needed_ |
 | python      | N | N | N | N | Uses hard-coded examples |
 | sqlite      | Y | N | N | Y | Adds and runs binaries against simple example database |
-| umpire      | Y | Y | Y | Y | Copies build tests; runs subset of benchmarks, cookbook, example, plots, tools, and tutorials |
+| umpire      | N | N | N | Y | Copies build tests; runs subset of benchmark, cookbook, example, plots, tools, and tutorials |
 
 ## References
 
