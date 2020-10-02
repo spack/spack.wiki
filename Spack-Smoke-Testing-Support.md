@@ -63,6 +63,3 @@ The table below reflects early smoke tests for a subset of packages.  These test
 | python      | N | N | N | N | Uses hard-coded examples |
 | sqlite      | Y | N | N | Y | Adds and runs binaries against simple example database |
 | umpire      | N | N | N | Y | Copies build tests; runs subset of benchmark, cookbook, example, plots, tools, and tutorials |
-
-## References
-
