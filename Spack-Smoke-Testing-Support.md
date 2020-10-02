@@ -27,9 +27,9 @@ positional arguments:
     run       Run tests for the specified installed packages.
     list      List all installed packages with available tests.
     find      Find tests that are running or have available results.
-    status    Get the current status for a particular Spack test suites.
-    results   Get the results from Spack test suites (default all).
-    remove    Remove results for a test from the test stage.
+    status    Get the current status for the specified Spack test suite(s).
+    results   Get the results from Spack test suite(s) (default all).
+    remove    Remove results from Spack test suite(s) (default all).
 
 optional arguments:
   -h, --help  show this help message and exit
