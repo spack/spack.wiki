@@ -21,7 +21,7 @@ Smoke tests
 | libxml2     | Y | N | N | Y | Adds DTD and XML files used in tests of installed binaries; runs existing _import_module_test_ |
 | m4          | Y | N | N | Y | Adds example _m4_ and expected output files |
 | mpi         | N | N | Y | Y | (VIRTUAL) Adds, compiles, and runs (single processor) two test source files |
-| openmpi     | Y | Y | Y | N | Copies, builds (via make), and runs source _examples_ |
+| openmpi     | Y | Y | Y | N | Copies, builds (via make), and runs source _examples_; also runs _mpi_ tests |
 | patchelf    | Y | N | N | Y | Adds and uses example |
 | perl        | Y | N | N | N | Hard codes and uses an example |
 | py-accimage | N | N | N | N | _review needed_ |
