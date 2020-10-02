@@ -1,10 +1,44 @@
 ## What is smoke testing in Spack?
 
-Smoke tests 
+Smoke tests are intended to be quick tests of the installation of a package to determine whether more extensive regression testing should be performed.  These tests will ideally check the core functionality of the package.
 
 ## How does Spack support smoke testing?
+### Features
 
+Smoke (or install) test support was added in PR [15702](https://github.com/spack/spack/pull/15702).  Preliminary capabilities include the ability to:
+
+* define multi-part tests;
+* copy files and directories from staged source during the installation process;
+* run arbitrary executables (including compilation and linking);
+* add arbitrary files for use in the tests; and
+* run smoke tests on an arbitrary number of packages under a single name (or alias).
+
+Spack tracks and logs the output of multi-part tests during execution.
+
+### Command line
+
+```
+usage: spack test [-h] SUBCOMMAND ...
+
+run spack's tests for an install
+
+positional arguments:
+  SUBCOMMAND
+    run       Run tests for the specified installed packages.
+    list      List all installed packages with available tests.
+    find      Find tests that are running or have available results.
+    status    Get the current status for a particular Spack test suites.
+    results   Get the results from Spack test suites (default all).
+    remove    Remove results for a test from the test stage.
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
+
+### spack test list
 ## Which built-in packages illustrate smoke testing features?
+
+The table below reflects early smoke tests for a subset of packages.  These tests were used to establish a preliminary test framework within Spack based on actual packages. 
 
 | Package     | Version Checks | Copies From Source | Compiles Source | Adds Test | Notes |
 |:-----------:|:--------------:|:------------------:|:---------------:|:---------:|-------|
@@ -32,4 +66,3 @@ Smoke tests
 
 ## References
 
-https://github.com/spack/spack/pull/15702
