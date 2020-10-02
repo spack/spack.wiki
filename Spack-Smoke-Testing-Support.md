@@ -39,7 +39,7 @@ optional arguments:
 
 The table below reflects early smoke tests for a subset of packages.  These tests were used to establish a preliminary test framework within Spack based on actual packages. 
 
-| Package     | Version Checks | Copies From Source | Compiles Source | Adds Test | Notes |
+| Package     | Version Checks | Copies From Source | Compiles Source | Adds _test_ | Notes |
 |:-----------:|:--------------:|:------------------:|:---------------:|:---------:|-------|
 | berkeley-db | Y | N | N | N | |
 | binutils    | Y | N | N | N | |
