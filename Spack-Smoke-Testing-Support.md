@@ -40,7 +40,7 @@ optional arguments:
 The table below reflects early smoke tests for a subset of packages.  These tests were used to establish a preliminary test framework within Spack based on actual packages.  The meaning of each column is:
 
 * **Package** is the name of the built-in package
-* **Version Checks** has a _Y_ (for _yes_) if the smoke tests include versions checks for one or more installed binary, otherwise _N_ (for _no_)
+* **Version Checks** has a _Y_ (for _yes_) if the smoke test includes version checks for one or more installed binary, otherwise _N_ (for _no_)
 * **Copies From Source** has a _Y_ if the package copies files and or directories during the install process, otherwise _N_
 * **Compiles Source** has a _Y_ if the smoke tests compile source file(s) before running smoke tests, otherwise _N_
 * **Adds _test_** has a _Y_ if the package has a _test_ subdirectory containing one or more smoke test file, otherwise _N_
