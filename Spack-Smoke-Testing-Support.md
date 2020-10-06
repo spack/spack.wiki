@@ -51,7 +51,7 @@ The table below reflects early smoke tests for a subset of packages.  These test
 | berkeley-db | Y | N | N | N | |
 | binutils    | Y | N | N | N | |
 | c           | N | N | Y | Y | Adds one test source file |
-| [make](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/cmake)       | Y | N | N | N | |
+| [cmake](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/cmake)       | Y | N | N | N | |
 | cxx         | N | N | Y | Y | Adds four test source files |
 | emacs       | Y | N | N | N | |
 | fortran     | N | N | Y | Y | Adds two test source files |
