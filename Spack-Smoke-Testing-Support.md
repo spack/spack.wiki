@@ -60,7 +60,7 @@ The table below reflects early smoke tests for a subset of packages.  These test
 | [libsigsegv](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/libsigsegv)  | N | Y | Y | Y | Copies and runs 5 pre-built examples; adds one test source file |
 | [libxml2](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/libxml2)     | Y | N | N | Y | Adds DTD and XML files used in tests of installed binaries; runs existing _import_module_test_ |
 | [m4](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/m4)          | Y | N | N | Y | Adds example _m4_ and expected output files |
-| [mpi](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/mpi)         | N | N | Y | Y | (VIRTUAL) Adds, compiles, and runs (single processor) two test source files |
+| [mpi](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/mpi)         | N | N | Y | Y | (VIRTUAL) Adds, compiles, and runs (on a single processor) two test source files |
 | [openmpi](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/openmpi)     | Y | Y | Y | N | Copies, builds (via make), and runs source _examples_; also runs _mpi_ tests |
 | [patchelf](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/patchelf)    | Y | N | N | Y | Adds and uses example |
 | [perl](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/perl)        | Y | N | N | N | Hard codes and uses an example |
