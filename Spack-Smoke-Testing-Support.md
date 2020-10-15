@@ -67,6 +67,6 @@ The table below reflects early smoke tests for a subset of packages.  These test
 | [py-accimage](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/py-accimage) | N | N | N | N | _TBD: Is the test method meant to be a smoke test?_ |
 | [py-vermin](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/py-vermin)   | N | N | N | N | Runs `make test`; _TBD: Is the test method meant to be a smoke test?_ |
 | [python](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/python)      | N | N | N | N | Uses hard-coded examples |
-| [raja] (https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/raja)      | N | Y | N | N | Copies build examples; runs subset of examples |
+| [raja](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/raja)      | N | Y | N | N | Copies build examples; runs subset of examples |
 | [sqlite](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/sqlite)      | Y | N | N | Y | Adds and runs binaries against simple example database |
 | [umpire](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/umpire)      | N | Y | N | N | Copies build tests; runs subset of copied benchmark, cookbook, example, plots, tools, and tutorials |
