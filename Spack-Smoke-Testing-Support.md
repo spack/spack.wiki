@@ -68,4 +68,4 @@ The table below reflects early smoke tests for a subset of packages.  These test
 | [py-vermin](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/py-vermin)   | N | N | N | N | Runs `make test`; _review needed_ |
 | [python](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/python)      | N | N | N | N | Uses hard-coded examples |
 | [sqlite](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/sqlite)      | Y | N | N | Y | Adds and runs binaries against simple example database |
-| [umpire](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/umpire)      | N | N | N | Y | Copies build tests; runs subset of benchmark, cookbook, example, plots, tools, and tutorials |
+| [umpire](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/umpire)      | N | Y | N | Y | Copies build tests; runs subset of benchmark, cookbook, example, plots, tools, and tutorials |
