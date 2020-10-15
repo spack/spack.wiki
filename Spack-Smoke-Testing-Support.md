@@ -64,8 +64,8 @@ The table below reflects early smoke tests for a subset of packages.  These test
 | [openmpi](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/openmpi)     | Y | Y | Y | N | Copies, builds (via make), and runs source _examples_; also runs _mpi_ tests |
 | [patchelf](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/patchelf)    | Y | N | N | Y | Adds and uses example |
 | [perl](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/perl)        | Y | N | N | N | Hard codes and uses an example |
-| [py-accimage](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/py-accimage) | N | N | N | N | _review needed_ |
-| [py-vermin](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/py-vermin)   | N | N | N | N | Runs `make test`; _review needed_ |
+| [py-accimage](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/py-accimage) | N | N | N | N | _TBD: Is the test method meant to be a smoke test?_ |
+| [py-vermin](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/py-vermin)   | N | N | N | N | Runs `make test`; _TBD: Is the test method meant to be a smoke test?_ |
 | [python](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/python)      | N | N | N | N | Uses hard-coded examples |
 | [sqlite](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/sqlite)      | Y | N | N | Y | Adds and runs binaries against simple example database |
 | [umpire](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/umpire)      | N | Y | N | Y | Copies build tests; runs subset of benchmark, cookbook, example, plots, tools, and tutorials |
