@@ -7,3 +7,4 @@ Here's my wishlist of features needed to convert everyone to using spack for dev
 * Iterative builds for things for cmake/autoconf/make need to be supported. Cmake is done, make should be done as well, what about autoconf?
 * Some of our software build systems use our cluster resources in order to build things faster.  How can spack take advantage of this?
 * Installing software from a spack binary package needs to be faster. Maybe spack could cache the binary/text locations where it needs to do replacements?
+* When installing binary packages from a spack mirror, it's important that the user be provided with a prompt to "trust packages from this resource?" option.  It'd also be nice if there was a command line option to do the equivalent of "always-trust" when using build caches.
