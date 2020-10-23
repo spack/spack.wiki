@@ -26,15 +26,23 @@ How I imagine this working, for common developers.
 
 All this depends on : 
 * binary caches working and working well.  
-* You'll need to be able to specify more in your .yaml file than you currently can, like repositories, build_directories, git commits...
+* You'll need to be able to specify more in your .yaml file than you currently can, like repositories, build_directories, git commits and/or branches, svn revisions...
 * it also depends on having a `spack build <package>` or equivalent command. This command should build the current package and any of it's dependents if necessary.
 * it needs to be easy to make the .yaml files that people will be using
 * it has to be easy to set up the build caches.
 
 
-Open questions:
+Open questions from developers:
 * Is `spack build <package>` a good idea?  Are you sure we don't just want to type make locally?
+  * _If you have access to the build directories, I think running "make" inside those would be fine.  I'm more concerned about cases where I would want to build the package and the surrounding dependencies. What I don't what to do is have to "cd" to each directory and build there._
 * How do you construct spack friendly build systems?
+  * _cmake seems pretty friendly already.  Autoconf might be a bigger problem..._
+  * _If we push cmake on people, then we can also always modify BLT to make it easier to use with spack, allowing things like undoing the spack compiler wrappers maybe?_
 * How do you write spack packages that will work well for developers?
+  * _I think developers are going to need a way to specify arbitrary make/autoconf/cmake flags to the package, in the same way that people currently do cflags for a package._
+  * _Code packages can also have private repositories with their own custom packages that never go to the public github, if they want to test out new features. A team can maintain their own package if they so wish, so long as the team has a directory where they all see._
+  * _An alternate package with extra private variants can also be checked into git, and the provided .yaml files (also checked in) can point to that package that's in the source code._
 * What if I'm hacking on a low level library and I just want to make sure the library builds before I try the full integration?
+  * _Typing "make" within a build directory should work, as should something like `spack build .` or equivalent._
 * Will developers tolerate `spack build <package>` instead of make?  People complain about typing 1 extra character and you added far more.
+  * _I argue that `spack build <package>` is easier than `(cd pkgA; make) && (cd pkgB; make)`_ 
