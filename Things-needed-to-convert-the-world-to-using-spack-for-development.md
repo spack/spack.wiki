@@ -19,10 +19,10 @@ Here's my wishlist of features needed to convert everyone to using spack for dev
 How I imagine this working, for common developers.
 1. You get a .yaml file that sets up a common build environment for your team.  Maybe samples are even checked into the source code of your project.  This yaml file is copied over into a directory and an environment is created.
 2. You run `spack install` and your project builds with all of it's dependencies in spack, grabbing the things you aren't actively developing from a build cache that has been preconfigured in your .yaml file. This takes no more than an extra 10% of the build time it would take if you were using a prefix-based install system.
-3.) You start hacking on a piece of the code, and get one part of it working, using something like a `spack build <package>` command to invoke the makefile of your subpackages.
-4.) You run tests as normal on the binaries, as you get binaries installed for free with this method.
-5.) When you're satisfied you check in.
-6.) When you're ready to make a new release, you comment out the develop, `spack install` again, build a binary of your code, and push it to an appropriate build cache.
+3. You start hacking on a piece of the code, and get one part of it working, using something like a `spack build <package>` command to invoke the makefile of your subpackages.
+4. You run tests as normal on the binaries, as you get binaries installed for free with this method.
+5. When you're satisfied you check in.
+6. When you're ready to make a new release, you comment out the develop, `spack install` again, build a binary of your code, and push it to an appropriate build cache.
 
 All this depends on : 
 * binary caches working and working well.  
