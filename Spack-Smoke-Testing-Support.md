@@ -53,10 +53,10 @@ The table below reflects early smoke tests for a subset of packages.  These test
 | [c](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/c)           | N | N | Y | Y | Adds one test source file |
 | [cmake](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/cmake)       | Y | N | N | N | |
 | [cxx](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/cxx)         | N | N | Y | Y | Adds four test source files |
-| [emacs](https://github.com/spack/spack/blob/develop/spack-test/var/spack/repos/builtin/packages/emacs)       | Y | N | N | N | |
+| [emacs](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/emacs)       | Y | N | N | N | |
 | [fortran](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/fortran)     | N | N | Y | Y | Adds two test source files |
 | [hdf](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/hdf)         | Y | Y | N | Y | Copies test files; runs sequence of binaries from the test files; adds expected test output |
-| [hdf5](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/hdf5)        | Y | N | N | Y | Adds simple hdf5 file and expected dump output; runs existing _check_install_ |
+| [hdf5](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/hdf5)        | Y | N | N | Y | Adds simple hdf5 file and expected dump output; runs existing _check_install_ |
 | [libsigsegv](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/libsigsegv)  | N | Y | Y | Y | Copies and runs 5 pre-built examples; adds one test source file |
 | [libxml2](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/libxml2)     | Y | N | N | Y | Adds DTD and XML files used in tests of installed binaries; runs existing _import_module_test_ |
 | [m4](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/m4)          | Y | N | N | Y | Adds example _m4_ and expected output files |
@@ -65,8 +65,8 @@ The table below reflects early smoke tests for a subset of packages.  These test
 | [patchelf](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/patchelf)    | Y | N | N | Y | Adds and uses example |
 | [perl](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/perl)        | Y | N | N | N | Hard codes and uses an example |
 | [py-accimage](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/py-accimage) | N | N | N | N | _TBD: Is the test method meant to be a smoke test?_ |
-| [py-vermin](https://github.com/spack/spack/tree/features/spack-test/var/spack/repos/builtin/packages/py-vermin)   | N | N | N | N | Runs `make test`; _TBD: Is the test method meant to be a smoke test?_ |
+| [py-vermin](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/py-vermin)   | N | N | N | N | Runs `make test`; _TBD: Is the test method meant to be a smoke test?_ |
 | [python](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/python)      | N | N | N | N | Uses hard-coded examples |
 | [raja](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/raja)      | N | Y | N | N | Copies build examples; runs subset of examples |
-| [sqlite](https://github.com/spack/spack/blob/developt/var/spack/repos/builtin/packages/sqlite)      | Y | N | N | Y | Adds and runs binaries against simple example database |
+| [sqlite](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/sqlite)      | Y | N | N | Y | Adds and runs binaries against simple example database |
 | [umpire](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/umpire)      | N | Y | N | N | Copies build tests; runs subset of copied benchmark, cookbook, example, plots, tools, and tutorials |
