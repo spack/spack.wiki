@@ -37,7 +37,9 @@ optional arguments:
 
 ## Which built-in packages illustrate smoke testing capabilities?
 
-The table below reflects early smoke tests for a subset of packages.  These tests were used to establish a preliminary test framework within Spack based on actual packages.  The meaning of each column is:
+The table below reflects early smoke tests for a subset of packages intended to illustrate preliminary smoke (or install) tests for packages.  Additional packages have been included when their smoke tests add a new twist to the process.  
+
+The meaning of each column is:
 
 * **Package** is the name of the built-in package
 * **Version Checks** has a _Y_ (for _yes_) if the smoke test includes version checks for one or more installed binary, otherwise _N_ (for _no_)
@@ -50,6 +52,7 @@ The table below reflects early smoke tests for a subset of packages.  These test
 |:-----------:|:--------------:|:------------------:|:---------------:|:---------:|-------|
 | [berkeley-db](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/berkeley-db) | Y | N | N | N | |
 | [binutils](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/binutils)    | Y | N | N | N | |
+| [biobambam2](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/biobambam2/package.py) | N | Y | N | N | Copies three bash scripts; uses Spack's `filter_file` to modify the paths in one script to work as a smoke test |
 | [c](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/c)           | N | N | Y | Y | Adds one test source file |
 | [cmake](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/cmake)       | Y | N | N | N | |
 | [cxx](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/cxx)         | N | N | Y | Y | Adds four test source files |
