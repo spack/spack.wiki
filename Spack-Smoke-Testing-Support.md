@@ -67,7 +67,7 @@ The meaning of each column is:
 | [m4](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/m4)          | Y | N | N | Y | Adds example _m4_ and expected output files |
 | [mpi](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/mpi)         | N | N | Y | Y | (VIRTUAL) Adds, compiles, and runs (on a single processor) two test source files |
 | [openmpi](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/openmpi)     | Y | Y | Y | N | Copies, builds (via make), and runs source _examples_; also runs _mpi_ tests |
-| [parallel-netcdf] (https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/parallel-netcdf/package.py) | N | Y | Y | N | Copies and compiles example; runs using any/all available from `mpirun`, `mpiexec`, and `srun`; also cleans up |
+| [parallel-netcdf](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/parallel-netcdf/package.py)  | N | Y | Y | N | Copies and compiles example; runs using any/all available from `mpirun`, `mpiexec`, and `srun`; also cleans up |
 | [patchelf](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/patchelf)    | Y | N | N | Y | Adds and uses example |
 | [perl](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/perl)        | Y | N | N | N | Hard codes and uses an example |
 | [py-accimage](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/py-accimage) | N | N | N | N | _TBD: Is the test method meant to be a smoke test?_ |
