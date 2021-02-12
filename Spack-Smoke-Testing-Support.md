@@ -2,6 +2,8 @@
 
 Smoke tests are intended to be quick tests of the installation of a package to determine whether more extensive regression testing should be performed.  These tests will ideally check the core functionality of the package.
 
+Refer to the Spack documentation on [install tests](https://spack.readthedocs.io/en/latest/packaging_guide.html#install-tests) for additional information.
+
 ## How does Spack support smoke testing?
 ### Features
 
