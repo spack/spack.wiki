@@ -1,13 +1,13 @@
-## What is smoke testing in Spack?
+## What is stand-alone/smoke testing in Spack?
 
-Smoke tests are intended to be quick tests of the installation of a package to determine whether more extensive regression testing should be performed.  These tests will ideally check the core functionality of the package.
+Stand-alone (or smoke tests) are intended to be quick checks of the installation of a package -- weeks to months later -- to determine whether more extensive regression testing should be performed and to provide confidence that the installation still works as the system evolves.  These tests will ideally check the core functionality of the package.
 
-Refer to the Spack documentation on [install tests](https://spack.readthedocs.io/en/latest/packaging_guide.html#install-tests) for additional information.
+Refer to the Spack documentation on [stand-alone tests](https://spack.readthedocs.io/en/latest/packaging_guide.html#stand-alone-or-smoke-tests) for additional information.
 
-## How does Spack support smoke testing?
+## How does Spack support stand-alone testing?
 ### Features
 
-Smoke (or install) test support was added in PR [15702](https://github.com/spack/spack/pull/15702) and integrated into Spack as an experimental feature in v0.16.  Preliminary capabilities include the ability to:
+Stand-alone test support was added in PR [15702](https://github.com/spack/spack/pull/15702) and integrated into Spack as an experimental feature in v0.16.  Preliminary capabilities include the ability to:
 
 * define multi-part tests;
 * copy files and directories from staged source during the installation process;
@@ -15,7 +15,8 @@ Smoke (or install) test support was added in PR [15702](https://github.com/spack
 * add arbitrary files for use in the tests; and
 * run smoke tests on an arbitrary number of packages under a single name (or alias).
 
-Spack tracks and logs the output of multi-part tests during execution.
+Spack tracks and logs the output of multi-part tests during execution when the `self.run_test()` method is used for test parts.
+
 
 ### Command line
 
@@ -37,11 +38,23 @@ optional arguments:
   -h, --help  show this help message and exit
 ```
 
-## Which built-in packages illustrate smoke testing capabilities?
+## Which built-in packages illustrate stand-alone testing capabilities?
 
-The table below reflects early smoke tests for a subset of packages intended to illustrate preliminary smoke (or install) tests for packages.  Additional packages have been included when their smoke tests add a new twist to the process.  
+The table below reflects early smoke tests for a subset of packages intended to illustrate preliminary smoke (or install) tests for packages.  Additional packages have been included when their smoke tests add a new twist to the process.  You can get a list of packages that have at least preliminary tests using the `spack test list` command:
 
-The meaning of each column is:
+```
+usage: spack test list [-ha]
+
+List installed packages with available tests.
+
+optional arguments:
+  -h, --help  show this help message and exit
+  -a, --all   list all packages with tests (not just installed)
+```
+
+In some cases, tests may only be inherited from parent and or virtual packages (e.g., `PythonPackage`, `mpi` providers).
+
+The meaning of each column in the table below is:
 
 * **Package** is the name of the built-in package
 * **Version Checks** has a _Y_ (for _yes_) if the smoke test includes version checks for one or more installed binary, otherwise _N_ (for _no_)
