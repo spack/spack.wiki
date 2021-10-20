@@ -6,4 +6,4 @@
 * [[Reviewing PRs for Spack]]
 * [[Issue Prioritization and Triage]]
 * [[Most wanted packages for external detection]]
-* [[Spack Smoke Testing Support]]
+* [[Spack Stand-Alone/Smoke Testing Support]]
