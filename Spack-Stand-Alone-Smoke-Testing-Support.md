@@ -75,7 +75,6 @@ The meaning of each column in the table below is:
 | [fortran](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/fortran)     | N | N | Y | Y | Adds two test source files |
 | [hdf](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/hdf)         | Y | Y | N | Y | Copies test files; runs sequence of binaries from the test files; adds expected test output |
 | [hdf5](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/hdf5)        | Y | N | N | Y | Adds simple hdf5 file and expected dump output; runs existing _check_install_ |
-| [libsigsegv](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/libsigsegv)  | N | Y | Y | Y | Copies and runs 5 pre-built examples; adds one test source file |
 | [libxml2](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/libxml2)     | Y | N | N | Y | Adds DTD and XML files used in tests of installed binaries; runs existing _import_module_test_ |
 | [m4](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/m4)          | Y | N | N | Y | Adds example _m4_ and expected output files |
 | [mpi](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/mpi)         | N | N | Y | Y | (VIRTUAL) Adds, compiles, and runs (on a single processor) two test source files |
