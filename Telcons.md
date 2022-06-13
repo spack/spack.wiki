@@ -22,6 +22,7 @@ Spack telcons are held on Thursdays at 1pm Pacific time, approximately weekly.  
 Here you can find notes and agenda items from the telcons.
 
 ### 2022
+  * [[Telcon: 2022-06-22]]
   * [[Telcon: 2022-06-08]]
   * [[Telcon: 2022-06-01]]
   * [[Telcon: 2022-05-18]]
