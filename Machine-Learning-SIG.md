@@ -10,7 +10,12 @@
 * Discussion of progress on overall goals
   * https://github.com/orgs/spack/projects/5
 * Next steps
-  * ML stack in CI
+  * ML stack in CI: need help from GitLab folks
+  * Reach out to Google/Meta to ask about maintainers and build support
+  * Reach out to Tamara to ask about distributed/parallel testing in `spack test`
+  * Ask about scientific Python software stack (spider, jupyter, matplotlib, etc.)
+  * Concerted effort to fix TF/protobuf linking issues
+  * Concerted effort to fix TF build on macOS (x86_64 first, then arm64)
 
 ## 2022-07-27
 
