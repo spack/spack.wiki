@@ -7,7 +7,10 @@
   * New JAX package: https://github.com/spack/spack/pull/27849
   * New TF versions: https://github.com/spack/spack/pull/31615, https://github.com/spack/spack/pull/32544
   * TF ROCm support: https://github.com/spack/spack/pull/32248
-
+* Discussion of progress on overall goals
+  * https://github.com/orgs/spack/projects/5
+* Next steps
+  * ML stack in CI
 
 ## 2022-07-27
 
