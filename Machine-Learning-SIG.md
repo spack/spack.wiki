@@ -5,6 +5,7 @@
 * How to increase industry participation
   * AMD/NVIDIA?
   * Google/Meta?
+* Should we make this group public?
 * Preparation for SC22 BoF
 
 ## 20227-09-13
