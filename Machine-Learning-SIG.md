@@ -1,5 +1,12 @@
 # Meeting Notes
 
+## Next Meeting
+
+* How to increase industry participation
+  * AMD/NVIDIA?
+  * Google/Meta?
+* Preparation for SC22 BoF
+
 ## 20227-09-13
 
 * Introductions
