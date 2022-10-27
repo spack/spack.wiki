@@ -43,13 +43,16 @@ optional arguments:
 The table below reflects early smoke tests for a subset of packages intended to illustrate preliminary smoke (or install) tests for packages.  Additional packages have been included when their smoke tests add a new twist to the process.  You can get a list of packages that have at least preliminary tests using the `spack test list` command:
 
 ```
-usage: spack test list [-ha]
+usage: spack test list [-ha] [tag [tag ...]]
 
 List installed packages with available tests.
 
+positional arguments:
+  tag         limit packages to those with all listed tags
+
 optional arguments:
-  -h, --help  show this help message and exit
   -a, --all   list all packages with tests (not just installed)
+  -h, --help  show this help message and exit
 ```
 
 In some cases, tests may only be inherited from parent and or virtual packages (e.g., `PythonPackage`, `mpi` providers).
@@ -65,6 +68,8 @@ The meaning of each column in the table below is:
 
 | Package     | Version Checks | Copies From Source | Compiles Source | Adds _test_ | Notes |
 |:-----------:|:--------------:|:------------------:|:---------------:|:---------:|-------|
+| [amrex](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/amrex/package.py) | N | Y | Y | N | Uses _make_ to build and run the tests |
+| [arborx](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/arborx/package.py) | N | Y | Y | N | Uses _cmake_, _make_, and _ctest_ for building and running the tests |
 | [berkeley-db](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/berkeley-db) | Y | N | N | N | |
 | [binutils](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/binutils)    | Y | N | N | N | |
 | [biobambam2](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/biobambam2/package.py) | N | Y | N | N | Copies three bash scripts; uses Spack's `filter_file` to modify the paths in one script to work as a smoke test |
@@ -75,6 +80,7 @@ The meaning of each column in the table below is:
 | [fortran](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/fortran)     | N | N | Y | Y | Adds two test source files |
 | [hdf](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/hdf)         | Y | Y | N | Y | Copies test files; runs sequence of binaries from the test files; adds expected test output |
 | [hdf5](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/hdf5)        | Y | N | N | Y | Adds simple hdf5 file and expected dump output; runs existing _check_install_ |
+| [heffte](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/heffte/package.py) | N | Y | Y | N | uses _make_ to build and run the tests |
 | [libxml2](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/libxml2)     | Y | N | N | Y | Adds DTD and XML files used in tests of installed binaries; runs existing _import_module_test_ |
 | [m4](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/m4)          | Y | N | N | Y | Adds example _m4_ and expected output files |
 | [mpi](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/mpi)         | N | N | Y | Y | (VIRTUAL) Adds, compiles, and runs (on a single processor) two test source files |
@@ -84,7 +90,9 @@ The meaning of each column in the table below is:
 | [perl](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/perl)        | Y | N | N | N | Hard codes and uses an example |
 | [py-accimage](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/py-accimage) | N | N | N | N | _TBD: Is the test method meant to be a smoke test?_ |
 | [py-vermin](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/py-vermin)   | N | N | N | N | Runs `make test`; _TBD: Is the test method meant to be a smoke test?_ |
+| [py-warpx](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/py-warpx/package.py) | N | N | N | N | Uses module import tests inherited from the _python_ package |
 | [python](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/python)      | N | N | N | N | Uses hard-coded examples |
 | [raja](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/raja)      | N | Y | N | N | Copies build examples; runs subset of examples |
 | [sqlite](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/sqlite)      | Y | N | N | Y | Adds and runs binaries against simple example database |
 | [umpire](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/umpire)      | N | Y | N | N | Copies build tests; runs subset of copied benchmark, cookbook, example, plots, tools, and tutorials |
+| [warpx](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/warpx/package.py) | N | Y | N | N | Runs their app (only if built) |
