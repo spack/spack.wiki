@@ -23,12 +23,13 @@ Here you can find notes and agenda items from the telcons.
 
 ### 2023
 
+  * [[Telcon: 2023-02-01]]
+  * (No telcon January 25th)
   * [[Telcon: 2023-01-18]]
   * [[Telcon: 2023-01-11]]
   * [[Telcon: 2023-01-04]]
 
 ### 2022
-  * (No telcon January 25th)
   * [[Telcon: 2022-12-21]]
   * [[Telcon: 2022-12-14]]
   * [[Telcon: 2022-12-07]]
