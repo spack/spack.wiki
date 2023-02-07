@@ -11,7 +11,7 @@ The first step to getting involved is to join the [Spack Google Group](https://g
 
 Teleconferences
 ------------------
-There are biweekly Spack teleconferences on Tuesdays at 8am PST.  Join the [Google Group](https://groups.google.com/d/forum/spack) to be notified of how to dial in, or just browse the notes:
+There are weekly Spack teleconferences on Tuesdays at 9am PST.  Join the [Google Group](https://groups.google.com/d/forum/spack) to be notified of how to dial in, or just browse the notes:
 
  * [Teleconference Notes](Telcons)
 
