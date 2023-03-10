@@ -15,6 +15,8 @@ There are weekly Spack teleconferences on Tuesdays at 9am PST.  Join the [Google
 
  * [Teleconference Notes](Telcons)
 
+ * [[CI Meeting Notes]]
+
 Special Interest Groups
 -----------------------
   * [[Machine Learning SIG]]
