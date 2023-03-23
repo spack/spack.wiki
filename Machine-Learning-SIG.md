@@ -6,9 +6,19 @@
   * AMD/NVIDIA?
   * Google/Meta?
 * Should we make this group public?
-* Preparation for SC22 BoF
 
-## 20227-09-13
+## 2023-03-23
+
+* Introductions
+* Progress since last meeting
+  * PyTorch 2.0: https://github.com/spack/spack/pull/36132
+  * TF 2.12: https://github.com/spack/spack/pull/36263
+  * tensorboard-data-server Linux aarch64 support: https://github.com/spack/spack/pull/34437
+* Pipelines
+  * Get PyTorch + ROCm working
+  * Add tests for Linux aarch64 and ppc64le
+
+## 2022-09-13
 
 * Introductions
 * Progress since last meeting
