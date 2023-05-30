@@ -23,6 +23,7 @@ Here you can find notes and agenda items from the telcons.
 
 ### 2023
 
+  * [[Telcon: 2023-05-31]]
   * [[Telcon: 2023-05-24]]
   * [[Telcon: 2023-05-17]]
   * [[Telcon: 2023-05-10]]
