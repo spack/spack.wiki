@@ -54,7 +54,6 @@
     * typehint that higher-level function to enforce pathlib
     * all calls to filesystem convert to str objects for now
     * finally, once all of the users of filesystem are converted, the filesystem module itself can be updated with pathlib typehints
-
   * Does decorator interfere with typehints?
   * e.g. let's say we have `rename(src, dst)`, and it is refactored to use pathlib
     * `rename(src: pathlib.path, dst: pathlib.path)`
