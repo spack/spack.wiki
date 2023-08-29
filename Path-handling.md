@@ -33,5 +33,5 @@
 * Massimiliano:
   * Let's say we want to auto-convert: how do we break up the changes into reasonably-sized chunks
   * E.g. `llnl.util.filesystem` is imported in ~150 files
-    * John: have a PR that modifies filesystem
+    * John: have a PR that modifies filesystem: https://github.com/spack/spack/pull/36529
       * As an intermediary step, everything passing into `.filesystem` methods autoconverts `pathlib` objects to strings (i.e. what `filesystem` is used to)
