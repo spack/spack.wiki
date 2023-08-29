@@ -20,4 +20,18 @@
   * concrete envs (external prefixes)
   * because there are limited places where a Windows-style path comes from, we could intercept all calls
     * e.g. raise an error and reject
-    * 
+    * or auto-convert
+
+* Harmen: Windows-paths in a YAML file are annoying
+  * have to escape `\` separators in some circumstances
+  * Peter: we can't stop users from improperly escaping `\` in YAML
+
+* John `/opt/mnt/c` refers to `c:/` in WSL/Mingw/etc., could we autotranslate `c:/` to `/opt/mnt/c` on Linux?
+  * Peter: preference is fail on `c:/`
+  * Harmen: preference is to let `c:/` exist as `c:/` on Linux
+
+* Massimiliano:
+  * Let's say we want to auto-convert: how do we break up the changes into reasonably-sized chunks
+  * E.g. `llnl.util.filesystem` is imported in ~150 files
+    * John: have a PR that modifies filesystem
+      * As an intermediary step, everything passing into `.filesystem` methods autoconverts `pathlib` objects to strings (i.e. what `filesystem` is used to)
