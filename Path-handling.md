@@ -35,3 +35,7 @@
   * E.g. `llnl.util.filesystem` is imported in ~150 files
     * John: have a PR that modifies filesystem: https://github.com/spack/spack/pull/36529
       * As an intermediary step, everything passing into `.filesystem` methods autoconverts `pathlib` objects to strings (i.e. what `filesystem` is used to)
+  * Once this is merged, 
+    * John: anything that accepts a path-like will accept a pathlib object
+      * but in python 3.8 `open` doesn't (in API) accept path-like
+      * 3.11 does
