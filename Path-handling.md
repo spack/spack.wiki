@@ -44,4 +44,6 @@
   * Massimiliano: will auto-conversion via decorators potentially slow down a loop?
     * e.g. if we are doing something frequently that isn't interacting with the filesystem, like substring matching, it may be slowed down by the decorator
       * review of https://github.com/spack/spack/pull/36529 should take this into account
+        * e.g. in that PR, `pathlib_filter` calls `is_url` which calls `urlparse`, is that expensive?
+        
     * Peter: operations that end up interacting with the filesystem or doing I/O are unlikely to be bottlenecked by decorator conversion
