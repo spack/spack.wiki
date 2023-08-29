@@ -48,3 +48,13 @@
         * `system_path_filter` is a decorator already used in most `filesystem` methods and calls `urlparse` under the hood, so this in particular has been going on for a while without issues
         * also note that this decorator filter is temporary, and ultimately should be replaced with typehints in `filesystem`
     * Peter: operations that end up interacting with the filesystem or doing I/O are unlikely to be bottlenecked by decorator conversion
+
+* Massimiliano: can you modify all the call*er* sites (vs. filesystem method decorators)?
+  * Say you have `directory_layout` module and a function there that accepts a path string
+    * typehint that higher-level function to enforce pathlib
+    * all calls to filesystem convert to str objects for now
+    * finally, once all of the users of filesystem are converted, the filesystem module itself can be updated with pathlib typehints
+
+  * Does decorator interfere with typehints?
+  * e.g. let's say we have `rename(src, dst)`, and it is refactored to use pathlib
+    * `rename(src: pathlib.path, dst: pathlib.path)`
