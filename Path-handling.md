@@ -9,3 +9,15 @@
   * shutil seems ok with posix paths
   * and powershell
   * everywhere paths have been modified for windows, it was because it failed otherwise
+
+* John: we could make it so all paths have to be entered as posix paths
+  * Harmen, how does `.is_absolute` work?
+  * FWIW constructing `PurePath` on Linux gives a `PurePosixPath`, and `c://root` is not considered absolute
+
+* John: where can Windows-style paths come from
+  * config
+  * cli
+  * concrete envs (external prefixes)
+  * because there are limited places where a Windows-style path comes from, we could intercept all calls
+    * e.g. raise an error and reject
+    * 
