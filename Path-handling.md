@@ -40,4 +40,7 @@
     * John: anything that accepts a path-like will accept a pathlib object
       * but in python 3.8 `open` doesn't (in API) accept path-like
       * 3.11 does
-      * Or maybe 3.8 does too: point is we support 3.8 everywhere and we should make sure 
+      * Or maybe 3.8 does too: point is we support 3.8 everywhere and we should make sure
+  * Massimiliano: will auto-conversion via decorators potentially slow down a loop?
+    * e.g. if we are doing something frequently that isn't interacting with the filesystem, like substring matching, it may be slowed down by the decorator
+    * Peter: operations that end up interacting with the filesystem or doing I/O are unlikely to be bottlenecked by decorator conversion
