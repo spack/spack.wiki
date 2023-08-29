@@ -43,4 +43,5 @@
       * Or maybe 3.8 does too: point is we support 3.8 everywhere and we should make sure
   * Massimiliano: will auto-conversion via decorators potentially slow down a loop?
     * e.g. if we are doing something frequently that isn't interacting with the filesystem, like substring matching, it may be slowed down by the decorator
+      * review of https://github.com/spack/spack/pull/36529 should take this into account
     * Peter: operations that end up interacting with the filesystem or doing I/O are unlikely to be bottlenecked by decorator conversion
