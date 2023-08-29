@@ -46,4 +46,5 @@
       * review of https://github.com/spack/spack/pull/36529 should take this into account
         * e.g. in that PR, `pathlib_filter` calls `is_url` which calls `urlparse`, is that expensive?
         * `system_path_filter` is a decorator already used in most `filesystem` methods and calls `urlparse` under the hood, so this in particular has been going on for a while without issues
+        * also note that this decorator filter is temporary, and ultimately should be replaced with typehints in `filesystem`
     * Peter: operations that end up interacting with the filesystem or doing I/O are unlikely to be bottlenecked by decorator conversion
