@@ -13,7 +13,7 @@ LDFLAGS_FOR_TARGET="-L$work/glibc-install/lib -Wl,-rpath,$work/glibc-install/lib
     --enable-languages=c,c++ \
     --disable-multilib \
     --with-native-system-header-dir=$work/glibc-install/include \
-    --with-gmp=$work/.spack-env/view #and maybe a few more...
+    --with-gmp=... # and maybe some other flags for deps
 ```
 
 And first build `ligbcc.a` and not `libgcc_s.so` by overriding `enable_shared=no`
