@@ -16,7 +16,8 @@ LDFLAGS_FOR_TARGET="-L$work/glibc-install/lib -Wl,-rpath,$work/glibc-install/lib
     --with-gmp=... # and maybe some other flags for deps
 ```
 
-And first build `ligbcc.a` and not `libgcc_s.so` by overriding `enable_shared=no`
+First build `libgcc.a` *only*. Since we haven't configured gcc with --disable-shared, we need
+to override `enable_shared=no`, otherwise libgcc_s.so builds too:
 
 ```shell
 make all-target-libgcc TFLAGS="-B$work/glibc-install/lib" enable_shared=no -j16
