@@ -32,7 +32,7 @@ Some configure tests need to be disabled because they require executables to be 
 Set `CXX` to garbage since we don't have a g++ compiler, and if glibc detects a system g++, it will start building tests (which fails to link)
 
 ```shell
-CC="$work/gcc-obj/gcc/xgcc -B $work/gcc-obj/gcc/" CXX=/no/no/no ../glibc-src/configure \
+$ CC="$work/gcc-obj/gcc/xgcc -B $work/gcc-obj/gcc/" CXX=/no/no/no ../glibc-src/configure \
     --with-headers=$work/kernel-headers/include \
     --prefix=$work/glibc-install \
     --enable-kernel=6.2.0 \
@@ -40,14 +40,17 @@ CC="$work/gcc-obj/gcc/xgcc -B $work/gcc-obj/gcc/" CXX=/no/no/no ../glibc-src/con
     libc_cv_c_cleanup=yes \
     ac_cv_sizeof_long_double=8 \
     CFLAGS="-O2 -g -fno-stack-protector -U_FORTIFY_SOURCE -fcommon -fgnu89-inline -DAT_BASE_PLATFORM=24 -DAT_RANDOM=25" LDFLAGS="-no-pie"
+
+$ make
+$ make install
 ```
 
 Then after install of glibc, continue with install of gcc
 
 ```shell
-make TFLAGS="-B$work/glibc-install/lib" -j16
+$ make TFLAGS="-B$work/glibc-install/lib"
+$ make install
 ```
-
 
 Caveat 1: When using just-built GCC, you still need `-L`, `-Wl,-rpath`, `-Wl,-dynamic-linker`, `-B`, `-isystem <glibc>/include`, `-isystem <linux-headers>/include`  flags -- we should probably fix this in `specs`
 
