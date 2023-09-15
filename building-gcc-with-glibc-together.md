@@ -14,7 +14,9 @@ $ CXX=/nonsense ../glibc-src/configure \
 $ make install-headers cross-compiling=yes
 ```
 
-The `cross-compiling=yes` is necessary for older glibc that ships sunrpc; without it it attempts to compile/link smth, which fails. 
+The `cross-compiling=yes` is necessary for older glibc that ships sunrpc; without it it attempts to compile/link smth, which fails.
+
+This won't install a few headers (gnu/stubs.h, todo: others), you need to simply `touch` those, as they are not relevant for building `libgcc.a` and `xgcc`.
 
 
 Then configure GCC
