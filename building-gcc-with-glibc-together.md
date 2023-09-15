@@ -35,7 +35,7 @@ Here are my current notes. This assumes you have an empty directory `$work`.
        --prefix=$work/glibc-install \
        --with-headers=$linux_headers \
        --enable-kernel=6.2.0
-   $ make install-headers cross-compiling=yes
+   $ make install-headers cross-compiling=yes -j $(nproc)
    $ exit # the build env shell
    ```
    
@@ -68,7 +68,7 @@ Here are my current notes. This assumes you have an empty directory `$work`.
 to override `enable_shared=no`, otherwise `libgcc_eh.a` and `libgcc_s.so` build too:
    
    ```shell
-   $ make all-target-libgcc enable_shared=no -j16
+   $ make all-target-libgcc enable_shared=no -j $(nproc)
    $ exit # the build env
    ```
 
@@ -76,23 +76,23 @@ to override `enable_shared=no`, otherwise `libgcc_eh.a` and `libgcc_s.so` build 
 
    Some configure tests need to be disabled because they require executables to be created or run (but `xgcc` cannot yet)
 
-`CFLAGS` need to be set too, depending on the `glibc` version (this info is in Spack).
+   A bunch of `CFLAGS` are needed for older versions, but Spack's build env should already do that
 
-Set `CXX` to garbage since we don't have a g++ compiler, and if glibc detects a system g++, it will start building tests (which fails to link)
+   Override `CXX` to garbage since we don't have a g++ compiler, and if glibc detects a system g++, it will start building tests (which fails to link). Also, we should avoid hitting Spack's linker wrapper here, so remove the wrapper dir from `PATH` (!). If not, you'll end up with ld.so built with rpaths, which causes startup errors of the dynamic linker.
 
-```shell
-$ CC="$work/gcc-obj/gcc/xgcc -B $work/gcc-obj/gcc/" CXX=/no/no/no ../glibc-src/configure \
-    --with-headers=$work/kernel-headers/include \
-    --prefix=$work/glibc-install \
-    --enable-kernel=6.2.0 \
-    libc_cv_forced_unwind=yes \
-    libc_cv_c_cleanup=yes \
-    ac_cv_sizeof_long_double=8 \
-    CFLAGS="-O2 -g -fno-stack-protector -U_FORTIFY_SOURCE -fcommon -fgnu89-inline -DAT_BASE_PLATFORM=24 -DAT_RANDOM=25" LDFLAGS="-no-pie"
-
-$ make
-$ make install
-```
+   ```shell
+   $ spack -e . build-env glibc -- bash
+   $ mkdir glibc-obj && cd glibc-obj
+   $ CC="$work/gcc-obj/gcc/xgcc -B $work/gcc-obj/gcc/" CXX=/no/no/no ../glibc-src/configure \
+       --with-headers=$linux_headers \
+       --prefix=$work/glibc-install \
+       --enable-kernel=6.2.0 \
+       libc_cv_forced_unwind=yes \
+       libc_cv_c_cleanup=yes \
+       ac_cv_sizeof_long_double=8
+   $ make -j $(nproc)
+   $ make install
+   ```
 
 Then after install of glibc, continue with install of gcc
 
