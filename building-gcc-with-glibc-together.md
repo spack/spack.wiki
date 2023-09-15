@@ -83,7 +83,8 @@ to override `enable_shared=no`, otherwise `libgcc_eh.a` and `libgcc_s.so` build 
    ```shell
    $ spack -e . build-env glibc -- bash
    $ mkdir glibc-obj && cd glibc-obj
-   $ CC="$work/gcc-obj/gcc/xgcc -B $work/gcc-obj/gcc/" CXX=/no/no/no ../glibc-src/configure \
+   $ export CC="$work/gcc-obj/gcc/xgcc -B $work/gcc-obj/gcc/" CXX=/no/no/no 
+   $ ../glibc-src/configure \
        --with-headers=$linux_headers \
        --prefix=$work/glibc-install \
        --enable-kernel=6.2.0 \
