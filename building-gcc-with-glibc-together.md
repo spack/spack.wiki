@@ -50,11 +50,13 @@ Here are my current notes. This assumes you have an empty directory `$work`.
    TODO: are these all?
 
 7. Then configure GCC once and only once
+   
+   TODO: should set `LD_FOR_TARGET` and friends, otherwise GCC stores the compiler wrapper, and it gets used when building glibc, which is problematic cause we can't have an rpath for ld.so.
 
    ```shell
    $ spack -e . build-env gcc -- bash
    $ mkdir gcc-obj && cd gcc-obj
-   $ LDFLAGS_FOR_TARGET="-L$work/glibc-install/lib -Wl,-rpath,$work/glibc-install/lib,-dynamic-linker,$work/glibc-install/lib/ld-linux-x86-64.so.2" CFLAGS_FOR_TARGET="-isystem $linux_headers" ../gcc-src/configure \
+   $ LDFLAGS_FOR_TARGET="-L$work/glibc-install/lib -Wl,-rpath,$work/glibc-install/lib,-dynamic-linker,$work/glibc-install/lib/ld-linux-x86-64.so.2" CFLAGS_FOR_TARGET="-isystem $linux_headers" CXXFLAGS_FOR_TARGET="-isystem $linux_headers" ../gcc-src/configure \
        --prefix=$work/gcc-install \
        --disable-bootstrap \
        --enable-languages=c,c++ \
@@ -62,7 +64,7 @@ Here are my current notes. This assumes you have an empty directory `$work`.
        --with-native-system-header-dir=$work/glibc-install/include \
        --with-gmp=$work/view
    ```
-   Note: since we have glibc and linux headers in separate packages, we need that extra `-isystem` flag. For some reason, GCC does not save the flag `CPPFLAGS_FOR_TARGET`, only `CFLAGS_FOR_TARGET`, so we use that.
+   Note: since we have glibc and linux headers in separate packages, we need that extra `-isystem` flag. For some reason, GCC does not save the flag `CPPFLAGS_FOR_TARGET`, only `[C|CXX]FLAGS_FOR_TARGET`, so we use that.
 
 8. First build `libgcc.a` *only*. Since we haven't configured gcc with --disable-shared, we need
 to override `enable_shared=no`, otherwise `libgcc_eh.a` and `libgcc_s.so` build too:
@@ -78,7 +80,7 @@ to override `enable_shared=no`, otherwise `libgcc_eh.a` and `libgcc_s.so` build 
 
    A bunch of `CFLAGS` are needed for older versions, but Spack's build env should already do that
 
-   Override `CXX` to garbage since we don't have a g++ compiler, and if glibc detects a system g++, it will start building tests (which fails to link). Also, we should avoid hitting Spack's linker wrapper here, so remove the wrapper dir from `PATH` (!). If not, you'll end up with ld.so built with rpaths, which causes startup errors of the dynamic linker.
+   Override `CXX` to garbage since we don't have a g++ compiler, and if glibc detects a system g++, it will start building tests (which fails to link). Also, we should avoid hitting Spack's linker wrapper here, so remove the wrapper dir from `PATH` (!). If not, you'll end up with ld.so built with rpaths, which causes startup errors of the dynamic linker. I also had to modify the wrappers in `$work/gcc-obj/gcc/collect-ld` etc that still referenced the spack linker wrapper, and replace it with /usr/bin/ld.
 
    ```shell
    $ spack -e . build-env glibc -- bash
@@ -93,15 +95,21 @@ to override `enable_shared=no`, otherwise `libgcc_eh.a` and `libgcc_s.so` build 
        ac_cv_sizeof_long_double=8
    $ make -j $(nproc)
    $ make install
+   $ exit
    ```
 
-Then after install of glibc, continue with install of gcc
+10. Return to GCC and install the rest, now with `TFLAGS` so glibc crt*.o files are picked up for building shared libs (the other flags were already set when we configured gcc):
 
-```shell
-$ make TFLAGS="-B$work/glibc-install/lib"
-$ make install
-```
+   ```shell
+   $ spack -e . build-env gcc -- bash
+   $ cd gcc-obj
+   $ make TFLAGS="-B$work/glibc-install/lib" -j $(nproc)
+   $ make install
+   $ exit
+   ```
 
-Caveat 1: When using just-built GCC, you still need `-L`, `-Wl,-rpath`, `-Wl,-dynamic-linker`, `-B`, `-isystem <glibc>/include`, `-isystem <linux-headers>/include`  flags -- we should probably fix this in `specs`
+Now you should have GCC in `$work/gcc-install` with runtime libs linked against glibc in `$work/glibc-install`.
 
-Caveat 2: Old glibc `ldd` gets the `lib` dir wrong (on ubuntu at least): it has `lib64/ld.so`, but it lives in in `lib/`.
+If you wanna use this compiler, not that you still have to specify tons of flags: `-L`, `-Wl,-rpath`, `-Wl,-dynamic-linker`, `-B`, `-isystem <glibc>/include`, `-isystem <linux-headers>/include`  flags all should point to the relevant locations.
+
+Caveat: Old glibc `ldd` gets the `lib` dir wrong (on ubuntu at least): it has `lib64/ld.so`, but it lives in in `lib/`.
