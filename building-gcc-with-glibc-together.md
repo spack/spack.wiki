@@ -45,6 +45,7 @@ Here are my current notes. This assumes you have an empty directory `$work`.
    ```shell
    $ touch $work/glibc-install/include/gnu/stubs.h
    $ touch $work/glibc-install/include/bits/stdio_lim.h
+   $ touch $work/glibc-install/include/bits/syscall.h
    ```
    TODO: are these all?
 
