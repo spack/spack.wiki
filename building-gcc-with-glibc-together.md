@@ -4,7 +4,7 @@ Here are my current notes:
 
 First install the glibc headers + linux-headers in $work/glibc-install/include.
 
-For this, you have to configure `glibc` once, because it's an autotools package. *TODO: I have to figure out if configure affects the installed headers in some way*.
+For this, you have to configure `glibc` separately, because it's an autotools package. *TODO: I have to figure out if configure affects the installed headers in some way*.
 
 The easier way to install glibc headers is as follows:
 
