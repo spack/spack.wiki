@@ -44,6 +44,7 @@ Here are my current notes. This assumes you have an empty directory `$work`.
 6. Manually create dummy versions of missing headers (not all bootstrap headers are included in install):
    ```shell
    $ touch $work/glibc-install/include/gnu/stubs.h
+   $ touch $work/glibc-install/include/bits/stdio_lim.h
    ```
    TODO: are these all?
 
@@ -52,7 +53,7 @@ Here are my current notes. This assumes you have an empty directory `$work`.
    ```shell
    $ spack -e . build-env gcc -- bash
    $ mkdir gcc-obj && cd gcc-obj
-   $ LDFLAGS_FOR_TARGET="-L$work/glibc-install/lib -Wl,-rpath,$work/glibc-install/lib,-dynamic-linker,$work/glibc-install/lib/ld-linux-x86-64.so.2" CPPFLAGS_FOR_TARGET="-isystem $linux_headers" ../gcc-src/configure \
+   $ LDFLAGS_FOR_TARGET="-L$work/glibc-install/lib -Wl,-rpath,$work/glibc-install/lib,-dynamic-linker,$work/glibc-install/lib/ld-linux-x86-64.so.2" CFLAGS_FOR_TARGET="-isystem $linux_headers" ../gcc-src/configure \
        --prefix=$work/gcc-install \
        --disable-bootstrap \
        --enable-languages=c,c++ \
@@ -60,7 +61,7 @@ Here are my current notes. This assumes you have an empty directory `$work`.
        --with-native-system-header-dir=$work/glibc-install/include \
        --with-gmp=$work/view
    ```
-   Note: since we have glibc and linux headers in separate packages, we need that extra `-isystem` flag.
+   Note: since we have glibc and linux headers in separate packages, we need that extra `-isystem` flag. For some reason, GCC does not save the flag `CPPFLAGS_FOR_TARGET`, only `CFLAGS_FOR_TARGET`, so we use that.
 
 8. First build `libgcc.a` *only*. Since we haven't configured gcc with --disable-shared, we need
 to override `enable_shared=no`, otherwise `libgcc_eh.a` and `libgcc_s.so` build too:
