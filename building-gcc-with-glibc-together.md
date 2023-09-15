@@ -1,46 +1,78 @@
 With https://github.com/spack/spack/pull/40013 it should be possible to build new gcc with old glibc.
 
-Here are my current notes:
+Here are my current notes. This assumes you have an empty directory `$work`.
 
-First install the glibc headers + linux-headers in $work/glibc-install/include.
+1. Create an environment in `$work` with the relevant GCC and glibc
 
-For this, you have to configure `glibc` separately, because it's an autotools package. *TODO: I have to figure out if configure affects the installed headers in some way*.
+   ```yaml
+   spack:
+     specs:
+     - glibc@2.5
+     - gcc@13
+     view: view
+     concretizer:
+       unify: true
+   ```
 
-The easier way to install glibc headers is as follows:
+2. Install all dependencies, but not gcc and glibc -- they're built together by hand
 
-```shell
-$ CXX=/nonsense ../glibc-src/configure \
-    --prefix=$work/glibc/install
-$ make install-headers cross-compiling=yes
-```
+3. Run `spack -e . patch gcc glibc` to download, stage and patch
 
-The `cross-compiling=yes` is necessary for older glibc that ships sunrpc; without it it attempts to compile/link smth, which fails.
+4. Move the sources
 
-This won't install a few headers (gnu/stubs.h, todo: others), you need to simply `touch` those, as they are not relevant for building `libgcc.a` and `xgcc`.
+   ```
+   $ mv `spack -e . location gcc` gcc-src
+   $ mv `spack -e . location glibc` glibc-src
+   ```
 
+5. Install the glibc headers:
+   
+   ```shell
+   $ export linux_headers="$(spack -e . location -i linux-headers)/include"
+   $ spack -e . build-env glibc -- bash
+   $ mkdir glibc-hdrs && cd glibc-hdrs
+   $ CXX=/nonsense ../glibc-src/configure \
+       --prefix=$work/glibc-install \
+       --with-headers=$linux_headers \
+       --enable-kernel=6.2.0
+   $ make install-headers cross-compiling=yes
+   $ exit # the build env shell
+   ```
+   
+   So here we configure glibc with the "wrong" compiler, but it's all we have. The `cross-compiling=yes` is necessary for older glibc that ships sunrpc; without it it attempts to compile/link smth, which fails.
 
-Then configure GCC
+6. Manually create dummy versions of missing headers (not all bootstrap headers are included in install):
+   ```shell
+   $ touch $work/glibc-install/include/gnu/stubs.h
+   ```
+   TODO: are these all?
 
-```shell
-LDFLAGS_FOR_TARGET="-L$work/glibc-install/lib -Wl,-rpath,$work/glibc-install/lib,-dynamic-linker,$work/glibc-install/lib/ld-linux-x86-64.so.2" ../gcc-src/configure \
-    --prefix=$work/gcc-install \
-    --disable-bootstrap \
-    --enable-languages=c,c++ \
-    --disable-multilib \
-    --with-native-system-header-dir=$work/glibc-install/include \
-    --with-gmp=... # and maybe some other flags for deps
-```
+7. Then configure GCC once and only once
 
-First build `libgcc.a` *only*. Since we haven't configured gcc with --disable-shared, we need
-to override `enable_shared=no`, otherwise libgcc_s.so builds too:
+   ```shell
+   $ spack -e . build-env gcc -- bash
+   $ mkdir gcc-obj && cd gcc-obj
+   $ LDFLAGS_FOR_TARGET="-L$work/glibc-install/lib -Wl,-rpath,$work/glibc-install/lib,-dynamic-linker,$work/glibc-install/lib/ld-linux-x86-64.so.2" CPPFLAGS_FOR_TARGET="-isystem $linux_headers" ../gcc-src/configure \
+       --prefix=$work/gcc-install \
+       --disable-bootstrap \
+       --enable-languages=c,c++ \
+       --disable-multilib \
+       --with-native-system-header-dir=$work/glibc-install/include \
+       --with-gmp=$work/view
+   ```
+   Note: since we have glibc and linux headers in separate packages, we need that extra `-isystem` flag.
 
-```shell
-make all-target-libgcc TFLAGS="-B$work/glibc-install/lib" enable_shared=no -j16
-```
+8. First build `libgcc.a` *only*. Since we haven't configured gcc with --disable-shared, we need
+to override `enable_shared=no`, otherwise `libgcc_eh.a` and `libgcc_s.so` build too:
+   
+   ```shell
+   $ make all-target-libgcc enable_shared=no -j16
+   $ exit # the build env
+   ```
 
-Use patched glibc that doesn't need `libgcc_eh.a`, and configure it using just-built `xgcc`:
+9. The `glibc` we're using is patched on older version so it doesn't need `libgcc_eh.a` / `libgcc_s.so`, so now we should be able to configure it with just-built `xgcc`.
 
-Some configure tests need to be disabled because they require executables to be created or run (but `xgcc` cannot yet)
+   Some configure tests need to be disabled because they require executables to be created or run (but `xgcc` cannot yet)
 
 `CFLAGS` need to be set too, depending on the `glibc` version (this info is in Spack).
 
