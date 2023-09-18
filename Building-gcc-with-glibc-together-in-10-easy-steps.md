@@ -110,6 +110,25 @@ to override `enable_shared=no`, otherwise `libgcc_eh.a` and `libgcc_s.so` build 
 
 Now you should have GCC in `$work/gcc-install` with runtime libs linked against glibc in `$work/glibc-install`.
 
-If you wanna use this compiler, not that you still have to specify tons of flags: `-L`, `-Wl,-rpath`, `-Wl,-dynamic-linker`, `-B`, `-isystem <glibc>/include`, `-isystem <linux-headers>/include`  flags all should point to the relevant locations.
-
 Caveat: Old glibc `ldd` gets the `lib` dir wrong (on ubuntu at least): it has `lib64/ld.so`, but it lives in in `lib/`.
+
+---
+
+To use the compiler, a spec file is useful to deal with all custom locations; I've adapted it from `gcc -dumpspecs`; some rules can be extended, but `startfile` and `endfile` cannot easily. My `glibc.spec` looks as follows (with $work and $linux_headers the actual absolute paths) and can be used with `gcc -specs=glibc.spec ...`:
+
+```
+*cpp:
++ -isystem $linux_headers
+
+*link_libgcc:
++ -rpath $work/gcc-install/lib64/
+
+*link:
++ -dynamic-linker $work/glibc-install/lib/ld-2.5.so -L $work/glibc-install/lib/ -rpath $work/glibc-install/lib/
+
+*endfile:
+%{!mandroid|tno-android-ld:%{mdaz-ftz:crtfastmath.o%s;Ofast|ffast-math|funsafe-math-optimizations:%{!shared:%{!mno-daz-ftz:crtfastmath.o%s}}}    %{mpc32:crtprec32.o%s}    %{mpc64:crtprec64.o%s}    %{mpc80:crtprec80.o%s} %{!static:%{fvtable-verify=none:%s;      fvtable-verify=preinit:vtv_end_preinit.o%s;      fvtable-verify=std:vtv_end.o%s}}    %{static:crtend.o%s;      shared|static-pie|pie:crtendS.o%s;      :crtend.o%s} $work/glibc-install/lib/crtn.o%s ;:%{mdaz-ftz:crtfastmath.o%s;Ofast|ffast-math|funsafe-math-optimizations:%{!shared:%{!mno-daz-ftz:crtfastmath.o%s}}}    %{mpc32:crtprec32.o%s}    %{mpc64:crtprec64.o%s}    %{mpc80:crtprec80.o%s} %{shared: crtend_so%O%s;: crtend_android%O%s}}
+
+*startfile:
+%{!mandroid|tno-android-ld:%{shared:;      pg|p|profile:%{static-pie:grcrt1.o%s;:$work/glibc-install/lib/gcrt1.o%s};      static:$work/glibc-install/lib/crt1.o%s;      static-pie:rcrt1.o%s;      pie:$work/glibc-install/lib/Scrt1.o%s;      :$work/glibc-install/lib/crt1.o%s} $work/glibc-install/lib/crti.o%s    %{static:crtbeginT.o%s;      shared|static-pie|pie:crtbeginS.o%s;      :crtbegin.o%s}    %{fvtable-verify=none:%s;      fvtable-verify=preinit:vtv_start_preinit.o%s;      fvtable-verify=std:vtv_start.o%s} ;:%{shared: crtbegin_so%O%s;:  %{static: crtbegin_static%O%s;: crtbegin_dynamic%O%s}}}
+```
