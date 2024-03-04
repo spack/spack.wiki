@@ -23,6 +23,7 @@ Here you can find notes and agenda items from the telcons.
 
 ### 2024
 
+  * [[Telcon: 2024-03-06]]
   * [[Telcon: 2024-02-28]]
   * [[Telcon: 2024-02-21]]
   * [[Telcon: 2024-02-14]]
@@ -31,7 +32,7 @@ Here you can find notes and agenda items from the telcons.
   * [[Telcon: 2024-01-24]]
   * [[Telcon: 2024-01-17]]
   * [[Telcon: 2024-01-10]]
-  * (No telcon January 3th)
+  * (No telcon January 3rd)
 
 ### 2023
 
