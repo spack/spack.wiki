@@ -6,6 +6,7 @@ Spack telcons are held approximately weekly.  Dial-in information is sent out ea
 > Spack Telcon
 > * Every Wednesday
 > * 9 am Pacific (San Francisco, GMT-08:00)  |  1 hr
+
 > Access information is posted at https://groups.google.com/g/spack/c/cEBAX38k3Bc
 
 
