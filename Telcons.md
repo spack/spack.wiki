@@ -10,7 +10,7 @@ Spack telcons are held approximately weekly.  Dial-in information is sent out ea
 > Latest access information is posted at https://groups.google.com/g/spack/c/cEBAX38k3Bc
 
 
-## Teleon notes
+## Telecon notes
 Here you can find notes and agenda items from the telcons.
 
 ### 2024
