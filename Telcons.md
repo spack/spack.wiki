@@ -15,6 +15,7 @@ Here you can find notes and agenda items from the telcons.
 
 ### 2024
 
+  * [[Telcon: 2024-09-11]]
   * [[Telcon: 2024-09-04]]
   * [[Telcon: 2024-08-28]]
   * [[Telcon: 2024-08-21]]
