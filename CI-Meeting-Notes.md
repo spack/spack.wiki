@@ -1,5 +1,6 @@
 Every week on Friday folks from Kitware, LLNL, and other invited guests discuss GitLab CI pipelines and other related issues
 
+* [[CI: 2024-09-20]]
 * [[CI: 2024-09-13]]
 * [[CI: 2024-08-23]]
 * [[CI: 2024-08-09]]
