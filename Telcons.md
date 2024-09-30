@@ -119,7 +119,8 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
   * [[Telcon: 2022-11-23]]
   * [[Telcon: 2022-11-16]]
   * [[Telcon: 2022-11-09]]
-  * (No telcon November 2nd) [[Telcon: 2022-11-02]]
+  * [[Telcon: 2022-11-02]]
+  * (No telcon November 2nd)
   * [[Telcon: 2022-10-26]]
   * [[Telcon: 2022-10-19]]
   * [[Telcon: 2022-10-12]]
