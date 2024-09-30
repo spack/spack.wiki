@@ -3,14 +3,14 @@ Spack Weekly Telcons
 
 Spack telcons are held approximately weekly.  Dial-in information is sent out each week to the [Google Group](https://groups.google.com/forum/#!forum/spack) and Spack's #general Slack channel (usually the Monday before the meeting).
 
-> Spack User Telecon
+> Spack User Telcon
 > * Every Wednesday
 > * 9 am Pacific (San Francisco, GMT-08:00)  |  1 hr
 
 > Latest access information is posted at https://groups.google.com/g/spack/c/cEBAX38k3Bc
 
 
-## Telecon notes
+## Telcon notes
 Here you can find notes and agenda items from the telcons.
 
 ### 2024
