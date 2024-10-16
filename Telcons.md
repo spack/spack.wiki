@@ -15,6 +15,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2024
 
+  * (No telcon October 16th)
   * [[Telcon: 2024-10-09]]
   * [[TSC: 2024-10-02]]
   * (No telcon September 25th)
