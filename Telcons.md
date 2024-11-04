@@ -15,7 +15,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2024
 
-  * [TSC Nov. 6th](https://docs.google.com/document/d/1UknK9Ancrx0_11jKVQ1au8aE_Npl3iqCyTcrcrunew4/edit?usp=sharing)
+  * [TSC Nov. 6th](https://docs.google.com/document/d/1VFATERpnQFLNYeXUyOQp9V3p_L3A5VQ8eWH-wH83sFA/edit?usp=sharing)
   * [[Telcon: 2024-11-05]]
   * [[Telcon: 2024-10-30]]
   * [[Telcon: 2024-10-23]]
