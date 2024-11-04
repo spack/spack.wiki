@@ -15,7 +15,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2024
 
-  * [[TSC: 2024-11-06]]
+  * [TSC Nov. 6th](https://docs.linuxfoundation.org/lfx/project-control-center/v2-latest-version/collaborations/meetings/scheduling-a-meeting )
   * [[Telcon: 2024-11-05]]
   * [[Telcon: 2024-10-30]]
   * [[Telcon: 2024-10-23]]
