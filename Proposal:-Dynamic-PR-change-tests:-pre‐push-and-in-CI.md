@@ -6,7 +6,9 @@ These are my suggestions for the TSC:
 
 ## Dynamically test recipes or recipe variants not covered in current GitLab CI
 
-- Domain: Testing of changes to recipes (before PR submission and during CI tests)
+- Domain: Testing of changes to recipes
+  - Make running those tests to PR submitters and reviewers for fixing
+  - and of run them during CI tests
 - Scope: Complement, but not replace the existing GitLab CI pipelines.
 - Implementation:
   - Should likely run as part of GitLab CI
