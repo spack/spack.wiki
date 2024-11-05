@@ -8,7 +8,7 @@ These are my suggestions for the TSC:
 
 - Domain: Testing of changes to recipes
   - Run them during CI tests
-  - Make them available to PR submitters and reviewers for fixing
+  - Make them available to PR submitters and reviewers for fixing issues.
 - Scope: Complement, but not replace the existing GitLab CI pipelines.
 - Implementation:
   - Should likely run as part of GitLab CI
