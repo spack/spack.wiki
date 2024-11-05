@@ -12,8 +12,8 @@ Complement, but not replace the existing GitLab CI pipelines.
 - Make them available to PR submitters and reviewers fixing issues.
 
 ### Implementation(s)
-- Build large concretized specs GitLab CI
-- Optional: Run small concretized specs (do not need a large server for builds) in GitHub CI instead.
+- Build large concretized specs (e.g. dependents of mpi/blas/rust,mesa+llvm and other forks of llvm/gcc/numpy/scipy) in GitLab CI
+- Optional: Build smaller concretized specs (not many lines in the concrete spec and do not need a large server for builds) in GitHub CI instead.
 
 ### Limitations
 - Cannot build some recipes that are very compute-intensive. Examples:
