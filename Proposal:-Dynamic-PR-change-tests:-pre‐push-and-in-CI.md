@@ -9,11 +9,13 @@ Complement, but not replace the existing GitLab CI pipelines.
 
 ### Testing of changes to recipes
 - Run them during CI tests
-- Make them available to PR submitters and reviewers fixing issues.
+- Make them available to PR submitters and reviewers for verification before pushing the PR and fixing issues.
 
 ### Implementation(s)
 - Build large concretized specs (e.g. dependents of mpi/blas/rust,mesa+llvm and other forks of llvm/gcc/numpy/scipy) in GitLab CI
-- Optional: Build smaller concretized specs (not many lines in the concrete spec and do not need a large server for builds) in GitHub CI instead.
+
+Optional:
+- Build smaller concretized specs (not many lines in the concrete spec and do not need a large server for builds) in GitHub CI instead.
 
 ### Limitations
 - Cannot build some recipes that are very compute-intensive. Examples:
