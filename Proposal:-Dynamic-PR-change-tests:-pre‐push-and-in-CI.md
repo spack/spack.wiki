@@ -9,6 +9,7 @@ These are my suggestions for the TSC:
 - Complement, but not replace the existing GitLab CI pipelines.
 - Exclusively aimed at building changed recipes (and related packages, e.g. dependents)
 - Most specifically aimed at packages labelled by @spackbot with `new-package` or `new-variant`.
+- Not aimed for testing against regressions in the spack library or core itself!
 
 ### Testing of changes to recipes
 
