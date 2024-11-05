@@ -1,8 +1,8 @@
-Bernhard Kaindl:
+By Bernhard Kaindl:
 
-This is my suggestion for the TSC:
+These are my suggestion for the TSC:
 
-Headline: Packaging tests
+# Packaging tests
 
 Domain: Testing of changes to recipes (before PR submission and during CI tests)
 
@@ -38,7 +38,7 @@ An initial investigation by Bernhard Kaindl(me) has yielded some research result
     - Those cases might puzzle or confuse PR submitters and can be hard to diagnose initially.
       - Those need in-depth investigation once. After such issues are fixed, submitting package updates would be fine.
 
-----
+# Spackbot should label PRs submitted by the package maintainer
 
 https://github.com/hainest (@hainest) submitted this request for PR review in https://github.com/spack/spack/pull/47359#issuecomment-2453572959:
 
