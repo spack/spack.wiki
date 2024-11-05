@@ -13,9 +13,36 @@ Complement, but not replace the existing GitLab CI pipelines.
 
 ### Implementation(s)
 - Build large concretized specs (e.g. dependents of mpi/blas/rust,mesa+llvm and other forks of llvm/gcc/numpy/scipy) in GitLab CI
+- Optional: Build smaller concretized specs in GitHub CI instead.
+  - Should not be many lines in the concrete spec and do not need a large server for builds.
+  - Should possibly plug into some of the infrastructure of spack
 
-Optional:
-- Build smaller concretized specs (not many lines in the concrete spec and do not need a large server for builds) in GitHub CI instead.
+### Unsolved issues:
+Should have some support from spack, for example:
+- It would be good to build only the dependencies of a build first. When that fails, count this not as a problem caused by the PR changes
+- Only when building the unchanged PR dependencies passed, build the actual changes of the PR. Only these are to be flagged as review/success by the PR.
+- Also build the dependents of the changed packages (`spack dependents <package>`) 
+
+## Initial proof of concept
+
+- Only designed as a quick CLI tool to "test the ground":
+- However, to require its parts to be reusable, the proof of concept was developed with strict checks:
+- GitHub CI extension (GH CLI is available in GitHub CI) for users and GitHub CI
+- There are no unsolvable issues that would prevent fixing it to make it cross-platform with Darwin and Windows.
+
+### Code quality checks integrated into GitHub CI with pre-commit hooks before commit#
+Clean commits based on based on https://pre-commit.com/ ([config](https://github.com/spack/gh-spack-pr/blob/main/.pre-commit-config.yaml)):
+pre-commit hooks:
+- Formatting with `black`
+- https://github.com/pylint-dev/pylint (Linting)
+- https://github.com/pre-commit/mirrors-mypy (static analysis)
+- https://github.com/RobertCraigie/pyright-python (static analysis tool of VS Code)
+- https://github.com/xenserver-next/pre-commit-pytype (static analysis tool of Google)
+- https://github.com/codespell-project/codespell (spell checks for code)
+
+Nonetheless, all code is in one file, so for a maintainable community project, a community project should be started
+- Should be properly organized into modules
+- 
 
 ### Limitations
 - Cannot build some recipes that are very compute-intensive. Examples:
