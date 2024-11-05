@@ -4,11 +4,11 @@ These are my suggestions for the TSC:
 
 # Packaging tests
 
-## Dynamically test recipes or recipe variants not covered in current GitLab CI
+## Dynamically test recipes or recipe variants not covered in the current GitLab CI
 
 - Domain: Testing of changes to recipes
-  - Make running those tests to PR submitters and reviewers for fixing
-  - and of run them during CI tests
+  - Run them during CI tests
+  - Make them available to PR submitters and reviewers for fixing
 - Scope: Complement, but not replace the existing GitLab CI pipelines.
 - Implementation:
   - Should likely run as part of GitLab CI
