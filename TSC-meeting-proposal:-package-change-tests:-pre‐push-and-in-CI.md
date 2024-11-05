@@ -15,7 +15,7 @@ An initial investigation by Bernhard Kaindl(me) has yielded some research result
     - Changes to the package versions in the changes to the recipes or version-specific changes
     - Changes to the package variants in the changes to the recipes or variant-specific changes
     - Changes to the package's build_systems.
-  - From `spack info <package`, the current status of the updated recipes can be gathered:
+  - From `spack info <package>`, the current status of the updated recipes can be gathered:
     - The preferred version of each changed package
     - The list of versions of each changed package
     - The variants of each changed package
