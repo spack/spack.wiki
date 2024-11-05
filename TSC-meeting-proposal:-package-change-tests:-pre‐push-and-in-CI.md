@@ -37,3 +37,22 @@ An initial investigation by Bernhard Kaindl(me) has yielded some research result
   - For some packages, build dependency versions or variants not tested by the PR submitters may cause build failures
     - Those cases might puzzle or confuse PR submitters and can be hard to diagnose initially.
       - Those need in-depth investigation once. After such issues are fixed, submitting package updates would be fine.
+
+----
+
+https://github.com/hainest (@hainest) submitted this request for PR review in https://github.com/spack/spack/pull/47359#issuecomment-2453572959:
+
+> [...] The ratio of PRs to spack maintainers is almost impossibly large.
+>
+> Pull requests submitted by a package maintainer would be really nice to have reviewed quickly as soon as the CI pipelines pass. That's definitely self-serving, but I think it's a place where you could be effective without needing to spend too much effort.
+
+@bernhardkaindl agrees:
+> Great idea and point! My script https://github.com/spack/gh-spack-pr/blob/main/cli/check.py meanwhile has a check if a PR is submitted by the maintainer of the changed package(s), and it could show this information to reviewers by setting a label.
+> 
+> Spackbot is already an active, automated app that has the same information:
+> It also checks the maintainers of the changed packages.
+> When the PR author maintains all the changed packages, it could set a label to make his information visible and selectable to reviewers and mergers.
+> 
+> We should note this as an improvement for Spackbot so reviewers and mergers see this information immediately (and with labels, they can also select PRs for review/merge with this as a search query condition for prioritizing the review and merge of these PRs)
+>
+> This could also provide a great incentive to the submitters of PRs to add themselves as package maintainers. Remember to take note of this as well.
