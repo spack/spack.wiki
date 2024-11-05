@@ -10,7 +10,9 @@ These are my suggestions for the TSC:
 - Exclusively aimed at building changed recipes (and related packages, e.g. dependents)
 - Most specifically aimed at packages labelled by @spackbot with `new-package` or `new-variant`.
 - Not aimed for testing against regressions in the spack library or core itself!
-- If or when the spack packages would be tested separately from the spack core, these checks would only run on as CI in the packages repository (besides existing GitLab CI of course).
+- If or when the spack packages would be tested separately from the spack core,
+  these checks would only run on as  CI in the packages repository
+  (besides existing GitLab CI of course).
 
 ### Testing of changes to recipes
 
