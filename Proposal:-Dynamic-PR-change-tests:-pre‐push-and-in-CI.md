@@ -2,54 +2,70 @@ By Bernhard Kaindl:
 
 These are my suggestions for the TSC:
 
-# Packaging tests
+# Packaging tests using gh-spack-pr
 
 ## Dynamically test recipes or recipe variants not covered in the current GitLab CI
+
 Complement, but not replace the existing GitLab CI pipelines.
 
 ### Testing of changes to recipes
+
 - Run them during CI tests
 - Make them available to PR submitters and reviewers for verification before pushing the PR and fixing issues.
 
-### Implementation(s)
-- Build large concretized specs (e.g. dependents of mpi/blas/rust,mesa+llvm and other forks of llvm/gcc/numpy/scipy) in GitLab CI
+#### Implementation(s)
+
+- Build large concretized specs in GitLab CI
+  (e.g. dependents of mpi/blas/rust, mesa+llvm, and other forks of llvm/gcc/numpy/scipy)
 - Optional: Build smaller concretized specs in GitHub CI instead.
   - Should not be many lines in the concrete spec and do not need a large server for builds.
   - Should possibly plug into some of the infrastructure of spack
 
-### Unsolved issues:
-Should have some support from spack, for example:
-- It would be good to build only the dependencies of a build first. When that fails, count this not as a problem caused by the PR changes
-- Only when building the unchanged PR dependencies passed, build the actual changes of the PR. Only these are to be flagged as review/success by the PR.
-- Also build the dependents of the changed packages (`spack dependents <package>`) 
+#### Unsolved issues
 
-## Initial proof of concept
+Should have some support from spack, for example:
+
+- It would be good to build only the dependencies of a build first.
+  When that fails, count this not as a problem caused by the PR changes
+- Only when building the unchanged PR dependencies passed, build the actual changes of the PR.
+  Only these are to be flagged as review/success by the PR.
+- Also build the dependents of the changed packages (`spack dependents <package>`)
+
+#### Initial proof of concept
 
 - Only designed as a quick CLI tool to "test the ground":
   - GitHub CI extension (GH CLI is available in GitHub CI) for users and GitHub CI
-  - On Linux, it uses `pexpect` to run sub-processes using a Pseudo-TTY:
+  - On Linux, it uses [pexpect](https://pexpect.readthedocs.io/en/stable/) to run
+    sub-processes using a Pseudo-TTY:
     - To make the GitHub CLI commands and `git diff` use colors automatically.
     - expect should work on Darwin too, and a Windows alternative (expect) also exists.
 
-### Code quality checks integrated into GitHub CI with pre-commit hooks before commit#
+#### Code quality checks integrated into GitHub CI with pre-commit hooks before commit
 
 To require coding standards for each commit, the proof of concept was developed with strict checks:
-Clean commits based on based on https://pre-commit.com/ ([config](https://github.com/spack/gh-spack-pr/blob/main/.pre-commit-config.yaml)):
+Clean commits based on based on <https://pre-commit.com/> ([config](https://github.com/spack/gh-spack-pr/blob/main/.pre-commit-config.yaml)):
 pre-commit hooks:
+
 - Formatting with `black`
-- https://github.com/pylint-dev/pylint (Linting)
-- https://github.com/pre-commit/mirrors-mypy (static analysis)
-- https://github.com/RobertCraigie/pyright-python (static analysis tool of VS Code)
-- https://github.com/xenserver-next/pre-commit-pytype (static analysis tool of Google)
-- https://github.com/codespell-project/codespell (spell checks for code)
+- <https://github.com/pylint-dev/pylint> (Linting)
+- <https://github.com/pre-commit/mirrors-mypy> (static analysis)
+- <https://github.com/RobertCraigie/pyright-python> (static analysis tool of VS Code)
+- <https://github.com/xenserver-next/pre-commit-pytype> (static analysis tool of Google)
+- <https://github.com/codespell-project/codespell> (spell checks for code)
 
-Nonetheless, all code is in one file, so for a maintainable community project, a community project should be started
-- Should be properly organized into modules
+Nonetheless, all code is in one file, so for a maintainable community project,
+a community project should be started instead.
 
-### Limitations
+- It should be properly organized into modules and classes for example for utils.
+- It is likely best to start a clean slate and port code as needed.
+
+#### Limitations
+
 - Cannot build some recipes that are very compute-intensive. Examples:
-  - composable-kernel (this package alone appears to be an overnight build, even on large servers. It possibly needs a strong AMD GPU to be fast)
-  - Depending on the memory per CPU ratio of the GitLab CI pods, some packages may need more memory than the pod has (e.g. >64 GB RAM. but should be rare)
+  - composable-kernel (this package alone appears to be an overnight build, even on large servers.
+    It possibly needs a strong AMD GPU to be fast.
+  - Depending on the memory per CPU ratio of the GitLab CI pods.
+    Some packages may need more memory than the pod has. (A few packages may need >32 GB RAM)
   - Such constraints could be handled by adding properties to recipes with such special needs (to handle them).
 - Cannot install recipes with manual downloads. But it should be able to detect and skip them.
 - Cannot install recipes that have automated downloads but need license approval.
@@ -57,7 +73,7 @@ Nonetheless, all code is in one file, so for a maintainable community project, a
 
 An initial investigation by Bernhard Kaindl(me) has yielded some research results:
 
-## Deriving changes to these from the PR diff for packages
+### Deriving changes to these from the PR diff for packages
 
 To a mostly (not always) working degree, the changes that need testing can be derived from the PR.
 
@@ -66,9 +82,10 @@ To a mostly (not always) working degree, the changes that need testing can be de
   - Changes to the package variants in the changes to the recipes or variant-specific changes
   - Changes to the package's build_systems.
 
-## Deriving additional sanity checks from `spack info <package>`
+### Deriving additional sanity checks from `spack info <package>`
 
 From `spack info <package>`, the current status of the updated recipes can be gathered:
+
 - The preferred version of each changed package
 - The list of versions of each changed package
 - The variants of each changed package
@@ -81,36 +98,50 @@ From `spack info <package>`, the current status of the updated recipes can be ga
 
 - Based on this information, a packaging test can issue a list of package builds for testing
 
-## Problems that need to be handled
+### Problems that need to be handled
 
 - Some packages, have complex variants, and some variants (e.g. `~mpi`, `+serial`) may not be well-supported.
   - While known to users and maintainers of those packages such `notest` flags for variants may be helpful.
-  - In other cases, such variants may work but need specific backends. Conflicts or testable sets of variants should be declared.
+  - In other cases, such variants may work but need specific backends.
+    Conflicts or testable sets of variants should be declared.
 
 - For some variants, the dependencies of those variants may fail to build in spack
 - For some packages, build dependency versions or variants not tested by the PR submitters may cause build failures
   - Those cases might puzzle or confuse PR submitters and can be hard to diagnose initially.
-    - Those need in-depth investigation once. After such issues are fixed, submitting package updates would be fine.
+    - Those need in-depth investigation once.
+      After such issues are fixed, submitting package updates would be fine.
 
-- For packages built in GitLab CI, some base variants to apply to the build could be retrieved from the specs used in GitLab CI.
+- For packages built in GitLab CI, some base variants to apply to the build could be
+  retrieved from the specs used in GitLab CI.
 
 - Should also run the runtime tests of packages that define them. 
 
-# Spackbot should label PRs submitted by the package maintainer
+## Spackbot should label PRs submitted by the package maintainer
 
-https://github.com/hainest (@hainest) submitted this request for PR review in https://github.com/spack/spack/pull/47359#issuecomment-2453572959:
+<https://github.com/hainest> (@hainest) submitted this request for PR review in
+<https://github.com/spack/spack/pull/47359#issuecomment-2453572959>:
 
 > [...] The ratio of PRs to spack maintainers is almost impossibly large.
 >
-> Pull requests submitted by a package maintainer would be really nice to have reviewed quickly as soon as the CI pipelines pass. That's definitely self-serving, but I think it's a place where you could be effective without needing to spend too much effort.
+> Pull requests submitted by a package maintainer would be really nice to have
+> reviewed quickly as soon as the CI pipelines pass.
+> That's definitely self-serving, but I think it's a place where you could be
+> effective without needing to spend too much effort.
 
 @bernhardkaindl agrees:
-> Great idea and point! My script https://github.com/spack/gh-spack-pr/blob/main/cli/check.py meanwhile has a check if a PR is submitted by the maintainer of the changed package(s), and it could show this information to reviewers by setting a label.
-> 
+> Great idea and point!
+> <https://github.com/spack/gh-spack-pr/blob/main/cli/check.py> meanwhile has
+> a check if a PR is submitted by the maintainer of the changed package(s),
+> and it could show this information to reviewers by setting a label.
+>
 > Spackbot is already an active, automated app that has the same information:
 > It also checks the maintainers of the changed packages.
-> When the PR author maintains all the changed packages, it could set a label to make his information visible and selectable to reviewers and mergers.
-> 
-> We should note this as an improvement for Spackbot so reviewers and mergers see this information immediately (and with labels, they can also select PRs for review/merge with this as a search query condition for prioritizing the review and merge of these PRs)
+> When the PR author maintains all the changed packages,
+> a bot could set a label to make his information visible and selectable to reviewers and mergers.
 >
-> This could also provide a great incentive to the submitters of PRs to add themselves as package maintainers. Remember to take note of this as well.
+> This would be an improvement for Spackbot so reviewers and mergers see this information
+> immediately (and with labels, they can also select PRs for review/merge with this as a search
+> query condition for prioritizing the review and merge of these PRs)
+>
+> This could be a nice incentive for the submitters of PRs to add
+> themselves as package maintainers. Remember to take note of this as well.
