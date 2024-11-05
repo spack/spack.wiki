@@ -6,7 +6,9 @@ These are my suggestions for the TSC:
 
 ## Dynamically test recipes or recipe variants not covered in the current GitLab CI
 
-Complement, but not replace the existing GitLab CI pipelines.
+- Complement, but not replace the existing GitLab CI pipelines.
+- Exclusively aimed at building changed recipes (and related packages, e.g. dependents)
+- Most specifically aimed at packages labelled by @spackbot with `new-package` or `new-variant`.
 
 ### Testing of changes to recipes
 
