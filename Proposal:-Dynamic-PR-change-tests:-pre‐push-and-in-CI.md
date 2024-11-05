@@ -5,22 +5,24 @@ These are my suggestions for the TSC:
 # Packaging tests
 
 ## Dynamically test recipes or recipe variants not covered in the current GitLab CI
+Complement, but not replace the existing GitLab CI pipelines.
 
-- Domain: Testing of changes to recipes
-  - Run them during CI tests
-  - Make them available to PR submitters and reviewers for fixing issues.
-- Scope: Complement, but not replace the existing GitLab CI pipelines.
-- Implementation:
-  - Should likely run as part of GitLab CI
-  - Concretized specs that are relatively small (do not need a large server for builds) can run in GitHub CI instead.
-- Limitations:
-  - Cannot build some recipes that are very compute-intensive. Examples:
-    - composable-kernel (this package alone appears to be an overnight build, even on large servers. It possibly needs a strong AMD GPU to be fast)
-    - Depending on the memory per CPU ratio of the GitLab CI pods, some packages may need more memory than the pod has (e.g. >64 GB RAM. but should be rare)
-    - Such constraints could be handled by adding properties to recipes with such special needs (to handle them).
-  - Cannot install recipes with manual downloads. But it should be able to detect and skip them.
-  - Cannot install recipes that have automated downloads but need license approval.
-    - It could however do the checksum checks for those.
+### Testing of changes to recipes
+- Run them during CI tests
+- Make them available to PR submitters and reviewers fixing issues.
+
+### Implementation(s)
+- Build large concretized specs GitLab CI
+- Optional: Run small concretized specs (do not need a large server for builds) in GitHub CI instead.
+
+### Limitations
+- Cannot build some recipes that are very compute-intensive. Examples:
+  - composable-kernel (this package alone appears to be an overnight build, even on large servers. It possibly needs a strong AMD GPU to be fast)
+  - Depending on the memory per CPU ratio of the GitLab CI pods, some packages may need more memory than the pod has (e.g. >64 GB RAM. but should be rare)
+  - Such constraints could be handled by adding properties to recipes with such special needs (to handle them).
+- Cannot install recipes with manual downloads. But it should be able to detect and skip them.
+- Cannot install recipes that have automated downloads but need license approval.
+  - It could however do the checksum checks for those.
 
 An initial investigation by Bernhard Kaindl(me) has yielded some research results:
 
