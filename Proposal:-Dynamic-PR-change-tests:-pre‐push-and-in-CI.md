@@ -4,7 +4,7 @@ These are my suggestions for the TSC:
 
 # Packaging tests using gh-spack-pr
 
-## Dynamically test recipes or recipe variants not covered in the current GitLab CI
+## Test recipes or recipe variants not covered by the current GitLab CI
 
 - Complement, but not replace the existing GitLab CI pipelines.
 - Exclusively aimed at building changed recipes (and related packages, e.g. dependents)
