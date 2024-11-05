@@ -26,11 +26,14 @@ Should have some support from spack, for example:
 ## Initial proof of concept
 
 - Only designed as a quick CLI tool to "test the ground":
-- However, to require its parts to be reusable, the proof of concept was developed with strict checks:
-- GitHub CI extension (GH CLI is available in GitHub CI) for users and GitHub CI
-- There are no unsolvable issues that would prevent fixing it to make it cross-platform with Darwin and Windows.
+  - GitHub CI extension (GH CLI is available in GitHub CI) for users and GitHub CI
+  - On Linux, it uses `pexpect` to run sub-processes using a Pseudo-TTY:
+    - To make the GitHub CLI commands and `git diff` use colors automatically.
+    - expect should work on Darwin too, and a Windows alternative (expect) also exists.
 
 ### Code quality checks integrated into GitHub CI with pre-commit hooks before commit#
+
+To require coding standards for each commit, the proof of concept was developed with strict checks:
 Clean commits based on based on https://pre-commit.com/ ([config](https://github.com/spack/gh-spack-pr/blob/main/.pre-commit-config.yaml)):
 pre-commit hooks:
 - Formatting with `black`
@@ -42,7 +45,6 @@ pre-commit hooks:
 
 Nonetheless, all code is in one file, so for a maintainable community project, a community project should be started
 - Should be properly organized into modules
-- 
 
 ### Limitations
 - Cannot build some recipes that are very compute-intensive. Examples:
