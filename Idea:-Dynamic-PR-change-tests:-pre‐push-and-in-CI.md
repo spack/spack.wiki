@@ -1,4 +1,4 @@
-By Bernhard Kaindl:
+By Bernhard Kaindl (see https://github.com/spack/gh-spack-pr/blob/main/cli/README.md on a prototype):
 
 These are my suggestions for the TSC:
 
