@@ -69,7 +69,7 @@ a community project should be started instead.
 
 - Cannot build some recipes that are very compute-intensive. Examples:
   - composable-kernel (this package alone appears to be an overnight build, even on large servers.
-    It possibly needs a strong AMD GPU to be fast.
+    It may need a strong AMD GPU to be fast.
   - Depending on the memory per CPU ratio of the GitLab CI pods.
     Some packages may need more memory than the pod has. (A few packages may need >32 GB RAM)
   - Such constraints could be handled by adding properties to recipes with such special needs (to handle them).
@@ -120,7 +120,10 @@ From `spack info <package>`, the current status of the updated recipes can be ga
 - For packages built in GitLab CI, some base variants to apply to the build could be
   retrieved from the specs used in GitLab CI.
 
-- Should also run the runtime tests of packages that define them. 
+- Should also run the build-time and stand-alone smoke tests of packages that implement them:
+  - [Spack Documentation: Testing an installation](https://spack.readthedocs.io/en/latest/packaging_guide.html#checking-an-installation)
+  - Spack wiki:
+  <https://github.com/spack/spack/wiki/Spack-Stand-Alone-Smoke-Testing-Support>
 
 ## Spackbot should label PRs submitted by the package maintainer
 
