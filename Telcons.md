@@ -13,6 +13,11 @@ Spack telcons are held approximately weekly.  Dial-in information is sent out ea
 ## Telcon notes
 Here you can find notes and agenda items from the weekly and, starting 2024 October, Technical Steering Committee meetings.
 
+### 2025
+
+  * [TSC Jan. 8th](https://docs.google.com/document/d/1VFATERpnQFLNYeXUyOQp9V3p_L3A5VQ8eWH-wH83sFA/edit?usp=sharing)
+  * [[Telcon: 2025-01-07]]
+
 ### 2024
 
   * [[Telcon: 2024-12-18]]
