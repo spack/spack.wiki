@@ -15,7 +15,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2025
 
-  * [TSC Jan. 8th](https://docs.google.com/document/d/1VFATERpnQFLNYeXUyOQp9V3p_L3A5VQ8eWH-wH83sFA/edit?usp=sharing)
+  * [TSC Jan. 8th](https://docs.google.com/document/d/10Qetgh1WuXw9Fw4HWjCR9Wq2e9gcD4pVGwnXEDikSng/edit?usp=sharing)
   * [[Telcon: 2025-01-07]]
 
 ### 2024
