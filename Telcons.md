@@ -4,7 +4,9 @@ Spack Weekly Telcons
 Spack telcons are held approximately weekly.  Dial-in information is sent out each week to the [Google Group](https://groups.google.com/forum/#!forum/spack) and Spack's #general Slack channel (usually the Monday before the meeting).
 
 > Spack User Telcon
-> * Every Wednesday
+> * The first Wednesday of the month is for the technical steering committee (anyone can join, but topics are limited)
+> * The first Tuesday of each month (in AEDT hours) has a general meeting (anyone can ask whatever Spack questions they want)
+> * Each Wednesday of the month after that has a general meeting
 > * 9 am Pacific (San Francisco, GMT-08:00)  |  1 hr
 
 > Latest access information is posted at https://groups.google.com/g/spack/c/cEBAX38k3Bc
@@ -15,6 +17,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2025
 
+  * [[Telcon: 2025-01-15]]
   * [TSC Jan. 8th](https://docs.google.com/document/d/10Qetgh1WuXw9Fw4HWjCR9Wq2e9gcD4pVGwnXEDikSng/edit?usp=sharing)
   * [[Telcon: 2025-01-07]]
 
