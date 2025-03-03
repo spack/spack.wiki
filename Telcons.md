@@ -17,6 +17,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2025
 
+  * [[Telcon: 2025-03-04]]
   * No telcon Feb. 26th ([future telcons](https://github.com/spack/spack/wiki/Telcon%3A-2025-02-26))
   * [[Telcon: 2025-02-19]]
   * [[Telcon: 2025-02-12]]
