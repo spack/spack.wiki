@@ -17,7 +17,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2025
 
-  * [[Telcon: 2025-05-25]]
+  * [[Telcon: 2025-06-25]]
   * [[Telcon: 2025-06-18]]
   * [[Telcon: 2025-06-11]]
   * (Cancelled) ~[TSC June 4th](https://docs.google.com/document/d/10Qetgh1WuXw9Fw4HWjCR9Wq2e9gcD4pVGwnXEDikSng/edit?usp=sharing)~
