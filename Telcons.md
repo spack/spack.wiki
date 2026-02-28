@@ -17,7 +17,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2026
 
-  * [TSC March 4th]
+  * [[TSC March 4th]]
   * [[Telcon: 2026-03-03]]
   * [[Telcon: 2026-02-25]]
   * [[Telcon: 2026-02-18]]
