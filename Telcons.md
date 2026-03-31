@@ -18,7 +18,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 ### 2026
 
   * [[Telcon: 2026-04-08]]
-  * [[Telcon: 2026-04-07]]
+  * [[Telcon: 2026-04-08 AEST]]
   * [[TSC April 1st]]
   * [[Telcon: 2026-03-25]]
   * No telcon March 18th ([future telcons](https://github.com/spack/spack/wiki/Telcon%3A-2026-03-18))
