@@ -1,6 +1,6 @@
 Wednesday April 8th 5:30pm PT (UTC -7:00)
 
-This is AEDT 11:30am-12:30pm (UTC +11:00) on Thursday April 9th, intended to be convenient for folks in that timezone
+This is AEST 10:30am-11:30am (UTC +10:00) on Thursday April 9th, intended to be convenient for folks in that timezone
 
 Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?password=78c0653f-6501-4a71-9867-318f4bcdb728
 
