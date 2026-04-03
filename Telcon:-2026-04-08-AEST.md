@@ -12,3 +12,4 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 ## Agenda
 
 (No pre-planned topics, feel free to request one)
+* What QA is run by the Spack project on `spack-packages` `develop` branch and releases like `v2026.03.0`?
