@@ -17,4 +17,6 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 
 * What QA is run by the Spack project on `spack-packages` `develop` branch and releases like `v2026.03.0`?
   * https://github.com/spack/spack-packages/tree/develop/stacks
+  * Harshula: could you build any new package?
+    * Peter: I think for anything to be built, it has to be in a stack
 * modules.yaml: Does it make sense to set both `exclude_implicits` and `hide_implicits` to true? Are they intended to be used mutually exclusively?
