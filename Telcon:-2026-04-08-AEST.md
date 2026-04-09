@@ -28,3 +28,4 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
   * (can't find `exclude_implicits` doc)
   * We use an older version of environment modules which doesn't work with hide-implicits
   * Request: documentation on the intersection of exclude_implicits and hide_implicits (are they both allowed? what does it mean if they are?)
+  * Harshula: found https://github.com/spack/spack/pull/40955
