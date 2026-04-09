@@ -24,3 +24,5 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
   * Motivating example: we wanted a new version of a package, pulled latest spack-packages, but saw a gcc bug
   * What extra testing does a package release do
 * modules.yaml: Does it make sense to set both `exclude_implicits` and `hide_implicits` to true? Are they intended to be used mutually exclusively?
+  * https://spack.readthedocs.io/en/latest/module_file_support.html#autoloading-and-hiding-dependencies
+  * (can't find `exclude_implicits` doc)
