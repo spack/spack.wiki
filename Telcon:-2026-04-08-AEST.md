@@ -26,3 +26,5 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * modules.yaml: Does it make sense to set both `exclude_implicits` and `hide_implicits` to true? Are they intended to be used mutually exclusively?
   * https://spack.readthedocs.io/en/latest/module_file_support.html#autoloading-and-hiding-dependencies
   * (can't find `exclude_implicits` doc)
+  * We use an older version of modules which doesn't work with hide-implicits
+  * Request: documentation on the intersection of exclude_implicits and hide_implicits (are they both allowed? what does it mean if they are?)
