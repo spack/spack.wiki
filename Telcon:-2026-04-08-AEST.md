@@ -32,3 +32,4 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * Harshula: fork of spack package repository
   * Made it so it cannot run without ACCESS-NRI spack config
   * see also: https://github.com/ACCESS-NRI/spack/pull/30
+  * Request: specify destination for git include paths
