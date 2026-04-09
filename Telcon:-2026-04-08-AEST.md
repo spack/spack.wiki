@@ -10,6 +10,8 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * Harshula Jayasuriya
 * Tommy Gatti
 * Davide Marchegiani
+* Aidan Heerdegen
+* Paul Leopardi
 
 ## Agenda
 
