@@ -29,8 +29,8 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
   * We use an older version of environment modules which doesn't work with hide-implicits
   * Request: documentation on the intersection of exclude_implicits and hide_implicits (are they both allowed? what does it mean if they are?)
   * Harshula: found https://github.com/spack/spack/pull/40955
-* Harshula: fork of spack package repository
-  * Made it so it cannot run without ACCESS-NRI spack config
+* Harshula: https://github.com/ACCESS-NRI/spack/ is a fork of the spack repository.
+  * Made it so it cannot run without https://github.com/ACCESS-NRI/spack-config
   * see also: https://github.com/ACCESS-NRI/spack/pull/30
   * Request: specify destination for git include paths
     * Like `destination` in repos.yaml
