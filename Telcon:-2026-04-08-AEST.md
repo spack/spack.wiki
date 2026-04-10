@@ -32,5 +32,6 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * Harshula: https://github.com/ACCESS-NRI/spack/ is a fork of the spack repository.
   * Made it so it cannot run without https://github.com/ACCESS-NRI/spack-config
   * see also: https://github.com/ACCESS-NRI/spack/pull/30
+  * Spack's CI is failing as a result. Need advice on how to clone `spack-config` in Spack's CI workflow.
   * Request: specify destination for git include paths
     * Like `destination` in repos.yaml
