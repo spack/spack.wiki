@@ -90,3 +90,4 @@ $ spack config add upstreams::{}
         * If they do this, they can get the benefit of updated recipes, but don't need to move their core spack commit forward (so long as the copied recipes do not actually require later core spack)
 
   * Harshula: can all QA be done on most-recent spack release (which shows what fails as spack packages advances beyond that core version)
+    * Or maybe a single env with the most-important depends
