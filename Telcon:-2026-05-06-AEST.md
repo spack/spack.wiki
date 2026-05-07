@@ -59,3 +59,6 @@ $ spack concretize -f --fresh
 
 ==> Updating view at /g/data/tm70/hj1810/spack/1.1/ACCESS-OM2/.spack-env/view
 ```
+
+* Harshula: is there a single command to disable all upstreams?
+  * Peter: not that I know of
