@@ -81,6 +81,7 @@ $ spack config add upstreams::{}
   * Harshula: questions from https://github.com/spack/spack/wiki/Telcon:-2026-04-08-AEST
     * exclude_implicits and hide_implicits question
     * also, should we fork spack-packages?
+      * had problem using release spack-packages with 1.1.1
       * spack-packages release was tested w/ spack from develop tree
       * Peter: later instances of `spack-packages` may require later instances of spack-core
       * https://github.com/spack/spack-packages/blob/develop/.ci/env shows the spack core commit that spack-packages tests with (something later than 1.1.1)
