@@ -87,3 +87,4 @@ $ spack config add upstreams::{}
     * https://github.com/spack/spack-packages/blob/develop/.ci/env shows the spack core commit that spack-packages tests with (something later than 1.1.1)
   * Harshula: strategy for maintaining spack-packages
     * Users can copy upstream SPR into local fork of spack-packages
+    * If they do this, they can get the benefit of updated recipes, but don't need to move their core spack commit forward (so long as the copied recipes do not actually require later core spack)
