@@ -62,3 +62,8 @@ $ spack concretize -f --fresh
 
 * Harshula: is there a single command to disable all upstreams?
   * Peter: not that I know of
+
+```
+$ spack config add upstreams::{}
+==> Error: list index out of range
+```
