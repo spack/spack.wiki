@@ -77,4 +77,5 @@ $ spack config add upstreams::{}
   * Aidan - comment: `icon` climate simulation installs well with Spack (https://packages.spack.io/package.html?name=icon)
   * Paul: architecture question
     * installed linux on Mac
-    * Peter: Spack should support this
+    * Peter: Spack should support this (although we wouldn't have build caches for it)
+  * 
