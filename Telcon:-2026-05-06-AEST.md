@@ -85,3 +85,5 @@ $ spack config add upstreams::{}
       * Peter: later instances of `spack-packages` may require later instances of spack-core
     * Harshula: seeing a failure w/ spack 1.1.1 testing with 
     * https://github.com/spack/spack-packages/blob/develop/.ci/env shows the spack core commit that spack-packages tests with (something later than 1.1.1)
+  * Harshula: strategy for maintaining spack-packages
+    * Users can copy upstream SPR into local fork of spack-packages
