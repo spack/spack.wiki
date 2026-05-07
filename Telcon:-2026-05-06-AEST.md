@@ -88,3 +88,5 @@ $ spack config add upstreams::{}
       * Harshula: strategy for maintaining spack-packages
         * Users can copy upstream SPR into local fork of spack-packages
         * If they do this, they can get the benefit of updated recipes, but don't need to move their core spack commit forward (so long as the copied recipes do not actually require later core spack)
+
+  * Harshula: can all QA be done on most-recent spack release (which shows what fails as spack packages advances beyond that core version)
