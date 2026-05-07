@@ -67,3 +67,7 @@ $ spack concretize -f --fresh
 $ spack config add upstreams::{}
 ==> Error: list index out of range
 ```
+  * `spack upstream disable` command: should write `upstreams:: {}` to the highest scope (e.g. the env)
+    * should now delete upstreams from lower scopes
+    * Peter: or maybe figure out why that cannot be written with `spack config add`, or `spack config change`
+    * Harshula: would also want a `upstream reenable` command
