@@ -9,6 +9,7 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * Peter Scheibel (host)
 * Harshula Jayasuriya
 * Afzal Patel
+* Aidan Heerdegen
 
 
 ## Agenda
