@@ -7,7 +7,8 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 ## Attendees
 
 * Peter Scheibel (host)
-* (TBD: whoever wants to discuss spack issues)
+* Harshula Jayasuriya
+* Afzal Patel
 
 ## Agenda
 
