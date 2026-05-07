@@ -72,5 +72,5 @@ $ spack config add upstreams::{}
     * Peter: or maybe figure out why that cannot be written with `spack config add`, or `spack config change`
     * Harshula: would also want a `upstream reenable` command
   * Afzal: external detection for ROCm package
-    * how to do this for header-only packages
-    * 
+    * Q: how to do this for header-only packages
+    * Peter: I don't think we have a way to do that now
