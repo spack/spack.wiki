@@ -75,4 +75,6 @@ $ spack config add upstreams::{}
     * Q: how to do this for header-only packages
     * Peter: I don't think we have a way to do that now
   * Aidan - comment: `icon` climate simulation installs well with Spack (https://packages.spack.io/package.html?name=icon)
-  * 
+  * Paul: architecture question
+    * installed linux on Mac
+    * Peter: Spack should support this
