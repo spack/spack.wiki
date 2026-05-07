@@ -91,3 +91,4 @@ $ spack config add upstreams::{}
 
   * Harshula: can all QA be done on most-recent spack release (which shows what fails as spack packages advances beyond that core version)
     * Or maybe a single env with the most-important depends
+    * or if individual package.py files said what spack core version they
