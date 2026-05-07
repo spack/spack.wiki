@@ -78,4 +78,8 @@ $ spack config add upstreams::{}
   * Paul: architecture question
     * installed linux on Mac
     * Peter: Spack should support this (although we wouldn't have build caches for it)
-  * 
+  * Harshula: questions from https://github.com/spack/spack/wiki/Telcon:-2026-04-08-AEST
+    * exclude_implicits and hide_implicits question
+    * also, should we fork spack-packages?
+      * spack-packages release was tested w/ spack from develop tree
+      * Peter: later instances of `spack-packages` may require later instances of spack-core
