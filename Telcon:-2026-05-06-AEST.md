@@ -83,8 +83,7 @@ $ spack config add upstreams::{}
     * also, should we fork spack-packages?
       * spack-packages release was tested w/ spack from develop tree
       * Peter: later instances of `spack-packages` may require later instances of spack-core
-    * Harshula: seeing a failure w/ spack 1.1.1 testing with 
-    * https://github.com/spack/spack-packages/blob/develop/.ci/env shows the spack core commit that spack-packages tests with (something later than 1.1.1)
-  * Harshula: strategy for maintaining spack-packages
-    * Users can copy upstream SPR into local fork of spack-packages
-    * If they do this, they can get the benefit of updated recipes, but don't need to move their core spack commit forward (so long as the copied recipes do not actually require later core spack)
+      * https://github.com/spack/spack-packages/blob/develop/.ci/env shows the spack core commit that spack-packages tests with (something later than 1.1.1)
+      * Harshula: strategy for maintaining spack-packages
+        * Users can copy upstream SPR into local fork of spack-packages
+        * If they do this, they can get the benefit of updated recipes, but don't need to move their core spack commit forward (so long as the copied recipes do not actually require later core spack)
