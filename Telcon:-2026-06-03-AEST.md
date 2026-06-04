@@ -24,8 +24,8 @@ all:
   prefer:
   - 'target=x86_64' <---- changed this to x86_64_v4
 ```
-    then spack wanted to rebuild cmake with `target=x86_64_v4`
-
+  * then spack wanted to rebuild cmake with `target=x86_64_v4`
+    * Ideally reuse would be favored for build-only deps
 * Harshula: boolean variant where preferred option is set
   * Concretizer doesn't necessarily respect that
   * i.e. the concretization may choose a non-default value (w/ or without reuse)
