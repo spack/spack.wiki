@@ -16,3 +16,7 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * Harshula: having difficulty getting spack to use already-installed packages
   * `target=x86_64` vs. `target=x86_64_v4`, this can interfere with cmake dependency
   * as in cmake will not be reused for differences like this
+* Harshula: boolean variant where preferred option is set
+  * Concretizer doesn't necessarily respect that
+  * i.e. the concretization may choose a non-default value (w/ or without reuse)
+  * Peter: sticky variants?
