@@ -6,8 +6,13 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 
 ## Attendees
 
-* (TBD: whoever wants to discuss Spack issues)
+* Peter Scheibel (host)
+* Harshula Jayasuria
 
 ## Agenda
 
 (No pre-planned topics, feel free to request one)
+
+* Harshula: having difficulty getting spack to use already-installed packages
+  * `target=x86_64` vs. `target=x86_64_v4`, this can interfere with cmake dependency
+  * as in cmake will not be reused for differences like this
