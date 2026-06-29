@@ -12,3 +12,4 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 ## Agenda
 
 (No pre-planned topics, feel free to request one)
+* https://github.com/spack/spack-packages/pull/5191
