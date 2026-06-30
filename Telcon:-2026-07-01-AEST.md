@@ -14,4 +14,5 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 (No pre-planned topics, feel free to request one)
 * https://github.com/spack/spack-packages/pull/5191
 * Concretization sometimes takes quite a while. Is it possible to have a progress bar/loading symbol?
+* https://github.com/ACCESS-NRI/access-spack-packages/pull/443#discussion_r3495882531
 * https://github.com/spack/spack/issues/52580 ([Debuggable Installations for Spack Packages, CERN HSF GSoC](https://hepsoftwarefoundation.org/gsoc/2026/proposal_Spack_DebuggableInstalls.html))
