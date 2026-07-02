@@ -25,5 +25,6 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
     * for `unify:true` (or `when_possible`) I don't think there's a way for us to determine that
   * Harshula: is there a `--verbose` mode for clingo?
     * Peter: I think so, but for unsatisfiable requests I'm not sure if the output could inform a user that the process hung
+      * (I should ask internally though)
 * https://github.com/ACCESS-NRI/access-spack-packages/pull/443#discussion_r3495882531
 * https://github.com/spack/spack/issues/52580 ([Debuggable Installations for Spack Packages, CERN HSF GSoC](https://hepsoftwarefoundation.org/gsoc/2026/proposal_Spack_DebuggableInstalls.html))
