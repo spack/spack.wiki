@@ -27,4 +27,6 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
     * Peter: I think so, but for unsatisfiable requests I'm not sure if the output could inform a user that the process hung
       * (I should ask internally though)
 * https://github.com/ACCESS-NRI/access-spack-packages/pull/443#discussion_r3495882531
+  * For a spec `foo@git.commit=x.y`, we want to require that `x.y` is a version listed explicitly in the package.py
+    * Peter: not sure if we support that, I will check
 * https://github.com/spack/spack/issues/52580 ([Debuggable Installations for Spack Packages, CERN HSF GSoC](https://hepsoftwarefoundation.org/gsoc/2026/proposal_Spack_DebuggableInstalls.html))
