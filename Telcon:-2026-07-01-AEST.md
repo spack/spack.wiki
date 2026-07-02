@@ -30,3 +30,8 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
   * For a spec `foo@git.commit=x.y`, we want to require that `x.y` is a version listed explicitly in the package.py
     * Peter: not sure if we support that, I will check
 * https://github.com/spack/spack/issues/52580 ([Debuggable Installations for Spack Packages, CERN HSF GSoC](https://hepsoftwarefoundation.org/gsoc/2026/proposal_Spack_DebuggableInstalls.html))
+  * Problem: compiler embeds staging paths into binaries
+    * so if you do `-g`, there is a problem post build when it comes time to debug
+  * Project is divided into 4 steps:
+    * inject file-prefix-map, so debugger can find it
+    * Need to remap 
