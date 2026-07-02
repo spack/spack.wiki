@@ -9,6 +9,8 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * Peter Scheibel (host)
 * Sebastian Paucar
 * Harshula Jayasuriya
+* Paul Leopardi
+* Aidan Heerdegen
 
 ## Agenda
 
