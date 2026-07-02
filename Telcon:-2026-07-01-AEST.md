@@ -14,6 +14,7 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 
 * https://github.com/spack/spack-packages/pull/5191
   * Peter, in some cases the failures are runner crashes
+    * for e4s stack for example, 19 failures and all of them were runner failures (i.e. not a problem with the new cmake version)
     * Changing anything about cmake kicks off ~10^3 packages builds
     * So runner failures are likely to come up
     * I'll check internally if we have a strategy for nodes with many dependents like cmakes
