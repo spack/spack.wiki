@@ -12,8 +12,11 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 
 ## Agenda
 
-(No pre-planned topics, feel free to request one)
 * https://github.com/spack/spack-packages/pull/5191
+  * Peter, in some cases the failures are runner crashes
+    * Changing anything about cmake kicks off ~10^3 packages builds
+    * So runner failures are likely to come up
+    * I'll check internally if we have a strategy for nodes with many dependents like cmakes
 * Concretization sometimes takes quite a while. Is it possible to have a progress bar/loading symbol?
   * Peter: for `unify:false`, modern spack will output progress as specs are concretized
     * for `unify:true` (or `when_possible`) I don't think there's a way for us to determine that
