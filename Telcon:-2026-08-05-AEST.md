@@ -40,4 +40,14 @@ This is for Q&A
   * Peter: yes
     * you may want to use `compiler_mixing: false` or spec groups to make compilers consistent for each of these
     * Tommy: using spack 1.1 (we thought that didn't have spec groups)
+* Tommy: new spack.yaml template
+  * We are adding metadata to the `spack:definitions` section
+    * (Not to create specs, but to print out information on the env during pipelines)
+* Harshula: if someone uses shared spack, some config is read-only, and some install trees are read only
+  * ... and if a user did `spack isolate`
+  * Would they have access to each part of spack
+    * Peter: as of now no
+  * Harshula: thinking of a case where a user runs `spack isolate` but does not have write access to spack core
+    * General idea is that a user might want to collect all of their spack-generated artifacts into a single directory
+    
 
