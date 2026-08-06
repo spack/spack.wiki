@@ -7,8 +7,16 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 ## Attendees
 
 * Peter Scheibel (host)
-* (TBD: whoever wants to discuss Spack issues)
+* Lachlan Whyborn
+* Tommy Gatti
+* Aidan Heerdegen
 
 ## Agenda
 
 This is for Q&A
+
+* Tommy: external issue
+  * multiple upstreams
+  * each one has an mpi that resolves to the same hash
+  * I do a "spack module tcl refresh --upstream-modules"
+    * it says it can't do it for openmpi because there are 2 specs that clash
