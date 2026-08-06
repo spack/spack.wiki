@@ -27,4 +27,8 @@ This is for Q&A
   * Aidan: this relates to something we asked for 
     * Spack wants to generate a module file of its own for an external
     * we'd rather use the system module for openmpi (it does some extra stuff compared to the spack-generated module)
-
+  * Overall ideal outcome: spack would use the system module for openmpi, and not report any conflict
+* Harshula: to stop the module file from being created https://github.com/ACCESS-NRI/spack-config/pull/112/changes
+  * configure module file generation off for a given spec
+* Harshula: how to force spack to use Gaudi's module file as a dependency
+  * 
