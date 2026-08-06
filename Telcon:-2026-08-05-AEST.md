@@ -31,4 +31,4 @@ This is for Q&A
 * Harshula: to stop the module file from being created https://github.com/ACCESS-NRI/spack-config/pull/112/changes
   * configure module file generation off for a given spec
   * however, this doesn't fully solve the problem, because spack wouldn't keep track of the system module to load that
-
+* Aidan: related issue at https://github.com/spack/spack/issues/35212
