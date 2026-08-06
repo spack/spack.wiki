@@ -10,6 +10,7 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * Lachlan Whyborn
 * Tommy Gatti
 * Aidan Heerdegen
+* Harshula Jayasuriya
 
 ## Agenda
 
