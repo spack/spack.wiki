@@ -23,3 +23,7 @@ This is for Q&A
     * it says it can't do it for openmpi because there are 2 specs that clash
   * Tommy: will submit an issue
   * We agree that in this case, spack could generate a module for either hash
+  * Tommy: for now we have a workaround: ignore one of the upstreams
+  * Aidan: this relates to something we asked for 
+    * Spack wants to generate a module file of its own for an external
+    * we'd rather use the system module for openmpi
