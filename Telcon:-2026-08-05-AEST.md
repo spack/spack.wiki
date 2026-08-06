@@ -30,5 +30,5 @@ This is for Q&A
   * Overall ideal outcome: spack would use the system module for openmpi, and not report any conflict
 * Harshula: to stop the module file from being created https://github.com/ACCESS-NRI/spack-config/pull/112/changes
   * configure module file generation off for a given spec
-* Harshula: how to force spack to use Gaudi's module file as a dependency
-  * 
+  * however, this doesn't fully solve the problem, because spack wouldn't keep track of the system module to load that
+
