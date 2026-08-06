@@ -26,4 +26,5 @@ This is for Q&A
   * Tommy: for now we have a workaround: ignore one of the upstreams
   * Aidan: this relates to something we asked for 
     * Spack wants to generate a module file of its own for an external
-    * we'd rather use the system module for openmpi
+    * we'd rather use the system module for openmpi (it does some extra stuff compared to the spack-generated module)
+
