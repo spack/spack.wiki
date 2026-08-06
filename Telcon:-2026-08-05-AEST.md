@@ -21,3 +21,5 @@ This is for Q&A
   * each one has an mpi that resolves to the same hash
   * I do a "spack module tcl refresh --upstream-modules"
     * it says it can't do it for openmpi because there are 2 specs that clash
+  * Tommy: will submit an issue
+  * We agree that in this case, spack could generate a module for either hash
