@@ -29,7 +29,15 @@ This is for Q&A
     * Spack wants to generate a module file of its own for an external
     * we'd rather use the system module for openmpi (it does some extra stuff compared to the spack-generated module)
   * Overall ideal outcome: spack would use the system module for openmpi, and not report any conflict
-* Harshula: to stop the module file from being created https://github.com/ACCESS-NRI/spack-config/pull/112/changes
-  * configure module file generation off for a given spec
-  * however, this doesn't fully solve the problem, because spack wouldn't keep track of the system module to load that
-* Aidan: related issue at https://github.com/spack/spack/issues/35212
+  * Harshula: to stop the module file from being created https://github.com/ACCESS-NRI/spack-config/pull/112/changes
+    * configure module file generation off for a given spec
+    * however, this doesn't fully solve the problem, because spack wouldn't keep track of the system module to load that
+  * Aidan: related issue at https://github.com/spack/spack/issues/35212
+* Harshula: 2 specs in a spack.yaml
+  * one needs gcc
+  * one needs oneapi
+  * can these both be in the same spack.yaml
+  * Peter: yes
+    * you may want to use `compiler_mixing: false` or spec groups to make compilers consistent for each of these
+    * Tommy: using spack 1.1 (we thought that didn't have spec groups)
+
