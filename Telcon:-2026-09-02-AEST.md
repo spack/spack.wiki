@@ -19,13 +19,13 @@ This is for Q&A
 ```
 spack:
   specs:
-  - 'access-om2@latest' %access_oneapi
+  - access-om2@latest %access_oneapi
 ```
 Vs
 ```
 spack:
   specs:
-  - 'access-om2@latest'
+  - access-om2@latest
 ...
   packages:
     all:
