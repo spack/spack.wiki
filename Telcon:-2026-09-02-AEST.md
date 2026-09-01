@@ -14,3 +14,4 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 This is for Q&A
 * Seeking advice on https://github.com/ACCESS-NRI/spack-config/blob/main/v1.1/modules.yaml .
   * e.g. https://github.com/spack/spack-packages/blob/71c068c32de4ded36f26e8478afda8f6e53bab80/repos/spack_repo/builtin/packages/babeltrace2/package.py#L46 . What should we do to avoid needing https://github.com/ACCESS-NRI/model-tools/blob/a66714ef5ecf2630b556bc7023b217bf877ab3fd/babeltrace2/spack.yaml#L49 ?
+* Seeking advice on https://github.com/ACCESS-NRI/spack-config/issues/129
