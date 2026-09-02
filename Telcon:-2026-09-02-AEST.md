@@ -19,7 +19,7 @@ This is for Q&A
 ```
 spack:
   specs:
-  - access-om2@latest %access_oneapi
+  - access-om2@latest %%access_oneapi
 ```
 Vs
 ```
