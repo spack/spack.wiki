@@ -33,3 +33,5 @@ spack:
       require:
       - '%access_oneapi'
 ```
+  * Peter: I know the second option forces using `%access_oneapi` for build dependencies like cmake
+    * I'm not sure about the second
