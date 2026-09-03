@@ -9,6 +9,8 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * Peter Scheibel (host)
 * Harshula Jayasuriya
 * Tommy Gatti
+* Aiden Heerdegen
+* Paul Leopardi
 
 ## Agenda
 
