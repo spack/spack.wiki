@@ -47,3 +47,5 @@ spack:
   * Peter: I know the second option forces using `%access_oneapi` for build dependencies like cmake
     * I'm not sure about the second
     * We looked at https://github.com/ACCESS-NRI/MOM6/actions/runs/33594575448/job/100135792524#step:20:41, it looks like `%%` does not apply constraints "past" build-only deps (e.g. cmake)
+* Other topic: `exclude_implicits` stops `autoload: direct`
+  * We actually want "hide_implicits", but the module version is too old
