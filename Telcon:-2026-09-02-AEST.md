@@ -17,7 +17,8 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 This is for Q&A
 * Seeking advice on https://github.com/ACCESS-NRI/spack-config/blob/main/v1.1/modules.yaml .
   * e.g. https://github.com/spack/spack-packages/blob/71c068c32de4ded36f26e8478afda8f6e53bab80/repos/spack_repo/builtin/packages/babeltrace2/package.py#L46 . What should we do to avoid needing https://github.com/ACCESS-NRI/model-tools/blob/a66714ef5ecf2630b556bc7023b217bf877ab3fd/babeltrace2/spack.yaml#L49 ?
-  * Module files "associated with" an env are not remove when the env is removed
+  * Peter's summary: Module files "associated with" an env are not removed when the env is removed
+  * Peter: if module root is set to be the env dir, then this
 * Seeking advice on https://github.com/ACCESS-NRI/spack-config/issues/129
   * This is about git based package repos
   * When we activate an env, there's a lot of noise about cloning those repos
