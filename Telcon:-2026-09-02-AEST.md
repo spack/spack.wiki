@@ -22,6 +22,9 @@ This is for Q&A
   * When we activate an env, there's a lot of noise about cloning those repos
   * Some users are confused about what it means when they change the env and that happens
   * How could we reduce the verbosity of that?
+  * Tommy: can we set env vars to point to a git config that sets advice/detached-head=false?
+    * env_vars.yaml file is read by spack and those are added
+    * Peter: not sure if `spack env activate` is guaranteed to set these env vars before doing the clone
 * Seeking advice on toolchains:
 ```
 spack:
