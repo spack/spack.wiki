@@ -17,6 +17,7 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2026
 
+  * [[Telcon: 2026-09-30]]
   * [[Telcon: 2026-09-23]]
   * [[Telcon: 2026-09-16]]
   * [[Telcon: 2026-09-09]]
