@@ -27,5 +27,9 @@ This is for Q&A
   - If I say `spack install python... target=x86_64_v3`, then spack builds it
   - Peter: what does `spack arch` print?
     - Harshula: `x86_64_v4`
+  - Harshula: the outcome I want
+    - `spec: python@version target=*`
+    - The issue is that if x depends on python, then if you say `x target=x86_64_v3` then it builds another python
+    - We don't want to set `buildable: false`, because in fact if a user wants a different version of python then spack should install it
 - Harshula: since moving to 1.1, we've had several issues with concretization and targets
   - e.g. above
