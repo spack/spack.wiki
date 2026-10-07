@@ -34,3 +34,4 @@ This is for Q&A
     - We don't want to set `buildable: false`, because in fact if a user wants a different version of python then spack should install it
 - Harshula: since moving to 1.1, we've had several issues with concretization and targets
   - e.g. above
+  - I'll verify whether these are still problems in 1.3 
