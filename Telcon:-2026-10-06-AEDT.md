@@ -11,6 +11,7 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 * Tommy Gatti
 * Aidan Heerdegen
 * Harshula Jayasuriya
+* Li Wang
 
 ## Agenda
 
