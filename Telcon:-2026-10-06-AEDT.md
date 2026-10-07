@@ -16,7 +16,13 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 
 This is for Q&A
 
-- Paul: have many older openmpi versions
+- Paul (not asking as a spack question but as an aside) have many older openmpi versions
   - We had an issue where spack and non-spack builds used different openmpi versions
   - We're trying to consolidate which versions of openmpi we're using
   - Many users are used to building things w/o spack, and want bitwise reproducibility
+- Harshula: when we set an external for python
+  - "python@version", nothing following
+  - Spack assumes the target is x86_64, even though we don't specify that in the config
+  - packages.yaml has `target: [x86_64_v3]`
+- Harshula: since moving to 1.1, we've had several issues with concretization and targets
+  - e.g. above
