@@ -24,5 +24,8 @@ This is for Q&A
   - "python@version", nothing following
   - Spack assumes the target is x86_64, even though we don't specify that in the config
   - packages.yaml has `target: [x86_64_v3]`
+  - If I say `spack install python... target=x86_64_v3`, then spack builds it
+  - Peter: what does `spack arch` print?
+    - Harshula: `x86_64_v4`
 - Harshula: since moving to 1.1, we've had several issues with concretization and targets
   - e.g. above
