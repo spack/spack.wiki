@@ -35,3 +35,4 @@ This is for Q&A
 - Harshula: since moving to 1.1, we've had several issues with concretization and targets
   - e.g. above
   - I'll verify whether these are still problems in 1.3 
+- Asking about `spack develop`
