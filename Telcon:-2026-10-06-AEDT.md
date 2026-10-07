@@ -15,3 +15,8 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 ## Agenda
 
 This is for Q&A
+
+- Paul: have many older openmpi versions
+  - We had an issue where spack and non-spack builds used different openmpi versions
+  - We're trying to consolidate which versions of openmpi we're using
+  - Many users are used to building things w/o spack, and want bitwise reproducibility
