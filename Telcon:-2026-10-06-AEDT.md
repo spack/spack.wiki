@@ -32,6 +32,7 @@ This is for Q&A
     - `spec: python@version target=*`
     - The issue is that if x depends on python, then if you say `x target=x86_64_v3` then it builds another python
     - We don't want to set `buildable: false`, because in fact if a user wants a different version of python then spack should install it
+    - Opened issue https://github.com/spack/spack/issues/53202
 - Harshula: since moving to 1.1, we've had several issues with concretization and targets
   - e.g. above
   - I'll verify whether these are still problems in 1.3 
