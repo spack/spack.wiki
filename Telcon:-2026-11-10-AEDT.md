@@ -26,8 +26,9 @@ class MyPackage(AutotoolsPackage):
     @run_after("build")
     @on_package_attributes(run_tests=True)
     def check_build(self):
-        """Run after the build phase when --test is passed"""
-        make("check")
+        # Run after the build phase when --test is passed
+        # Note that if all you want to run is "make check", Autotools packages get that for free: https://spack.readthedocs.io/en/latest/packaging_guide_testing.html#adding-installation-phase-tests
+        make("check", "custom-arg")
 ```
 
 and `spack install --test=root mypackage`
