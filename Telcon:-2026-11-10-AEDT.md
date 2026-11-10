@@ -40,6 +40,7 @@ from spack.package import *
 
 class MyPackage(Package):
     def test_example(self):
+        # This method will only ever run if you do `spack test`, not e.g. for `spack install --test...`
         expected = "Done."
         example = which(self.prefix.bin.example)
         out = example(output=str.split, error=str.split)
