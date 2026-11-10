@@ -14,3 +14,40 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 ### Q&A
 
 ### How tests are triggered in spack
+
+https://spack.readthedocs.io/en/latest/packaging_guide_testing.html
+
+Build-time tests:
+
+```
+from spack.package import *
+
+class MyPackage(AutotoolsPackage):
+    @run_after("build")
+    @on_package_attributes(run_tests=True)
+    def check_build(self):
+        """Run after the build phase when --test is passed"""
+        make("check")
+```
+
+and `spack install --test=root mypackage`
+
+Post-build tests (run any time after an install):
+
+```
+from spack.package import *
+
+class MyPackage(Package):
+    def test_example(self):
+        expected = "Done."
+        example = which(self.prefix.bin.example)
+        out = example(output=str.split, error=str.split)
+        assert expected in out, f"Expected '{expected}' in the output"
+```
+
+and
+
+```
+spack install
+spack test run mypackage
+```
