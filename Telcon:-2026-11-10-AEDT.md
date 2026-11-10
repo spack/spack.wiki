@@ -26,7 +26,10 @@ class MyPackage(AutotoolsPackage):
     @run_after("build")
     @on_package_attributes(run_tests=True)
     def check_build(self):
-        # Run after the build phase when --test is passed
+        # Run after the build phase when --test is passed (before install time)
+        # If this test fails, the package is not installed (or reinstalled)
+        # `spack test` will not run this test (so for example if you add this after performing a package installation, the only
+        # way to run it would be to do a reinstall)
         # Note that if all you want to run is "make check", Autotools packages get that for free: https://spack.readthedocs.io/en/latest/packaging_guide_testing.html#adding-installation-phase-tests
         make("check", "custom-arg")
 ```
@@ -41,6 +44,7 @@ from spack.package import *
 class MyPackage(Package):
     def test_example(self):
         # This method will only ever run if you do `spack test`, not e.g. for `spack install --test...`
+        # You can add this after a package installs, and run it with `spack test...`
         expected = "Done."
         example = which(self.prefix.bin.example)
         out = example(output=str.split, error=str.split)
