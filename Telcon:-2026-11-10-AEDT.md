@@ -10,6 +10,7 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 - Tommy Gatti
 - Harshula Jayasuriya
 - Aidan Heerdegen
+- Phellipe Couto
 
 ## Agenda
 
