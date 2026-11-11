@@ -79,3 +79,4 @@ spack test run mypackage
     * Generally these kinds of problems are theoretical though, so as far as "known" in the sense of having links to reported issues, I'm not aware of any (but in terms of how things are modeled, I can come up with scenarios where this configuration would lead to an incomplete environment setup)
 
 * https://spack.readthedocs.io/en/v1.1.1/module_file_support.html#autoloading-and-hiding-dependencies Vs https://spack.readthedocs.io/en/latest/module_file_support.html#autoloading-and-hiding-dependencies. Why was this text removed? "Lmod should support hiding implicits in general, while Environment Modules requires version 4.7 or higher."
+  * Peter: I think this is mainly because environment modules 4.7 was released in 2018; hide_implicits is still supported (and recommended)
