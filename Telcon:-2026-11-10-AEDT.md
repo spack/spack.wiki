@@ -69,6 +69,9 @@ spack test run mypackage
     * (we agreed that resource was unnecessary for this case)
   * See: https://github.com/llnl/benchpark/blob/develop/repos/spack_repo/benchpark/packages/cuda/package.py
 
+* Tommy: good "canonical" examples of `test_...` methods in builtin repo?
+  * Peter: will look into it
+
 * What are the known issues with: `autoload: run` if `module load` is only used at runtime? "direct is the most correct choice, but run is often sufficient and may be faster to load."
 
 * https://spack.readthedocs.io/en/v1.1.1/module_file_support.html#autoloading-and-hiding-dependencies Vs https://spack.readthedocs.io/en/latest/module_file_support.html#autoloading-and-hiding-dependencies. Why was this text removed? "Lmod should support hiding implicits in general, while Environment Modules requires version 4.7 or higher."
