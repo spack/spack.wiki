@@ -64,6 +64,9 @@ spack test run mypackage
 * Advice on https://github.com/ACCESS-NRI/access-spack-packages/issues/511 ?
   * (Peter: attempting to paraphrase) There is an upstream ROMS package: should I copy it, or inherit it?
     * Header file defining model (placed in a git repo)
+  * Aidan: see: https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/roms/package.py#L77-L81
+  * Peter: recommend defining an inherited package in the ACCESS-NRI repo that defines a resource for custom header file
+
 
 * What are the known issues with: `autoload: run` if `module load` is only used at runtime? "direct is the most correct choice, but run is often sufficient and may be faster to load."
 
