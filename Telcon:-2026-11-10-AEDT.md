@@ -14,8 +14,6 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 
 ## Agenda
 
-### Q&A
-
 ### How tests are triggered in spack
 
 https://spack.readthedocs.io/en/latest/packaging_guide_testing.html
@@ -60,6 +58,8 @@ and
 spack install
 spack test run mypackage
 ```
+
+### Q&A
 
 * Advice on https://github.com/ACCESS-NRI/access-spack-packages/issues/511 ?
 
