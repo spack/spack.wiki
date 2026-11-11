@@ -62,6 +62,7 @@ spack test run mypackage
 ### Q&A
 
 * Advice on https://github.com/ACCESS-NRI/access-spack-packages/issues/511 ?
+  * There is an upstream ROMS package: should I copy it, or inherit it?
 
 * What are the known issues with: `autoload: run` if `module load` is only used at runtime? "direct is the most correct choice, but run is often sufficient and may be faster to load."
 
