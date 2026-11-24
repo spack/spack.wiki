@@ -1,4 +1,4 @@
-9am PT (UTC-7) December 2nd 2026
+9am PT (UTC-8) December 2nd 2026
 
 Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/95164386681?password=7e4932a9-9f16-40e6-8bc1-b731de32577f
 
