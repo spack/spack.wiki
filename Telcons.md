@@ -17,6 +17,8 @@ Here you can find notes and agenda items from the weekly and, starting 2024 Octo
 
 ### 2026
 
+  * [[TSC December 2nd]]
+  * [[Telcon: 2026-12-01 AEDT]]
   * [[Telcon: 2026-11-18]]
   * [[Telcon: 2026-11-11]]
   * [[Telcon: 2026-11-10 AEDT]]
