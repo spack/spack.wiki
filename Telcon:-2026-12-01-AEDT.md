@@ -17,6 +17,7 @@ This is for Q&A. Feel free to suggest agenda items.
 * One of my colleagues faced the following issue with llvm-ar detection: https://github.com/ACCESS-NRI/spack-config/issues/143 . He also opened the following CMake issue: https://gitlab.kitware.com/cmake/cmake/-/work_items/28344 . Will this impact other Spack users too?
   * CMake's detection mechanism falters because of intermediate wrapper
 
+* We have three Spack instances (As shown below). With Spack v1.3 would there be a mechanism to achieve the same outcome with one Spack instance.
 ```
 [GDATA]/apps/spack/1.1
 ├── access-spack-packages
