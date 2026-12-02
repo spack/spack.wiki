@@ -15,3 +15,4 @@ Invite Link: https://zoom-lfx.platform.linuxfoundation.org/meeting/94850368992?p
 This is for Q&A. Feel free to suggest agenda items.
 
 * One of my colleagues faced the following issue with llvm-ar detection: https://github.com/ACCESS-NRI/spack-config/issues/143 . He also opened the following CMake issue: https://gitlab.kitware.com/cmake/cmake/-/work_items/28344 . Will this impact other Spack users too?
+  * CMake's detection mechanism falters because of intermediate wrapper
