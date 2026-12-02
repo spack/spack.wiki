@@ -16,3 +16,36 @@ This is for Q&A. Feel free to suggest agenda items.
 
 * One of my colleagues faced the following issue with llvm-ar detection: https://github.com/ACCESS-NRI/spack-config/issues/143 . He also opened the following CMake issue: https://gitlab.kitware.com/cmake/cmake/-/work_items/28344 . Will this impact other Spack users too?
   * CMake's detection mechanism falters because of intermediate wrapper
+
+```
+[GDATA]/apps/spack/1.1
+├── access-spack-packages
+├── bootstrap
+├── cache
+├── environments
+├── logs
+├── release
+├── restricted
+├── sourcecache
+├── spack
+├── spack-admin-cache
+├── spack-config
+└── spack-packages
+```
+```
+[GDATA]/prerelease/apps/spack/1.1/
+├── access-spack-packages
+├── bootstrap
+├── buildcache
+├── cache
+├── environments
+├── logs
+├── release
+├── restricted
+├── sourcecache
+├── spack
+├── spack-admin-cache
+├── spack-admin-config
+├── spack-config
+└── spack-packages
+```
