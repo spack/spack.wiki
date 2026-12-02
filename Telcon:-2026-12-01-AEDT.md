@@ -49,3 +49,10 @@ This is for Q&A. Feel free to suggest agenda items.
 ├── spack-config
 └── spack-packages
 ```
+```
+[GDATA]/apps/spack-shared/1.1
+├── access-spack-packages
+├── spack
+├── spack-config
+└── spack-packages
+```
